@@ -17,6 +17,12 @@ for guide in sorted(ROOT.glob("peptides/*.html")):
         continue
     ENTRIES.append((f"/peptides/{guide.name}", "monthly", "0.8"))
 
+if (ROOT / "suppliers" / "index.html").exists():
+    ENTRIES.append(("/suppliers/", "weekly", "0.9"))
+for page in sorted(ROOT.glob("suppliers/*.html")):
+    if page.name != "index.html":
+        ENTRIES.append((f"/suppliers/{page.name}", "weekly", "0.9"))
+
 ENTRIES += [
     ("/advertise.html", "monthly", "0.5"),
     ("/privacy.html", "yearly", "0.3"),
