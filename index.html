@@ -3,7 +3,7 @@
 <head><meta name="msvalidate.01" content="F486214BE54B384A84EDD3DB321D97B1" />
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Peptide Supplier Directory — COAs &amp; Lab Data | ThePeptideRadar</title>
+<title>Research Peptide Suppliers Compared: COAs &amp; Lab Data</title>
 <meta name="description" content="Independent directory of 62 research peptide suppliers — COAs, lab sources, shipping details, and reviews. Filter by country. Paid spots are always labeled."/>
 <meta name="keywords" content="peptide supplier, buy peptides, BPC-157, TB-500, peptide source, trusted peptide supplier, peptide directory"/>
 <meta name="google" content="notranslate"/>
@@ -325,6 +325,10 @@ h1 em{font-style:normal;color:var(--green);position:relative;}
 .pf{background:rgba(255,255,255,0.03);border:0.5px solid var(--border);color:var(--text3);font-size:11px;padding:5px 11px;border-radius:100px;cursor:pointer;transition:all 0.15s;font-family:'DM Sans',sans-serif;white-space:nowrap;letter-spacing:0.2px;display:inline-flex;align-items:center;gap:5px;}
 .pf:hover,.pf.active{background:rgba(82,190,115,0.08);border-color:rgba(82,190,115,0.3);color:var(--green);}
 .pf-count{font-size:9px;opacity:0.5;font-variant-numeric:tabular-nums;}
+.btn-ghost-home{display:inline-flex;align-items:center;justify-content:center;padding:14px 26px;border-radius:100px;border:1px solid rgba(82,190,115,0.45);color:var(--green);font-weight:700;font-size:14px;text-decoration:none;transition:background .2s;}.btn-ghost-home:hover{background:rgba(82,190,115,0.08);}
+.home-top{padding-top:0;}
+@media(max-width:640px){.home-top>.scard:nth-child(n+4){display:none;}}
+@media(max-width:900px){.country-grid{grid-template-columns:repeat(2,1fr)!important;}}
 .scard-promo{border:0.5px dashed rgba(255,255,255,0.1);border-radius:20px;padding:1.75rem 2rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;background:rgba(255,255,255,0.01);position:relative;overflow:hidden;min-height:200px;}
 .scard-promo::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.025) 1px,transparent 1px);background-size:22px 22px;pointer-events:none;}
 .scard-featured{border:0.5px solid rgba(255,193,7,0.35)!important;background:linear-gradient(145deg,rgba(255,193,7,0.055),rgba(255,193,7,0.01) 60%,transparent)!important;box-shadow:0 0 40px rgba(255,193,7,0.06),0 2px 20px rgba(0,0,0,0.3)!important;}
@@ -607,6 +611,7 @@ html{scroll-padding-top:80px;}
         <p class="hero-sub">We track which suppliers actually publish their lab data, where they get it tested, and how fast they ship. Filter by country. Nobody can pay to change their data.</p>
         <div class="cta-group">
           <button class="btn-primary" onclick="showPage('directory')">Explore the directory →</button>
+          <a href="/suppliers/" class="btn-ghost-home">Browse by country</a>
           <a href="#" onclick="showPage('signup');return false;" class="cta-secondary-link">Are you a supplier? List your business →</a>
         </div>
       </div>
@@ -619,6 +624,14 @@ html{scroll-padding-top:80px;}
   </div>
 
   <div class="section">
+    <div class="section-tag">Top rated right now</div>
+    <h2 class="section-title">Top peptide suppliers this month</h2>
+    <p style="color:var(--text3);font-size:14px;margin-top:.5rem;max-width:640px;">Ranked on published third-party lab data and verified customer reviews. Featured placements are labeled.</p>
+  </div>
+  <div class="supplier-grid home-top" id="home-top"></div>
+  <div style="text-align:center;margin:-2rem 0 1rem;"><button class="btn-primary" onclick="showPage('directory')">See all <span class="home-total">62</span> suppliers →</button></div>
+
+  <div class="section">
     <div class="section-tag">Buyer's Guides</div>
     <div class="section-title">Looking for a specific peptide?</div>
     <div class="guides-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:1.5rem;">
@@ -629,16 +642,16 @@ html{scroll-padding-top:80px;}
     </div>
     <div style="text-align:center;margin-top:1.5rem;"><a href="/peptides/" style="color:var(--green);font-size:13px;text-decoration:none;font-weight:700;opacity:0.8;">View all 23 peptide guides →</a></div>
   </div>
-  <div style="max-width:1100px;margin:2.5rem auto 0;padding:0 1rem;text-align:center;">
-    <h2 style="font-size:1.3rem;margin-bottom:.4rem;">Find research peptide suppliers by country</h2>
-    <p style="opacity:.75;font-size:14px;margin-bottom:1rem;">Compare suppliers based in or shipping to your country, with third-party COA status for each.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;">
-      <a href="/suppliers/united-states.html" style="color:var(--green);font-weight:700;text-decoration:none;border:1px solid var(--green);border-radius:20px;padding:.35rem .9rem;font-size:13px;">🇺🇸 USA</a>
-      <a href="/suppliers/canada.html" style="color:var(--green);font-weight:700;text-decoration:none;border:1px solid var(--green);border-radius:20px;padding:.35rem .9rem;font-size:13px;">🇨🇦 Canada</a>
-      <a href="/suppliers/united-kingdom.html" style="color:var(--green);font-weight:700;text-decoration:none;border:1px solid var(--green);border-radius:20px;padding:.35rem .9rem;font-size:13px;">🇬🇧 UK</a>
-      <a href="/suppliers/australia.html" style="color:var(--green);font-weight:700;text-decoration:none;border:1px solid var(--green);border-radius:20px;padding:.35rem .9rem;font-size:13px;">🇦🇺 Australia</a>
-      <a href="/suppliers/europe.html" style="color:var(--green);font-weight:700;text-decoration:none;border:1px solid var(--green);border-radius:20px;padding:.35rem .9rem;font-size:13px;">🇪🇺 Europe</a>
-      <a href="/suppliers/netherlands.html" style="color:var(--green);font-weight:700;text-decoration:none;border:1px solid var(--green);border-radius:20px;padding:.35rem .9rem;font-size:13px;">🇳🇱 Netherlands</a>
+  <div class="section" style="padding-top:0;">
+    <div class="section-tag">By country</div>
+    <h2 class="section-title">Find suppliers that ship to you</h2>
+    <div class="guides-grid country-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:1.5rem;">
+      <a href="/suppliers/united-states.html" class="gcard"><div class="gcard-head"><div class="gcard-title">🇺🇸 USA</div><span class="gcard-arrow">→</span></div><div class="gcard-meta"><span class="cc-count" data-c="United States">—</span> suppliers</div><div class="gcard-desc">Based in or shipping to USA.</div></a>
+      <a href="/suppliers/canada.html" class="gcard"><div class="gcard-head"><div class="gcard-title">🇨🇦 Canada</div><span class="gcard-arrow">→</span></div><div class="gcard-meta"><span class="cc-count" data-c="Canada">—</span> suppliers</div><div class="gcard-desc">Based in or shipping to Canada.</div></a>
+      <a href="/suppliers/united-kingdom.html" class="gcard"><div class="gcard-head"><div class="gcard-title">🇬🇧 United Kingdom</div><span class="gcard-arrow">→</span></div><div class="gcard-meta"><span class="cc-count" data-c="United Kingdom">—</span> suppliers</div><div class="gcard-desc">Based in or shipping to United Kingdom.</div></a>
+      <a href="/suppliers/australia.html" class="gcard"><div class="gcard-head"><div class="gcard-title">🇦🇺 Australia</div><span class="gcard-arrow">→</span></div><div class="gcard-meta"><span class="cc-count" data-c="Australia">—</span> suppliers</div><div class="gcard-desc">Based in or shipping to Australia.</div></a>
+      <a href="/suppliers/europe.html" class="gcard"><div class="gcard-head"><div class="gcard-title">🇪🇺 Europe (EU)</div><span class="gcard-arrow">→</span></div><div class="gcard-meta"><span class="cc-count" data-c="EU">—</span> suppliers</div><div class="gcard-desc">Based in or shipping to Europe.</div></a>
+      <a href="/suppliers/netherlands.html" class="gcard"><div class="gcard-head"><div class="gcard-title">🇳🇱 Netherlands</div><span class="gcard-arrow">→</span></div><div class="gcard-meta"><span class="cc-count" data-c="Netherlands">—</span> suppliers</div><div class="gcard-desc">Based in or shipping to Netherlands.</div></a>
     </div>
   </div>
 
@@ -1772,7 +1785,21 @@ function maybeShowConsentBanner(){
 renderFilters();
 renderPeptideFilters();
 renderGrid();
+function renderHomeTop(){
+  var el=document.getElementById('home-top');if(!el)return;
+  var score=function(s){return (s.verified?100:0)+s.rating*Math.log(1+Math.min(s.reviews||0,200));};
+  var feat=suppliers.filter(function(s){return s.featured;});
+  var rest=suppliers.filter(function(s){return !s.featured&&s.verified;}).sort(function(a,b){return score(b)-score(a);});
+  var pick=feat.concat(rest).slice(0,5);
+  var promo='<div class="scard-promo"><div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#ffc107;font-weight:700;margin-bottom:8px;">★ Featured spot available</div><div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:18px;font-weight:800;color:var(--text);margin-bottom:8px;line-height:1.2;">Your brand here, first on the homepage</div><div style="font-size:13px;color:var(--text3);line-height:1.6;max-width:300px;">Featured suppliers show first on the homepage, the directory and their country page. Max 3 per country.</div></div><a class="visit-btn" href="/advertise.html" style="background:transparent;color:#ffc107;border:0.5px solid rgba(255,193,7,0.45);text-decoration:none;">Get featured →</a></div>';
+  el.innerHTML=pick.map(buildCard).join('')+promo;
+  var EU=['Austria','Belgium','Bulgaria','Croatia','Cyprus','Czech Republic','Denmark','Estonia','Finland','France','Germany','Greece','Hungary','Ireland','Italy','Latvia','Lithuania','Luxembourg','Malta','Netherlands','Poland','Portugal','Romania','Slovakia','Slovenia','Spain','Sweden'];
+  document.querySelectorAll('.cc-count').forEach(function(n){var c=n.getAttribute('data-c');
+    n.textContent=suppliers.filter(function(s){var t=(s.shipsTo||[]).concat([s.country]);return c==='EU'?t.some(function(x){return EU.indexOf(x)>-1;}):t.indexOf(c)>-1;}).length;});
+  document.querySelectorAll('.home-total').forEach(function(n){n.textContent=suppliers.length;});
+}
 updateStats();
+renderHomeTop();
 injectSupplierSchema();
 autoDetectCountry();
 maybeShowConsentBanner();

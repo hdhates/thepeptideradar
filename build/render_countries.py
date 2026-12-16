@@ -86,7 +86,8 @@ def shell_part(start: str, end: str) -> str:
 HEAD_ASSETS = shell_part('<script async src="https://www.googletagmanager.com', "</head>")
 NAV = shell_part("<nav>", "</nav>")
 FOOTER = SHELL[SHELL.index("<footer>"):]
-EXTRA_CSS = ("<style>.feat{border-color:rgba(78,207,122,.5)}.badge{display:inline-block;font-size:10px;"
+EXTRA_CSS = ("<style>.promo{border-style:dashed!important;border-color:rgba(255,193,7,.4)!important;text-decoration:none;color:inherit;display:flex;flex-direction:column}.promo-tag{color:#ffc107;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}.promo-cta{background:transparent!important;color:#ffc107!important;border:1px solid rgba(255,193,7,.45)}"
+             ".feat{border-color:rgba(78,207,122,.5)}.badge{display:inline-block;font-size:10px;"
              "font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0a0a0f;background:var(--green);"
              "border-radius:5px;padding:2px 7px;margin-bottom:8px}.card-note{font-size:13px;color:var(--text2);"
              "margin-bottom:12px}.countries{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}"
@@ -162,10 +163,16 @@ def page(c: dict, sups: list[dict], all_countries: list[dict]) -> str:
             guide_links.append(f'<a href="/peptides/{slug}.html">{e(label)}</a>')
     others = "".join(f'<a href="/suppliers/{o["slug"]}.html">{o["flag"]} {e(o["short"])}</a>'
                      for o in all_countries if o["slug"] != c["slug"])
+    nfeat = sum(1 for s in rel if s["featured"])
+    left = max(0, 3 - nfeat)
+    promo = (f'    <a class="card promo" href="/advertise.html"><span class="promo-tag">★ {left} of 3 Featured spots open</span>\n'
+             f'      <div class="card-name">Your brand first on this page</div>\n'
+             f'      <div class="card-note">Featured suppliers appear at the top of the {e(c["short"])} page, the homepage and the directory. $99/month, cancel any time.</div>\n'
+             f'      <span class="card-cta promo-cta">Get featured →</span>\n    </a>') if left else ""
     sections = ""
     if local:
         sections += (f'  <h2 class="section">Suppliers based in {e(based)} ({nl})</h2>\n  <div class="grid">\n'
-                     + "\n".join(card(s, s["country"]) for s in local) + "\n  </div>\n")
+                     + "\n".join([card(s, s["country"]) for s in local] + ([promo] if promo else [])) + "\n  </div>\n")
     if intl:
         sections += (f'  <h2 class="section">International suppliers shipping to {e(c["name"])} ({len(intl)})</h2>\n  <div class="grid">\n'
                      + "\n".join(card(s, "") for s in intl) + "\n  </div>\n")
