@@ -55,7 +55,7 @@ def main() -> None:
             continue
         keys = ALIASES.get(page.stem, [norm(m.group(1))])
         match = [s for s in feat if any(k in norm(p) for p in s["peptides"] for k in keys)]
-        match += [s for s in sponsors if page.stem in s["guides"] and s not in match][:3]
+        match += [s for s in sponsors if page.stem in s["guides"] and s not in match]
         if match:
             h2 = re.search(r'<h2 class="section">[^<]*Suppliers</h2>\s*<p[^>]*>.*?</p>\n', src, re.S)
             if h2:

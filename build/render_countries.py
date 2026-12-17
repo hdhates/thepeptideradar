@@ -188,12 +188,10 @@ def page(c: dict, sups: list[dict], all_countries: list[dict]) -> str:
             guide_links.append(f'<a href="/peptides/{slug}.html">{e(label)}</a>')
     others = "".join(f'<a href="/suppliers/{o["slug"]}.html">{o["flag"]} {e(o["short"])}</a>'
                      for o in all_countries if o["slug"] != c["slug"])
-    nfeat = sum(1 for s in rel if s["featured"])
-    left = max(0, 3 - nfeat)
-    promo = (f'    <a class="card promo" href="/advertise.html"><span class="promo-tag">★ {left} of 3 Featured spots open</span>\n'
+    promo = (f'    <a class="card promo" href="/advertise.html"><span class="promo-tag">★ Featured placement open</span>\n'
              f'      <div class="card-name">Your brand first on this page</div>\n'
-             f'      <div class="card-note">Featured suppliers appear at the top of the {e(c["short"])} page, the homepage and the directory. $99/month, cancel any time.</div>\n'
-             f'      <span class="card-cta promo-cta">Get featured →</span>\n    </a>') if left else ""
+             f'      <div class="card-note">Featured suppliers appear at the top of the {e(c["short"])} page, the homepage and the directory. From $39/month, live the same day.</div>\n'
+             f'      <span class="card-cta promo-cta">Get featured →</span>\n    </a>')
     sections = ""
     if local:
         sections += (f'  <h2 class="section">Suppliers based in {e(based)} ({nl})</h2>\n  <div class="grid">\n'
@@ -283,32 +281,12 @@ def hub(sups: list[dict]) -> str:
 
 
 
-def update_advertise_slots(sups: list[dict]) -> None:
-    """Write live Featured-slot availability into advertise.html."""
-    import re
-    adv = ROOT / "advertise.html"
-    html = adv.read_text(encoding="utf-8")
-    chips = []
-    for c in COUNTRIES:
-        n = sum(1 for s in sups if s["featured"] and ships_to(s, c))
-        left = max(0, 3 - n)
-        cls = "slot full" if left == 0 else ("slot low" if left == 1 else "slot")
-        label = "Full" if left == 0 else f"{left} of 3 left"
-        chips.append(f'<span class="{cls}">{c["flag"]} {e(c["short"])} <b>{label}</b></span>')
-    block = ("<!--SLOTS-START-->\n  <div class=\"slots\"><span class=\"slots-title\">Featured Country spots right now</span>"
-             + "".join(chips) + "</div>\n  <!--SLOTS-END-->")
-    html2 = re.sub(r"<!--SLOTS-START-->.*?<!--SLOTS-END-->", block, html, flags=re.S)
-    if html2 != html:
-        adv.write_text(html2, encoding="utf-8")
-
-
 def main() -> None:
     sups = parse_suppliers()
     OUT.mkdir(exist_ok=True)
     for c in COUNTRIES:
         (OUT / f"{c['slug']}.html").write_text(page(c, sups, COUNTRIES), encoding="utf-8")
     (OUT / "index.html").write_text(hub(sups), encoding="utf-8")
-    update_advertise_slots(sups)
     print(f"Rendered {len(COUNTRIES)} country pages + hub from {len(sups)} suppliers")
 
 
