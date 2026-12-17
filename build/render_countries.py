@@ -75,6 +75,7 @@ def parse_suppliers() -> list[dict]:
             "shipsTo": arr("shipsTo"), "peptides": arr("catalog") or arr("peptides"),
             "featured": "featured:true" in line,
             "promo": s("promo"), "pitch": s("pitch"), "chips": arr("peptides"),
+            "spotlight": "spotlight:true" in line, "guides": arr("guides"),
         })
     return out
 

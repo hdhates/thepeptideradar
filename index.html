@@ -1196,8 +1196,8 @@ function track(event, params){
 function trackClick(name, url, eventName){
   track(eventName||'Clicked Supplier - Visit Site', {supplier_name: name, supplier_url: url});
   var sup=(typeof suppliers!=='undefined')&&suppliers.find(function(x){return x.name===name;});
-  if(sup&&sup.featured){
-    url+=(url.indexOf('?')>-1?'&':'?')+'utm_source=thepeptideradar&utm_medium=referral&utm_campaign=featured';
+  if(sup&&(sup.featured||sup.spotlight)){
+    url+=(url.indexOf('?')>-1?'&':'?')+'utm_source=thepeptideradar&utm_medium=referral&utm_campaign='+(sup.featured?'featured':'spotlight');
     window.open(url,'_blank','noopener');
   } else {
     window.open(url,'_blank','noopener,noreferrer');
@@ -1507,7 +1507,7 @@ function dataSignals(s){
   if(has('janoshik')||has('chromate')||has('hplc')||has('ms tested')||has('ms verified')||has('3rd party')||has('public test results')){signals.push({type:'good',text:'Third-party lab source listed'});} else if(has('lab tested')){signals.push({type:'info',text:'Lab testing reported by supplier'});} else {signals.push({type:'warn',text:'Lab source not listed'});}
   if(s.coaCount&&s.coaCount>1){signals.push({type:'good',text:s.coaCount+' COAs referenced'});}
   if((s.reviews||0)>0){signals.push({type:'good',text:s.reviews+' customer review'+(s.reviews===1?'':'s')+' surfaced'});} else {signals.push({type:'info',text:'Open for reviews'});}
-  if(s.featured){signals=signals.filter(function(x){return x.type==='good';});signals.push({type:'good',text:'Tracked link: visits show in their analytics'});}
+  if(s.featured||s.spotlight){signals=signals.filter(function(x){return x.type==='good';});signals.push({type:'good',text:'Tracked link: visits show in their analytics'});}
   return signals.slice(0,5);
 }
 function renderDataSignals(s){
@@ -1531,8 +1531,8 @@ function buildCard(s){
   var judgeLink=s.judgeUrl?'<a href="'+s.judgeUrl+'" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="color:var(--green);font-size:10px;text-decoration:none;margin-left:8px;">✓ Judge.me</a>':'';
 
   var cardClick=s.url2?'':'onclick="trackClick(\''+nameEsc+'\',\''+s.url+'\')"';
-  var html='<div class="scard'+(s.featured?' scard-featured':'')+'" '+cardClick+'>';
-  if(s.featured){html+='<a class="scard-featured-badge" href="/advertise.html" onclick="event.stopPropagation()" style="text-decoration:none;">★ Featured</a>';}
+  var html='<div class="scard'+((s.featured||s.spotlight)?' scard-featured':'')+'" '+cardClick+'>';
+  if(s.featured||s.spotlight){html+='<a class="scard-featured-badge" href="/advertise.html" onclick="event.stopPropagation()" style="text-decoration:none;">★ '+(s.featured?'Featured':'Spotlight')+'</a>';}
   html+='<div class="scard-top"><div class="scard-name">'+s.name+newBadge+'</div>'+topBadge+'</div>';
   html+='<div class="scard-country">'+flagEmoji(s.country)+s.country+(s.note&&!s.warning?' <span style="color:var(--green);font-size:11px;margin-left:6px;">'+s.note+'</span>':'')+'</div>';
   html+='<div class="supplier-angle">✓ '+supplierAngle(s)+'</div>';
@@ -1543,7 +1543,7 @@ function buildCard(s){
   if(s.featuredReview){html+='<div class="scard-review">"'+s.featuredReview+'"</div>';}
   if(s.coaCount&&s.verified){html+='<div class="coa-badge">✓ '+s.coaCount+' '+(s.coaSource||'lab')+' COAs reviewed</div>';}
   if(s.peptides&&s.peptides.length){
-    var visiblePeps=s.peptides.slice(0,s.featured?8:4);
+    var visiblePeps=s.peptides.slice(0,(s.featured||s.spotlight)?8:4);
     var extraPeps=(s.catalog||s.peptides).length-visiblePeps.length;
     var pepHtml=visiblePeps.map(function(p){var em=getPeptideEmoji(p);return '<span class="peptide-tag">'+(em?em+' ':'')+p+'</span>';}).join('');
     if(extraPeps>0)pepHtml+='<span class="peptide-tag" style="color:rgba(82,190,115,0.4);border-color:rgba(82,190,115,0.1);">+'+extraPeps+' more</span>';
@@ -1586,6 +1586,8 @@ function renderGrid(){
   const sorted=[...suppliers].sort(function(a,b){
     if(a.featured&&!b.featured)return -1;
     if(!a.featured&&b.featured)return 1;
+    if(a.spotlight&&!b.spotlight)return -1;
+    if(!a.spotlight&&b.spotlight)return 1;
     if(a.warning&&!b.warning)return 1;
     if(!a.warning&&b.warning)return -1;
     if(priorityIsEurope){
@@ -1811,9 +1813,11 @@ function renderHomeTop(){
   var el=document.getElementById('home-top');if(!el)return;
   var score=function(s){return (s.verified?100:0)+s.rating*Math.log(1+Math.min(s.reviews||0,200));};
   var feat=suppliers.filter(function(s){return s.featured;});
-  var rest=suppliers.filter(function(s){return !s.featured&&s.verified&&(s.note||'').indexOf('⚠')<0;}).sort(function(a,b){return score(b)-score(a);});
+  var spot=suppliers.filter(function(s){return s.spotlight&&!s.featured;}).sort(function(){return Math.random()-0.5;});
+  feat=feat.concat(spot.slice(0,2));
+  var rest=suppliers.filter(function(s){return !s.featured&&!s.spotlight&&s.verified&&(s.note||'').indexOf('⚠')<0;}).sort(function(a,b){return score(b)-score(a);});
   var pick=feat.concat(rest).slice(0,5);
-  var promo='<div class="scard-promo"><div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#ffc107;font-weight:700;margin-bottom:8px;">★ Featured spot available</div><div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:18px;font-weight:800;color:var(--text);margin-bottom:8px;line-height:1.2;">Your brand here, first on the homepage</div><div style="font-size:13px;color:var(--text3);line-height:1.6;max-width:300px;">Featured suppliers show first on the homepage, the directory and their country page. Max 3 per country.</div></div><a class="visit-btn" href="/advertise.html" style="background:transparent;color:#ffc107;border:0.5px solid rgba(255,193,7,0.45);text-decoration:none;">Get featured →</a></div>';
+  var promo='<div class="scard-promo"><div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#ffc107;font-weight:700;margin-bottom:8px;">★ Featured spot available</div><div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:18px;font-weight:800;color:var(--text);margin-bottom:8px;line-height:1.2;">Your brand here, first on the homepage</div><div style="font-size:13px;color:var(--text3);line-height:1.6;max-width:300px;">Featured suppliers show first on the homepage, the directory and their country page. Plans from $39/month.</div></div><a class="visit-btn" href="/advertise.html" style="background:transparent;color:#ffc107;border:0.5px solid rgba(255,193,7,0.45);text-decoration:none;">Get featured →</a></div>';
   el.innerHTML=pick.map(buildCard).join('')+promo;
   var EU=['Austria','Belgium','Bulgaria','Croatia','Cyprus','Czech Republic','Denmark','Estonia','Finland','France','Germany','Greece','Hungary','Ireland','Italy','Latvia','Lithuania','Luxembourg','Malta','Netherlands','Poland','Portugal','Romania','Slovakia','Slovenia','Spain','Sweden'];
   document.querySelectorAll('.cc-count').forEach(function(n){var c=n.getAttribute('data-c');

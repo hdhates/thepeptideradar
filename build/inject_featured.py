@@ -41,7 +41,9 @@ def block(sups: list[dict], compound: str) -> str:
 
 
 def main() -> None:
-    feat = [s for s in parse_suppliers() if s["featured"]]
+    sups = parse_suppliers()
+    feat = [s for s in sups if s["featured"]]
+    sponsors = [s for s in sups if s["guides"]]
     done = 0
     for page in sorted((ROOT / "peptides").glob("*.html")):
         if page.stem == "index":
@@ -53,6 +55,7 @@ def main() -> None:
             continue
         keys = ALIASES.get(page.stem, [norm(m.group(1))])
         match = [s for s in feat if any(k in norm(p) for p in s["peptides"] for k in keys)]
+        match += [s for s in sponsors if page.stem in s["guides"] and s not in match][:3]
         if match:
             h2 = re.search(r'<h2 class="section">[^<]*Suppliers</h2>\s*<p[^>]*>.*?</p>\n', src, re.S)
             if h2:
