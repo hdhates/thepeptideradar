@@ -105,11 +105,16 @@ def card(s: dict, here: str) -> str:
     tags = "".join(f'<span class="tag">{e(t)}</span>' for t in s["tags"][:4])
     note = f'<div class="card-note">{e(s["note"])}</div>' if s["note"] else ""
     badge = '<span class="badge">Featured · paid placement</span>' if s["featured"] else ""
+    if s["featured"]:
+        href = s["url"] + ("&" if "?" in s["url"] else "?") + "utm_source=thepeptideradar&utm_medium=referral&utm_campaign=featured"
+        rel = "noopener sponsored"
+    else:
+        href, rel = s["url"], "noopener noreferrer nofollow"
     return (f'    <div class="card{" feat" if s["featured"] else ""}">{badge}\n'
             f'      <div class="card-name">{s["flag"]} {e(s["name"])}</div>\n'
             f'      <div class="card-meta">{e(meta)}</div>\n{note}\n'
             f'      <div class="card-tags">{tags}</div>\n'
-            f'      <a class="card-cta" href="{e(s["url"])}" target="_blank" rel="noopener noreferrer nofollow">Visit {e(s["name"])} →</a>\n'
+            f'      <a class="card-cta" href="{e(href)}" target="_blank" rel="{rel}">Visit {e(s["name"])} →</a>\n'
             f'    </div>')
 
 

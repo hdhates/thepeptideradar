@@ -8,6 +8,8 @@ from pathlib import Path
 
 BUILD = Path(__file__).resolve().parent
 STEPS = [
+    ("Render country pages", "render_countries.py"),
+    ("Inject Featured blocks into guides", "inject_featured.py"),
     ("Regenerate sitemap", "gen_sitemap.py"),
     ("Run SEO linter", "seo_check.py"),
 ]

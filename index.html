@@ -1191,7 +1191,13 @@ function track(event, params){
 
 function trackClick(name, url, eventName){
   track(eventName||'Clicked Supplier - Visit Site', {supplier_name: name, supplier_url: url});
-  window.open(url,'_blank','noopener,noreferrer');
+  var sup=(typeof suppliers!=='undefined')&&suppliers.find(function(x){return x.name===name;});
+  if(sup&&sup.featured){
+    url+=(url.indexOf('?')>-1?'&':'?')+'utm_source=thepeptideradar&utm_medium=referral&utm_campaign=featured';
+    window.open(url,'_blank','noopener');
+  } else {
+    window.open(url,'_blank','noopener,noreferrer');
+  }
 }
 
 function suggestSupplier(){
