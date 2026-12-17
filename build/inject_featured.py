@@ -8,7 +8,7 @@ import html
 import re
 from pathlib import Path
 
-from render_countries import parse_suppliers, ROOT
+from render_countries import parse_suppliers, featured_card, ROOT
 
 START, END = "<!--FEATURED-START-->", "<!--FEATURED-END-->"
 UTM = "utm_source=thepeptideradar&utm_medium=referral&utm_campaign=featured"
@@ -35,16 +35,7 @@ def utm(url: str) -> str:
 
 def block(sups: list[dict], compound: str) -> str:
     e = html.escape
-    cards = []
-    for s in sups:
-        cards.append(
-            f'    <div class="card" style="border-color:rgba(255,193,7,.45);background:linear-gradient(145deg,rgba(255,193,7,.06),transparent 60%)">\n'
-            f'      <div style="color:#ffc107;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px">★ Featured · paid placement</div>\n'
-            f'      <div class="card-name">{s["flag"]} {e(s["name"])}</div>\n'
-            f'      <div class="card-meta">{e(s["country"])}{" · " + e(s["shipping"]) if s["shipping"] else ""}</div>\n'
-            + (f'      <div class="card-note">{e(s["note"])}</div>\n' if s["note"] else "")
-            + f'      <a class="card-cta" href="{e(utm(s["url"]))}" target="_blank" rel="noopener sponsored">Visit {e(s["name"])} →</a>\n'
-            f'    </div>')
+    cards = [featured_card(s) for s in sups]
     return (f'{START}\n  <div class="grid" style="margin-bottom:18px">\n' + "\n".join(cards)
             + f'\n  </div>\n  {END}\n')
 

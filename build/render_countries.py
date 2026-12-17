@@ -74,6 +74,7 @@ def parse_suppliers() -> list[dict]:
             "note": s("note"), "shipping": s("shipping"), "tags": arr("tags"),
             "shipsTo": arr("shipsTo"), "peptides": arr("catalog") or arr("peptides"),
             "featured": "featured:true" in line,
+            "promo": s("promo"), "pitch": s("pitch"), "chips": arr("peptides"),
         })
     return out
 
@@ -98,10 +99,28 @@ EXTRA_CSS = ("<style>.promo{border-style:dashed!important;border-color:rgba(255,
 e = html.escape
 
 
+def featured_card(s: dict, meta: str | None = None) -> str:
+    """Rich gold card for paid Featured suppliers (country pages + guides)."""
+    href = s["url"] + ("&" if "?" in s["url"] else "?") + "utm_source=thepeptideradar&utm_medium=referral&utm_campaign=featured"
+    meta = meta or (s["country"] + (f" · {s['shipping']}" if s["shipping"] and not s["shipping"].lower().startswith("see ") else ""))
+    chips = "".join(f'<span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">{e(p)}</span>' for p in (s["chips"] or s["peptides"])[:8])
+    promo = (f'      <div style="background:rgba(255,193,7,.1);border:.5px solid rgba(255,193,7,.45);color:#ffd54f;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;margin:10px 0">{e(s["promo"])}</div>\n' if s["promo"] else "")
+    return (f'    <div class="card feat" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">\n'
+            f'      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:linear-gradient(90deg,rgba(255,193,7,.2),rgba(255,193,7,.06));border:.5px solid rgba(255,193,7,.5);color:#ffc107;font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:100px;text-transform:uppercase">★ Featured</span><span style="color:#ffc107;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">COAs published</span></div>\n'
+            f'      <div class="card-name" style="font-size:1.15em">{s["flag"]} {e(s["name"])}</div>\n'
+            f'      <div class="card-meta">{e(meta)}</div>\n'
+            f'      <div class="card-note" style="color:inherit;opacity:.9">{e(s["pitch"] or s["note"])}</div>\n{promo}'
+            f'      <div class="card-tags">{chips}</div>\n'
+            f'      <a class="card-cta" href="{e(href)}" target="_blank" rel="noopener sponsored" style="background:linear-gradient(90deg,#ffc107,#ffb300);color:#111;border-color:#ffc107;font-weight:800">Visit {e(s["name"])} →</a>\n'
+            f'    </div>')
+
+
 def card(s: dict, here: str) -> str:
     meta = s["country"] if s["country"] == here else f"Ships from {s['country']}"
     if s["shipping"] and not s["shipping"].lower().startswith("see "):
         meta += f" · {s['shipping']}"
+    if s["featured"]:
+        return featured_card(s, meta)
     tags = "".join(f'<span class="tag">{e(t)}</span>' for t in s["tags"][:4])
     note = f'<div class="card-note">{e(s["note"])}</div>' if s["note"] else ""
     badge = '<span class="badge">Featured · paid placement</span>' if s["featured"] else ""
