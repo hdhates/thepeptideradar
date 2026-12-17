@@ -100,6 +100,10 @@ EXTRA_CSS = ("<style>.promo{border-style:dashed!important;border-color:rgba(255,
 e = html.escape
 
 
+def vslug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
 def featured_card(s: dict, meta: str | None = None) -> str:
     """Rich gold card for paid Featured suppliers (country pages + guides)."""
     href = s["url"] + ("&" if "?" in s["url"] else "?") + "utm_source=thepeptideradar&utm_medium=referral&utm_campaign=featured"
@@ -108,7 +112,7 @@ def featured_card(s: dict, meta: str | None = None) -> str:
     promo = (f'      <div style="background:rgba(255,193,7,.1);border:.5px solid rgba(255,193,7,.45);color:#ffd54f;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;margin:10px 0">{e(s["promo"])}</div>\n' if s["promo"] else "")
     return (f'    <div class="card feat" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">\n'
             f'      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:linear-gradient(90deg,rgba(255,193,7,.2),rgba(255,193,7,.06));border:.5px solid rgba(255,193,7,.5);color:#ffc107;font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:100px;text-transform:uppercase">★ Featured</span><span style="color:#ffc107;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">COAs published</span></div>\n'
-            f'      <div class="card-name" style="font-size:1.15em">{s["flag"]} {e(s["name"])}</div>\n'
+            f'      <div class="card-name" style="font-size:1.15em"><a href="/vendors/{vslug(s["name"])}.html" style="color:inherit">{s["flag"]} {e(s["name"])}</a></div>\n'
             f'      <div class="card-meta">{e(meta)}</div>\n'
             f'      <div class="card-note" style="color:inherit;opacity:.9">{e(s["pitch"] or s["note"])}</div>\n{promo}'
             f'      <div class="card-tags">{chips}</div>\n'
@@ -131,7 +135,7 @@ def card(s: dict, here: str) -> str:
     else:
         href, rel = s["url"], "noopener noreferrer nofollow"
     return (f'    <div class="card{" feat" if s["featured"] else ""}">{badge}\n'
-            f'      <div class="card-name">{s["flag"]} {e(s["name"])}</div>\n'
+            f'      <div class="card-name"><a href="/vendors/{vslug(s["name"])}.html" style="color:inherit">{s["flag"]} {e(s["name"])}</a></div>\n'
             f'      <div class="card-meta">{e(meta)}</div>\n{note}\n'
             f'      <div class="card-tags">{tags}</div>\n'
             f'      <a class="card-cta" href="{e(href)}" target="_blank" rel="{rel}">Visit {e(s["name"])} →</a>\n'

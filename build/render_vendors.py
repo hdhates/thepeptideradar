@@ -1,0 +1,209 @@
+"""Render one profile page per supplier (/vendors/<slug>.html) plus the /vendors/ hub,
+from the `suppliers` array and the angles/reasons maps in index.html.
+
+Usage:  python build/render_vendors.py
+"""
+from __future__ import annotations
+
+import json
+import re
+
+from render_countries import (BASE, COUNTRIES, EXTRA_CSS, FOOTER, GUIDES, HEAD_ASSETS, NAV, ROOT, YEAR,
+                              card, e, parse_suppliers, ships_to)
+
+OUT = ROOT / "vendors"
+SRC = (ROOT / "index.html").read_text(encoding="utf-8")
+
+GUIDE_SLUGS = {g.stem for g in (ROOT / "peptides").glob("*.html") if g.stem != "index"}
+PEP_TO_GUIDE = {
+    "BPC-157": "bpc-157", "TB-500": "tb-500", "GHK-Cu": "ghk-cu", "NAD+": "nad", "Retatrutide": "retatrutide",
+    "Tirzepatide": "tirzepatide", "Semaglutide": "semaglutide", "Ipamorelin": "ipamorelin", "MOTS-c": "mots-c",
+    "Tesamorelin": "tesamorelin", "Semax": "semax", "Selank": "selank", "AOD-9604": "aod-9604",
+    "CJC-1295 / Ipamorelin": "cjc-1295-ipamorelin", "Epithalon": "epithalon", "Epitalon": "epithalon",
+    "GHRP-6": "ghrp-6", "Hexarelin": "hexarelin", "IGF-1 LR3": "igf-1-lr3", "LL-37": "ll-37",
+    "Melanotan II": "melanotan-ii", "PT-141": "pt-141", "Sermorelin": "sermorelin",
+    "Thymosin Alpha-1": "thymosin-alpha-1",
+}
+
+VCSS = ("<style>.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 36px}"
+        ".fact{background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px}"
+        ".fact b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}"
+        ".fact span{font-size:15px;color:var(--text)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px}"
+        ".chips a,.chips span{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:6px 12px;font-size:14px;color:var(--text)}"
+        ".chips a{border-color:rgba(78,207,122,.45)}.visit{display:inline-block;background:var(--green);color:#0a0a0f;font-weight:700;"
+        "padding:12px 22px;border-radius:10px;margin:4px 0 32px}.owner{border:1px dashed rgba(255,193,7,.45);border-radius:14px;"
+        "padding:18px 20px;margin:40px 0}.owner a{color:#ffc107;font-weight:700}.vlist{columns:3 220px;font-size:15px;line-height:2}"
+        "</style>")
+
+
+def js_map(name: str) -> dict:
+    i = SRC.index(f"var {name}={{")
+    body = SRC[i:SRC.index("\n  };", i)]
+    out = {}
+    for k, v in re.findall(r"^\s*'((?:[^'\\]|\\.)*)':'((?:[^'\\]|\\.)*)'", body, re.M):
+        out[k.replace("\\'", "'")] = v.replace("\\'", "'")
+    return out
+
+
+def slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def domain(url: str) -> str:
+    return re.sub(r"^https?://(www\.)?", "", url).rstrip("/").split("/")[0]
+
+
+def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
+    sl = slug(s["name"])
+    url = f"{BASE}/vendors/{sl}.html"
+    angle = angles.get(s["name"], "")
+    about = reasons.get(s["name"]) or s["pitch"] or s["note"] or f"{s['name']} is a research peptide supplier based in {s['country']}."
+    third = "3rd Party COA" in s["tags"]
+    countries = sorted(set(s["shipsTo"]) | {s["country"]})
+    ships = ", ".join(countries)
+    coa_text = ("Yes. The supplier publishes third-party certificates of analysis; check that the lot number matches your order."
+                if third else "Lab reports are not shown publicly in our data. Ask the supplier for a batch-matched certificate before ordering.")
+    title = f"{s['name']} Review ({YEAR}): COAs, Testing & Shipping"
+    if len(title) <= 50:
+        title += " | ThePeptideRadar"
+    desc = (f"{s['name']} ({domain(s['url'])}): {angle or 'research peptide supplier'}. "
+            f"Ships to {ships}. Testing, COAs, catalog and alternatives compared.")[:300]
+    faqs = [
+        (f"Is {s['name']} legit?",
+         f"{s['name']} is listed on ThePeptideRadar with the data it publishes: {('third-party COAs' if third else 'no public third-party COAs in our data')}, based in {s['country']}. "
+         "We do not test products ourselves. Check that any certificate names an independent lab and matches your batch."),
+        (f"Where does {s['name']} ship?", f"Based in {s['country']}, it ships to: {ships}. " + (s["shipping"] + "." if s["shipping"] else "")),
+        (f"Does {s['name']} publish COAs?", coa_text),
+        (f"What does {s['name']} sell?",
+         f"Compounds listed include {', '.join(s['peptides'][:12])}." if s["peptides"] else "See the supplier's site for its current catalog."),
+    ]
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+    org_ld = {"@context": "https://schema.org", "@type": "Organization", "name": s["name"], "url": s["url"],
+              "description": about, "address": {"@type": "PostalAddress", "addressCountry": s["country"]}}
+    crumb_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Suppliers", "item": BASE + "/vendors/"},
+        {"@type": "ListItem", "position": 3, "name": s["name"], "item": url}]}
+    if s["featured"]:
+        href = s["url"] + ("&" if "?" in s["url"] else "?") + "utm_source=thepeptideradar&utm_medium=referral&utm_campaign=featured"
+        rel = "noopener sponsored"
+    else:
+        href, rel = s["url"], "noopener noreferrer nofollow"
+    chips = "".join(
+        f'<a href="/peptides/{PEP_TO_GUIDE[p]}.html">{e(p)}</a>' if PEP_TO_GUIDE.get(p) in GUIDE_SLUGS else f"<span>{e(p)}</span>"
+        for p in s["peptides"])
+    home_c = next((c for c in COUNTRIES if s["country"] in c["match"]), None)
+    pool = [o for o in sups if o["name"] != s["name"] and home_c and ships_to(o, home_c)]
+    pool.sort(key=lambda o: (not o["featured"], "3rd Party COA" not in o["tags"], o["name"].lower()))
+    alts = pool[:6]
+    alt_html = ("  <h2 class=\"section\">Alternatives to " + e(s["name"]) + "</h2>\n  <div class=\"grid\">\n"
+                + "\n".join(card(o, s["country"]) for o in alts) + "\n  </div>\n") if alts else ""
+    country_link = f'<a href="/suppliers/{home_c["slug"]}.html">{home_c["flag"]} All suppliers in {e(home_c["short"])}</a>' if home_c else ""
+    badge = ('<span class="badge" style="background:#ffc107">★ Featured · paid placement</span>' if s["featured"] else "")
+    facts = [("Based in", f"{s['flag']} {s['country']}"), ("Ships to", ships),
+             ("Shipping", s["shipping"] or "See supplier site"),
+             ("Lab testing", "Third-party COAs published" if third else "Ask the supplier for lab reports"),
+             ("Website", domain(s["url"]))]
+    if s["promo"]:
+        facts.append(("Current offer", s["promo"]))
+    facts_html = "".join(f'<div class="fact"><b>{e(k)}</b><span>{e(v)}</span></div>' for k, v in facts)
+    faq_html = "\n".join(f"  <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faqs)
+    note = f"<p>{e(s['note'])}</p>" if s["note"] and s["note"] not in about else ""
+    return f"""<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}"/>
+<link rel="canonical" href="{url}"/>
+<meta property="og:title" content="{e(s['name'])} Review: COAs, Lab Testing &amp; Shipping"/>
+<meta property="og:description" content="{e(desc)}"/>
+<meta property="og:url" content="{url}"/>
+<meta property="og:image" content="{BASE}/og-image.png"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="google" content="notranslate"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<script type="application/ld+json">{json.dumps(org_ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>
+{HEAD_ASSETS.replace("</head>", EXTRA_CSS + VCSS + "\n</head>")}
+<body>
+{NAV}
+<main>
+  <div class="crumb"><a href="/">Home</a> / <a href="/vendors/">Suppliers</a> / {e(s["name"])}</div>
+  {badge}
+  <h1>{e(s["name"])} <em>Review</em></h1>
+  <p class="lead">{e(angle or s["note"] or "Research peptide supplier")}. Independent summary of what {e(s["name"])} publishes: testing, COAs, shipping and catalog.</p>
+  <div class="facts">{facts_html}</div>
+  <a class="visit" href="{e(href)}" target="_blank" rel="{rel}">Visit {e(s["name"])} →</a>
+  <div class="intro">
+    <h2>About {e(s["name"])}</h2>
+    <p>{e(about)}</p>
+    {note}
+    <p>ThePeptideRadar is an independent directory, not a vendor. We summarize what each supplier publishes so you can check it yourself. Products are sold for laboratory research use only.</p>
+  </div>
+  <h2 class="section">Compounds listed</h2>
+  <div class="chips">{chips or "<span>See supplier site</span>"}</div>
+{alt_html}
+  <div class="countries">{country_link}<a href="/vendors/">All suppliers A to Z</a></div>
+  <h2 class="section">Frequently Asked Questions</h2>
+{faq_html}
+  <div class="owner">Is this your company? Featured suppliers appear first on their country pages, the homepage and matching guides. <a href="/advertise.html">See plans from $39/month →</a></div>
+</main>
+{FOOTER}"""
+
+
+def hub(sups: list[dict]) -> str:
+    items = "".join(f'<li><a href="/vendors/{slug(s["name"])}.html">{s["flag"]} {e(s["name"])}</a></li>'
+                    for s in sorted(sups, key=lambda s: s["name"].lower()))
+    title = f"All Research Peptide Suppliers A to Z ({YEAR}) | ThePeptideRadar"
+    desc = f"Profiles of {len(sups)} research peptide suppliers: where they ship, whether they publish COAs, testing labs and catalogs."
+    return f"""<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}"/>
+<link rel="canonical" href="{BASE}/vendors/"/>
+<meta property="og:title" content="All Research Peptide Suppliers A to Z"/>
+<meta property="og:description" content="{e(desc)}"/>
+<meta property="og:url" content="{BASE}/vendors/"/>
+<meta property="og:image" content="{BASE}/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+{HEAD_ASSETS.replace("</head>", EXTRA_CSS + VCSS + "\n</head>")}
+<body>
+{NAV}
+<main>
+  <div class="crumb"><a href="/">Home</a> / Suppliers A to Z</div>
+  <h1>Research Peptide Suppliers <em>A to Z</em></h1>
+  <p class="lead">{len(sups)} supplier profiles with shipping countries, published COAs and catalogs. Looking by location instead? <a href="/suppliers/">Browse by country</a>.</p>
+  <ul class="vlist">{items}</ul>
+</main>
+{FOOTER}"""
+
+
+def main() -> None:
+    sups = parse_suppliers()
+    angles, reasons = js_map("angles"), js_map("reasons")
+    OUT.mkdir(exist_ok=True)
+    keep = set()
+    for s in sups:
+        f = OUT / f"{slug(s['name'])}.html"
+        f.write_text(page(s, sups, angles, reasons), encoding="utf-8")
+        keep.add(f.name)
+    for old in OUT.glob("*.html"):
+        if old.name != "index.html" and old.name not in keep:
+            old.unlink()
+    (OUT / "index.html").write_text(hub(sups), encoding="utf-8")
+    print(f"Rendered {len(sups)} vendor pages + hub")
+
+
+if __name__ == "__main__":
+    main()
