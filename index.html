@@ -1557,7 +1557,7 @@ function buildCard(s){
   var cardClick=s.url2?'':'onclick="trackClick(\''+nameEsc+'\',\''+s.url+'\')"';
   var html='<div class="scard'+((s.featured||s.spotlight)?' scard-featured':'')+'" '+cardClick+'>';
   if(s.featured||s.spotlight){html+='<a class="scard-featured-badge" href="/advertise.html" onclick="event.stopPropagation()" style="text-decoration:none;">★ '+(s.featured?'Featured':'Spotlight')+'</a>';}
-  html+='<div class="scard-top"><div class="scard-name">'+s.name+newBadge+'</div>'+topBadge+'</div>';
+  html+='<div class="scard-top"><div class="scard-name"><a href="/vendors/'+s.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.html" style="color:inherit;text-decoration:none" onclick="event.stopPropagation()">'+s.name+'</a>'+newBadge+'</div>'+topBadge+'</div>';
   html+='<div class="scard-country">'+flagEmoji(s.country)+s.country+(s.note&&!s.warning?' <span style="color:var(--green);font-size:11px;margin-left:6px;">'+s.note+'</span>':'')+'</div>';
   html+='<div class="supplier-angle">✓ '+supplierAngle(s)+'</div>';
   html+='<div class="scard-about">'+(s.pitch||clickReason(s))+'</div>';
