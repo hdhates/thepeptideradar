@@ -1,0 +1,17 @@
+{"collected":"2026-12-17","note":"Single-vial list prices seen on vendor sites; sale prices flagged.","prices":{
+"Core Peptides":{"cur":"USD","BPC-157 10mg":97,"TB-500 10mg":140,"GHK-Cu 50mg":58},
+"Swiss Chems":{"cur":"USD","TB-500 10mg":42.36,"GHK-Cu 50mg":68.95},
+"Researched Peptides":{"cur":"CAD","sale":true,"BPC-157 10mg":71.24,"TB-500 10mg":71.24,"GHK-Cu 50mg":44.99,"NAD+ 500mg":89.99},
+"Anglo Peptides":{"cur":"CAD","BPC-157 10mg":72.99,"TB-500 10mg":77.99,"GHK-Cu 50mg":43.99,"NAD+ 500mg":50.99},
+"Popular Peptides":{"cur":"CAD","BPC-157 10mg":54.99,"TB-500 10mg":59.99,"NAD+ 500mg":59.99},
+"Premier Peptides":{"cur":"CAD","BPC-157 10mg":104.99,"GHK-Cu 50mg":64.99,"NAD+ 500mg":119.99},
+"Research Peptides UK":{"cur":"GBP","BPC-157 10mg":25,"TB-500 10mg":40,"GHK-Cu 50mg":25,"NAD+ 500mg":65},
+"PeptidesX":{"cur":"GBP","BPC-157 10mg":27.95,"TB-500 10mg":27.95,"GHK-Cu 50mg":24.99,"NAD+ 500mg":55.5},
+"Peptify UK":{"cur":"GBP","sale":true,"BPC-157 10mg":22.94,"GHK-Cu 50mg":16.99,"NAD+ 500mg":38.24},
+"PurePeps":{"cur":"AUD","BPC-157 10mg":70,"TB-500 10mg":90,"GHK-Cu 50mg":55,"NAD+ 500mg":70},
+"Synapse Peptides":{"cur":"AUD","BPC-157 10mg":75,"TB-500 10mg":90,"GHK-Cu 50mg":77,"NAD+ 500mg":99},
+"Australian Research Peptides":{"cur":"AUD","sale":true,"BPC-157 10mg":79.99,"TB-500 10mg":95.99,"NAD+ 500mg":95.99},
+"Purexa Peptide":{"cur":"EUR","BPC-157 10mg":38.99,"TB-500 10mg":34.99,"GHK-Cu 50mg":39.99,"NAD+ 500mg":78.99},
+"Smart Peptides":{"cur":"EUR","BPC-157 10mg":39.9,"TB-500 10mg":49.9,"GHK-Cu 50mg":34.9,"NAD+ 500mg":69.9},
+"GPeptides":{"cur":"EUR","GHK-Cu 50mg":27.9}
+}}
