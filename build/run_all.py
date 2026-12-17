@@ -11,6 +11,7 @@ STEPS = [
     ("Render country pages", "render_countries.py"),
     ("Render vendor profile pages", "render_vendors.py"),
     ("Inject Featured blocks into guides", "inject_featured.py"),
+    ("Inject directory lists into guides", "inject_directory_lists.py"),
     ("Regenerate sitemap", "gen_sitemap.py"),
     ("Run SEO linter", "seo_check.py"),
 ]
