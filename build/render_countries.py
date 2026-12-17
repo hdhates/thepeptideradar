@@ -282,12 +282,33 @@ def hub(sups: list[dict]) -> str:
 {FOOTER}"""
 
 
+
+def update_advertise_slots(sups: list[dict]) -> None:
+    """Write live Featured-slot availability into advertise.html."""
+    import re
+    adv = ROOT / "advertise.html"
+    html = adv.read_text(encoding="utf-8")
+    chips = []
+    for c in COUNTRIES:
+        n = sum(1 for s in sups if s["featured"] and ships_to(s, c))
+        left = max(0, 3 - n)
+        cls = "slot full" if left == 0 else ("slot low" if left == 1 else "slot")
+        label = "Full" if left == 0 else f"{left} of 3 left"
+        chips.append(f'<span class="{cls}">{c["flag"]} {e(c["short"])} <b>{label}</b></span>')
+    block = ("<!--SLOTS-START-->\n  <div class=\"slots\"><span class=\"slots-title\">Featured Country spots right now</span>"
+             + "".join(chips) + "</div>\n  <!--SLOTS-END-->")
+    html2 = re.sub(r"<!--SLOTS-START-->.*?<!--SLOTS-END-->", block, html, flags=re.S)
+    if html2 != html:
+        adv.write_text(html2, encoding="utf-8")
+
+
 def main() -> None:
     sups = parse_suppliers()
     OUT.mkdir(exist_ok=True)
     for c in COUNTRIES:
         (OUT / f"{c['slug']}.html").write_text(page(c, sups, COUNTRIES), encoding="utf-8")
     (OUT / "index.html").write_text(hub(sups), encoding="utf-8")
+    update_advertise_slots(sups)
     print(f"Rendered {len(COUNTRIES)} country pages + hub from {len(sups)} suppliers")
 
 

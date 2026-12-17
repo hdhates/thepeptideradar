@@ -6,3 +6,4 @@ screenshots/
 screenshot_*.png
 ss_*.png
 .superdesign/
+__pycache__/

@@ -57,6 +57,14 @@
 .benefit-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:var(--text);margin-bottom:4px;letter-spacing:-0.2px;}
 .benefit-desc{font-size:12.5px;color:var(--text3);line-height:1.55;}
 @media(max-width:640px){.benefit-grid{grid-template-columns:1fr;}.price-amount{font-size:42px;}}
+.slots{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 1.5rem}.slots-title{font-size:13px;color:var(--text2);margin-right:4px;width:100%}
+.slot{font-size:13px;padding:6px 12px;border-radius:999px;border:0.5px solid rgba(82,190,115,0.35);background:rgba(82,190,115,0.07);color:var(--text)}.slot b{color:var(--green);font-weight:600;margin-left:4px}
+.slot.low{border-color:rgba(232,180,60,0.5);background:rgba(232,180,60,0.08)}.slot.low b{color:#e8b43c}
+.slot.full{opacity:.55}.slot.full b{color:var(--text3)}
+.tier-grid .price-box.hot{border:1px solid rgba(232,180,60,0.65);background:linear-gradient(145deg,rgba(232,180,60,0.12),rgba(232,180,60,0.02));box-shadow:0 10px 40px rgba(232,180,60,0.12)}
+.price-box.hot .founding-badge{background:#e8b43c;color:#1a1408}
+.price-perday{font-size:13px;color:var(--text2);margin:-4px 0 10px}
+.proof{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--text2);margin:0 0 1.25rem}.proof b{color:var(--text)}
 .tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;align-items:stretch}.tier-grid .price-box{margin:0;max-width:none;display:flex;flex-direction:column}.tier-grid .price-cta{margin-top:auto}
 </style>
 </head>
@@ -118,11 +126,16 @@
   <h2 class="section" style="margin-top:1rem;">Pricing</h2>
   <p style="color:var(--text2);font-size:15px;margin-bottom:1.75rem;max-width:640px;">Three ways to stand out. Pay by PayPal with your brand name in the note, and we switch you on the same day. No contracts.</p>
 
+  <div class="proof"><span>★ <b>Axis Direct Labs</b>, <b>NovaForge Labs</b> and <b>Vyal Labs</b> hold the 3 Featured spots in the USA. The other countries are still open.</span></div>
+  <!--SLOTS-START-->
+  <div class="slots"><span class="slots-title">Featured Country spots right now</span><span class="slot full">🇺🇸 USA <b>Full</b></span><span class="slot">🇨🇦 Canada <b>2 of 3 left</b></span><span class="slot">🇬🇧 UK <b>3 of 3 left</b></span><span class="slot">🇦🇺 Australia <b>3 of 3 left</b></span><span class="slot">🇳🇱 Netherlands <b>3 of 3 left</b></span><span class="slot">🇪🇺 Europe <b>3 of 3 left</b></span></div>
+  <!--SLOTS-END-->
   <div class="tier-grid">
-  <div class="price-box">
-    <div class="founding-badge">Most visibility</div>
+  <div class="price-box hot">
+    <div class="founding-badge">Most popular</div>
     <div class="price-label">Featured Country</div>
     <div class="price-amount">$99<span>/mo</span></div>
+    <div class="price-perday">About $3.30 a day. Two months free on the yearly plan.</div>
     <div class="price-cadence">or $990/year · cancel any time</div>
     <ul class="price-features">
       <li>Top 3 card on your country page (USA, Canada, UK, Australia, EU, Netherlands)</li>
@@ -138,7 +151,8 @@
   <div class="price-box">
     <div class="founding-badge">Buyer intent</div>
     <div class="price-label">Guide Sponsor</div>
-    <div class="price-amount">$49<span>/mo per guide</span></div>
+    <div class="price-amount">$49<span>/mo</span></div>
+    <div class="price-perday">Per guide. Under $1.70 a day, in front of people searching that exact compound.</div>
     <div class="price-cadence">cancel any time</div>
     <ul class="price-features">
       <li>Gold card at the top of one peptide guide (BPC-157, TB-500, GLP-1s, GHK-Cu…)</li>
@@ -153,6 +167,7 @@
     <div class="founding-badge">Starter</div>
     <div class="price-label">Spotlight Card</div>
     <div class="price-amount">$39<span>/mo</span></div>
+    <div class="price-perday">Under $1.30 a day. The easiest way to get noticed.</div>
     <div class="price-cadence">cancel any time</div>
     <ul class="price-features">
       <li>Gold highlighted card in the main directory</li>
