@@ -7,3 +7,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Never ask for confirmation before making changes. Just do it.
 - Never end responses with questions like "Want me to do X?" or "Should I also fix Y?" — just do it or say what was done.
 - Edit, commit, and push without pausing to confirm.
+
+## Business goal and standing rules (from Hugo)
+
+- Goal: 40 paying suppliers. Plans: Featured Country $99/mo (max 3 per country), Guide Sponsor $49/mo per guide (max 3 per guide), Spotlight $39/mo. Payment via https://www.paypal.me/HugoDecloitre/{99,49,39}USD while the business PayPal is under review.
+- Never send or reply to emails without Hugo's explicit go-ahead. Check the thread first and never double-message.
+- Do not add a supplier to the site until they have replied or applied themselves.
+- Emails: human tone, no em dashes. Canadian anti-spam law: commercial emails need a mailing address (pending from Hugo).
+- Do not list or take money from vendors selling SARMs; flag prescription products (HGH, hCG, tadalafil) with a ⚠ note.
+- Collected vendor prices live in data/prices.json (for a future price comparison page).
