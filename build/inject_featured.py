@@ -56,7 +56,7 @@ def main() -> None:
         if page.stem == "index":
             continue
         src = page.read_text(encoding="utf-8")
-        src = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", src, flags=re.S)
+        src = re.sub(r"[ \t]*" + re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", src, flags=re.S)
         m = re.search(r"<h1>Where to Buy <em>(.*?)</em>", src)
         if not m:
             continue
