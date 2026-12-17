@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="56" viewBox="0 0 220 56" role="img" aria-label="Featured on ThePeptideRadar">
+<rect width="220" height="56" rx="12" fill="#0b0d0e" stroke="#ffc107" stroke-opacity=".6"/>
+<circle cx="28" cy="28" r="11" fill="none" stroke="#ffc107" stroke-width="2"/><circle cx="28" cy="28" r="5" fill="none" stroke="#ffc107" stroke-width="2"/><line x1="28" y1="28" x2="36" y2="20" stroke="#ffc107" stroke-width="2" stroke-linecap="round"/>
+<text x="48" y="24" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#ffc107">★ FEATURED ON</text>
+<text x="48" y="41" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="800" fill="#f0ede8">ThePeptideRadar</text>
+</svg>
