@@ -612,12 +612,13 @@ html{scroll-padding-top:80px;}
     <li><a href="#" onclick="showPage('directory');closeNav();return false;">Directory</a></li>
     <li><a href="/suppliers/" onclick="closeNav()">By Country</a></li>
     <li><a href="/peptides/" onclick="closeNav()">Peptide Guides</a></li>
-    <li><a href="#" onclick="showPage('contact');closeNav();return false;">Contact</a></li>
-    <li class="nav-cta-mobile"><a href="#" onclick="showPage('verify');closeNav();return false;">How We Review Data</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+    <li class="nav-cta-mobile"><a href="/methodology.html">How We Check Data</a></li>
     <li class="nav-cta-mobile"><a href="#" onclick="showPage('signup');closeNav();return false;">List your business</a></li>
     <li class="nav-cta-mobile"><a href="/advertise.html" onclick="closeNav()">For Suppliers</a></li>
   </ul>
-  <button class="nav-cta" onclick="showPage('verify')">How We Review Data</button>
+  <a class="nav-cta" href="/methodology.html" style="text-decoration:none">How We Check Data</a>
   <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -1006,16 +1007,17 @@ html{scroll-padding-top:80px;}
     <div class="footer-brand">
       <div class="logo"><svg width="22" height="22" viewBox="0 0 100 100" style="vertical-align:middle;margin-right:6px;" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#52be73" stroke-width="6"/><circle cx="50" cy="50" r="29" fill="none" stroke="#52be73" stroke-width="4" opacity=".6"/><circle cx="50" cy="50" r="14" fill="none" stroke="#52be73" stroke-width="3" opacity=".35"/><line x1="50" y1="50" x2="84" y2="18" stroke="#52be73" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#52be73"/></svg>ThePeptide<span>Radar</span></div>
       <div class="footer-tagline">The independent directory for finding peptide suppliers you can actually trust.</div>
-      <a href="#" onclick="showPage('contact');return false;" class="footer-email">Get in touch →</a>
+      <a href="mailto:peptideradar@gmail.com" class="footer-email">peptideradar@gmail.com</a>
     </div>
     <div class="footer-nav">
       <div class="footer-nav-title">Navigate</div>
       <div class="footer-links">
         <a href="#" onclick="showPage('directory');return false;">Directory</a>
-        <a href="#" onclick="showPage('verify');return false;">How Data Signals Work</a>
+        <a href="/methodology.html">How We Check Data</a>
+        <a href="/about.html">About</a>
         <a href="#" onclick="showPage('signup');return false;">List your business</a>
         <a href="/advertise.html">For Suppliers</a>
-        <a href="#" onclick="showPage('contact');return false;">Contact</a>
+        <a href="/contact.html">Contact</a>
       </div>
     </div>
     <div class="footer-nav">
@@ -1125,7 +1127,7 @@ const suppliers = [
   {name:"Particle Peptides",country:"Slovakia",flag:"🇸🇰",rating:5,reviews:0,tags:["Lab Tested","HPLC Tested","Endotoxin Tested","Heavy Metals Tested"],peptides:["BPC-157","TB-500","GHK-Cu","Ipamorelin","GLP-3"],catalog:["AOD-9604","BPC-157","CJC-1295 + DAC","DSIP","Epithalon","FOXO4-DRI","GHK-Cu","Copper Peptide","GHRP-2","GHRP-6","Hexarelin","Ipamorelin","KPV","LL-37","Melanotan 2","Melanotan II","MT-2","Mod GRF 1-29","MOTS-c","Pinealon","GLP-3","Selank","Semax","Thymalin","Thymosin Alpha 1","TB-500","Thymosin Beta-4"],shipping:"International: 1-8 days",verified:false,warning:true,url:"https://particlepeptides.com",note:"More data pending",shipsTo:["Austria","Belgium","Bermuda","Brazil","Bulgaria","Cyprus","Czech Republic","Denmark","Estonia","France","Germany","Greece","Hungary","India","Indonesia","Israel","Italy","Japan","Latvia","Lithuania","Malta","Netherlands","Poland","Portugal","Romania","Serbia","Slovakia","Slovenia","South Africa","Spain","Sweden","Switzerland","United Kingdom","United Arab Emirates"]},
   {name:"Peptide Centre",country:"Australia",flag:"🇦🇺",rating:5,reviews:0,tags:["Lab Tested","COA on file (lab source)","Janoshik Tested"],peptides:["Retatrutide","CJC-1295 / Ipamorelin","BPC-157 & TB-500","GHK-Cu","TB-500","IGF-1 LR3","Tesamorelin","Ipamorelin","MOTS-c"],shipping:"AU: 2 days · International: 3-7 days",verified:true,verifiedDate:"2026-05",isNew:true,url:"https://peptidecentre.com",coaCount:12,coaSource:"Janoshik",shipsTo:["Australia","United States","United Kingdom","Canada","New Zealand"]},
   {name:"Research Peptides Europe",country:"Spain",flag:"🇪🇸",rating:5,reviews:0,tags:["Lab Tested","3rd Party COA","Public Test Results"],peptides:["Retatrutide","Tesamorelin","BPC-157","GHK-Cu","Selank"],catalog:["Retatrutide","Tesamorelin","BPC-157","GHK-Cu","Selank"],shipping:"EU: 2-5 days (FedEx & UPS available)",verified:true,verifiedDate:"2026-05",isNew:true,url:"https://researchpeptideseurope.com/",note:"Ships EU-wide from Spain · COA page set up, reports not posted yet",coaSource:"3rd Party",shipsTo:["Austria","Belgium","Bulgaria","Croatia","Cyprus","Czech Republic","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Ireland","Italy","Latvia","Lithuania","Luxembourg","Malta","Netherlands","Poland","Portugal","Romania","Slovakia","Slovenia","Spain","Sweden","Switzerland"]},
-  {name:"CNC BioLabs",country:"Canada",flag:"🇨🇦",rating:5,reviews:0,tags:["Lab Tested","3rd Party COA","Endotoxin Tested"],peptides:["Retatrutide","BPC-157","TB-500","GHK-Cu","Tesamorelin","MOTS-c","NAD+"],catalog:["Retatrutide","BPC-157","TB-500","Thymosin Beta-4","GHK-Cu","Copper Peptide","Tesamorelin","MOTS-c","MOTS-C","NAD","NAD+","KPV","5-Amino-1MQ","FOXO4-DRI","Cerebrolysin"],shipping:"Canada: Express ~2 days",verified:true,verifiedDate:"2026-05",isNew:true,url:"https://cncbiolabs.com/",note:"Canada only · COAs on request · pays by Interac e-Transfer",shipsTo:["Canada"]},
+  {name:"CNC BioLabs",country:"Canada",flag:"🇨🇦",rating:5,reviews:0,tags:["Lab Tested","3rd Party COA","Endotoxin Tested"],peptides:["Retatrutide","BPC-157","TB-500","GHK-Cu","Tesamorelin","MOTS-c","NAD+"],catalog:["Retatrutide","BPC-157","TB-500","Thymosin Beta-4","GHK-Cu","Copper Peptide","Tesamorelin","MOTS-c","MOTS-C","NAD","NAD+","KPV","5-Amino-1MQ","FOXO4-DRI","Cerebrolysin"],shipping:"Canada: Express ~2 days",verified:true,verifiedDate:"2026-05",isNew:true,url:"https://cncbiolabs.com/",note:"Canada only · third-party COAs with endotoxin testing · pays by Interac e-Transfer",shipsTo:["Canada"]},
   {name:"Echo Peptides",country:"United States",flag:"🇺🇸",rating:5,reviews:0,tags:["Partial Lab Testing"],peptides:["Tirzepatide","Retatrutide","Semaglutide","BPC-157","TB-500"],catalog:["Tirzepatide","Retatrutide","Semaglutide","BPC-157","TB-500"],shipping:"See echopeptides.co for details",verified:false,isNew:true,url:"https://echopeptides.co/",note:"⚠ site not loading at last check (Dec 17, 2026)",shipsTo:["United States"]},
   {name:"Secra Labs",country:"United States",flag:"🇺🇸",rating:5,reviews:0,tags:["Lab Tested","HPLC Tested","MS Tested","COA Available"],peptides:["BPC-157","GHK-Cu","CJC-1295 / Ipamorelin","Retatrutide","GLP-3"],catalog:["BPC-157","GHK-Cu","CJC-1295 no DAC & Ipamorelin Blend","CJC-1295 No DAC","Retatrutide","GLP-3 RT","GLP-2 TRZ","GLP-1 SM","TB-500","BPC-157 & TB-500 Blend","Melanotan II","Melanotan 2","MT-2","Ipamorelin","Tesamorelin","KLOW Blend"],shipping:"USA: 2-5 days · Same-day dispatch",verified:true,verifiedDate:"2026-08",isNew:true,url:"https://secralabs.com",note:"COA via Freedom Diagnostics",shipsTo:["United States"]},
   {name:"C Suite Biologics",country:"United States",flag:"🇺🇸",rating:5,reviews:0,tags:["Lab Tested","Chromate Tested","COA on file (lab source)"],peptides:["Tirzepatide","Retatrutide","BPC-157","GHK-Cu","Tesamorelin"],catalog:["Tirzepatide","Retatrutide","GHK-Cu","BPC-157","TB-500","Thymosin Beta-4","Tesamorelin","CJC-1295 no DAC & Ipamorelin Blend","MOTS-c","MOTS-C","PT-141","Bremelanotide","Melanotan II","Melanotan 2","MT-2","Semax","Selank","KPV","Kisspeptin-10","KLOW Blend","GLOW 70 Blend"],shipping:"USA: see csuitebiologics.com",verified:true,verifiedDate:"2026-08",isNew:true,url:"https://csuitebiologics.com",coaCount:21,coaSource:"Chromate",shipsTo:["United States"]},

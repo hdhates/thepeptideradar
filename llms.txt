@@ -45,3 +45,8 @@
 - [Disclaimer](https://thepeptideradar.com/disclaimer.html)
 
 Products listed are sold by third parties for laboratory research use only. ThePeptideRadar does not sell peptides.
+
+## About
+- [About ThePeptideRadar](https://thepeptideradar.com/about.html): who runs the site and how it makes money
+- [How we check supplier data](https://thepeptideradar.com/methodology.html)
+- [Contact](https://thepeptideradar.com/contact.html)

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>How We Check Peptide Supplier Data | ThePeptideRadar</title>
+<meta name="description" content="What ThePeptideRadar records for each peptide supplier (third-party COAs, testing lab, batches, shipping), how it is checked, and what paid placements can't change."/>
+<link rel="canonical" href="https://thepeptideradar.com/methodology.html"/>
+<meta property="og:title" content="How We Check Peptide Supplier Data | ThePeptideRadar"/>
+<meta property="og:description" content="What ThePeptideRadar records for each peptide supplier (third-party COAs, testing lab, batches, shipping), how it is checked, and what paid placements can't change."/>
+<meta property="og:url" content="https://thepeptideradar.com/methodology.html"/>
+<meta property="og:image" content="https://thepeptideradar.com/og-image.png"/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://thepeptideradar.com/methodology.html", "name": "How We Check Supplier Data", "publisher": {"@type": "Organization", "@id": "https://thepeptideradar.com/#org", "name": "ThePeptideRadar", "url": "https://thepeptideradar.com/", "email": "peptideradar@gmail.com", "logo": "https://thepeptideradar.com/logo-512.png"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2XMV46J4N"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('config','G-Y2XMV46J4N',{anonymize_ip:true});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#4ecf7a;--bg:#0a0a0f;--bg2:#111118;--text:#f0ede8;--text2:rgba(240,237,232,0.6);--text3:rgba(240,237,232,0.35);--border:rgba(255,255,255,0.08);}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+a{color:var(--green);text-decoration:none;}
+nav{padding:1rem 2.5rem;display:flex;justify-content:space-between;align-items:center;border-bottom:0.5px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
+.logo{font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;color:var(--text);text-decoration:none;}
+.logo span{color:var(--green);}
+.logo svg{margin-right:8px;}
+.nav-links{list-style:none;display:flex;gap:2rem;align-items:center;}
+.nav-links a{font-size:14px;color:var(--text2);text-decoration:none;transition:color 0.2s;font-weight:500;}
+.nav-links a:hover{color:var(--green);}
+main{max-width:1100px;margin:0 auto;padding:48px 32px 80px;}
+.crumb{font-size:13px;color:var(--text3);margin-bottom:24px;}
+.crumb a{color:var(--text2);}
+h1{font-family:'Outfit',sans-serif;font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-bottom:16px;}
+h1 em{font-style:normal;color:var(--green);}
+.lead{font-size:18px;color:var(--text2);margin-bottom:32px;max-width:720px;}
+.intro{background:var(--bg2);border:0.5px solid var(--border);border-radius:14px;padding:28px;margin-bottom:48px;}
+.intro h2{font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;margin-bottom:12px;color:var(--green);text-transform:uppercase;letter-spacing:1px;}
+.intro p{font-size:15px;color:var(--text2);margin-bottom:12px;}
+.intro p:last-child{margin-bottom:0;}
+h2.section{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;letter-spacing:-0.5px;margin:0 0 20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:48px;}
+.card{background:var(--bg2);border:0.5px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;}
+.card-name{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;margin-bottom:6px;}
+.card-meta{font-size:13px;color:var(--text3);margin-bottom:14px;}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px;}
+.tag{background:rgba(78,207,122,0.06);border:0.5px solid rgba(78,207,122,0.18);color:var(--text);font-size:12px;padding:3px 9px;border-radius:6px;}
+.card-cta{margin-top:auto;display:inline-block;background:linear-gradient(90deg,var(--green) 50%,#0a0a0f 50%);background-size:200% 100%;background-position:left center;color:#0a0a0f;border:0.5px solid var(--green);padding:11px 22px;border-radius:100px;font-weight:700;font-size:14px;text-align:center;transition:background-position 0.4s ease,color 0.3s,transform 0.15s,box-shadow 0.2s;}
+@media(hover:hover){.card-cta:hover{background-position:right center;color:var(--green);transform:translateY(-1px);box-shadow:0 4px 14px rgba(78,207,122,0.35);}}
+details{background:var(--bg2);border:0.5px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:10px;cursor:pointer;}
+details summary{font-weight:700;font-size:15px;list-style:none;}
+details summary::-webkit-details-marker{display:none;}
+details summary::after{content:"+";float:right;color:var(--green);font-size:20px;line-height:1;}
+details[open] summary::after{content:"−";}
+details p{margin-top:14px;color:var(--text2);font-size:14px;}
+.cta-row{text-align:center;margin:48px 0 24px;}
+.cta-row a{display:inline-block;background:linear-gradient(90deg,var(--green) 50%,#0a0a0f 50%);background-size:200% 100%;background-position:left center;color:#0a0a0f;border:0.5px solid var(--green);padding:14px 28px;border-radius:100px;font-weight:700;font-size:15px;transition:background-position 0.4s ease,color 0.3s,transform 0.15s,box-shadow 0.2s;}
+@media(hover:hover){.cta-row a:hover{background-position:right center;color:var(--green);transform:translateY(-1px);box-shadow:0 4px 14px rgba(78,207,122,0.35);}}
+footer{margin-top:60px;border-top:0.5px solid var(--border);padding:3rem 2.5rem 2rem;background:var(--bg);}
+.footer-main{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem;margin-bottom:2rem;max-width:1100px;margin-left:auto;margin-right:auto;}
+.footer-brand{display:flex;flex-direction:column;gap:6px;max-width:240px;}
+.footer-brand .logo{font-family:'Outfit',sans-serif;font-size:18px;letter-spacing:-0.5px;margin-bottom:2px;}
+.footer-tagline{font-size:12px;color:var(--text3);line-height:1.6;}
+.footer-email{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.2s;margin-top:2px;}
+.footer-email:hover{color:var(--green);}
+.footer-nav{display:flex;flex-direction:column;gap:10px;}
+.footer-nav-title{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:2px;font-weight:700;}
+.footer-links{display:flex;flex-direction:column;gap:8px;}
+.footer-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--green);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:1.5rem;border-top:0.5px solid var(--border);max-width:1100px;margin:0 auto;}
+.footer-copy{font-size:12px;color:var(--text3);}
+.footer-copy a{color:var(--text3);}
+.footer-copy a:hover{color:var(--green);}
+@media(max-width:640px){nav{padding:0.75rem 1.25rem;}nav .logo{font-size:20px;}.nav-links{gap:1rem;}.nav-links a{font-size:12px;}.nav-links li:last-child{display:none;}main{padding:32px 20px 60px;}.grid{grid-template-columns:1fr;}.card-cta{display:block;text-align:center;}}
+
+/* UX: keyboard focus rings */
+:focus{outline:none;}
+a:focus-visible,button:focus-visible,details:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px;}
+html{scroll-padding-top:80px;}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+}
+</style>
+<style id="mnav">@media(max-width:640px){nav{flex-wrap:wrap;row-gap:8px}nav .logo{width:100%}.nav-links{width:100%;justify-content:space-between;gap:.5rem;margin:0;padding:0}.nav-links a{white-space:nowrap;font-size:13px}.nav-links li:last-child{display:none}}</style>
+<style>main.static{max-width:760px;margin:0 auto;padding:110px 24px 60px;line-height:1.75;font-size:16px}main.static h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:0 0 18px}main.static h2{font-size:22px;margin:40px 0 12px}main.static p,main.static li{color:var(--text2)}main.static a{color:var(--green)}main.static ul{padding-left:20px}main.static .lead{font-size:18px;color:var(--text)}.cbox{background:var(--bg2);border:.5px solid var(--border);border-radius:14px;padding:20px 22px;margin:24px 0}.cform label{display:block;font-size:13px;color:var(--text3);margin:14px 0 6px}.cform input,.cform select,.cform textarea{width:100%;box-sizing:border-box;background:var(--bg);border:.5px solid var(--border);border-radius:10px;padding:12px;color:var(--text);font:inherit}.cform button{margin-top:18px;background:var(--green);color:#0a0a0f;font-weight:700;border:0;border-radius:10px;padding:12px 22px;cursor:pointer}</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="logo">
+    <svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#4ecf7a" stroke-width="6"/><circle cx="50" cy="50" r="29" fill="none" stroke="#4ecf7a" stroke-width="4" opacity=".6"/><circle cx="50" cy="50" r="14" fill="none" stroke="#4ecf7a" stroke-width="3" opacity=".35"/><line x1="50" y1="50" x2="84" y2="18" stroke="#4ecf7a" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#4ecf7a"/></svg>
+    The<span>Peptide</span>Radar
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#directory">Directory</a></li>
+    <li><a href="/suppliers/">By Country</a></li>
+    <li><a href="/peptides/">Guides</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/">Home</a></li>
+  </ul>
+</nav>
+<main class="static">
+  <h1>How We Check Supplier Data</h1>
+  <p class="lead">Every card and profile on ThePeptideRadar summarizes what a supplier publishes. This page explains what we record, how we check it, and what a paying supplier can and can't change.</p>
+  <h2>What we record for each supplier</h2>
+  <ul>
+    <li><b>Third-party COAs:</b> whether certificates of analysis are public, and whether they come from an independent lab rather than the supplier itself.</li>
+    <li><b>Testing lab:</b> the lab named on the reports (for example Janoshik, Freedom Diagnostics, Vanguard Laboratory, Ethos Analytical) and whether reports carry a verification key or link.</li>
+    <li><b>Test dates and batches:</b> whether reports show a batch or lot number and a test date, so you can match them to what you receive.</li>
+    <li><b>Extra testing:</b> endotoxin, heavy metals, sterility or identity (LC-MS) results when the supplier publishes them.</li>
+    <li><b>Shipping:</b> where the supplier is based, which countries it ships to, dispatch times and free-shipping thresholds as stated on its site.</li>
+    <li><b>Catalog:</b> the compounds it lists, used to place it on the right peptide guides.</li>
+  </ul>
+  <h2>How we check it</h2>
+  <p>We read the supplier's own website, its COA page and the reports themselves. When a lab offers public verification (Janoshik keys, lot lookups, QR records) we check that the report exists on the lab's side. When a supplier sends us documents by email, we only describe them as public if they are also published on the supplier's site.</p>
+  <p>We do not buy and test products ourselves. A COA shows what was in one tested sample, not what is in every vial, so always match the batch number on your order to the report.</p>
+  <h2>What leads to a warning or refusal</h2>
+  <ul>
+    <li>No lab named, or a lab we can't find any trace of: the card shows no third-party COA tag.</li>
+    <li>Reports with no batch number or date, or the same report reused across products.</li>
+    <li>Prescription products such as HGH, hCG or tadalafil: flagged with ⚠ on the card.</li>
+    <li>SARMs: we don't list those suppliers and don't accept their money.</li>
+  </ul>
+  <h2>How often it's updated</h2>
+  <p>A profile is updated when a supplier sends new information with a public link to it, when a reader reports a change, and when we recheck supplier sites. Each supplier profile shows the month of its last update.</p>
+  <h2>Paid placements</h2>
+  <p>Suppliers can pay for position (Featured, guide sponsor, Spotlight). Paid cards are marked with ★. A payment never changes the facts on a card: the lab, the COA status, the shipping data and any warning are the same for paying and non-paying suppliers. A paid supplier can update its promotion text and send corrections backed by a public source, like any other supplier.</p>
+  <h2>Spot an error?</h2>
+  <p>Tell us through the <a href="/contact.html">contact page</a> with a link to the source and we'll fix it.</p>
+</main>
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="logo">The<span>Peptide</span>Radar</div>
+      <div class="footer-tagline">An independent directory for exploring peptide suppliers with clearer data.</div>
+      <a href="mailto:peptideradar@gmail.com" class="footer-email">peptideradar@gmail.com</a>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-nav-title">Navigate</div>
+      <div class="footer-links">
+        <a href="/#directory">Directory</a>
+        <a href="/suppliers/">Suppliers by Country</a>
+        <a href="/peptides/">Peptide Guides</a>
+        <a href="/methodology.html">How We Check Data</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-nav-title">Popular Guides</div>
+      <div class="footer-links">
+        <a href="/peptides/tb-500.html">TB-500</a>
+        <a href="/peptides/retatrutide.html">Retatrutide</a>
+        <a href="/peptides/tirzepatide.html">Tirzepatide</a>
+        <a href="/peptides/semaglutide.html">Semaglutide</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 ThePeptideRadar &nbsp;·&nbsp; <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="/disclaimer.html">Disclaimer</a></span>
+    <span style="font-size:11px;color:rgba(240,237,232,0.3);">For research purposes only. Not medical advice.</span>
+  </div>
+</footer>
+</body>
+</html>
+
+
+
+

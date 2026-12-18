@@ -76,6 +76,21 @@ def update_badge_page(sups: list[dict]) -> None:
     page.write_text(html, encoding="utf-8")
 
 
+ALIAS_KEY = {"copperpeptide": "ghkcu", "tb500": "tb500", "thymosinbeta4": "tb500", "glow": "glow70blend",
+             "glow70": "glow70blend", "klow": "klowblend", "klow80": "klowblend"}
+
+
+def dedupe(names: list[str]) -> list[str]:
+    """Collapse spelling variants (MOTS-c/MOTS-C, NAD/NAD+, GHK-Cu/Copper Peptide) to one display name."""
+    out: dict[str, str] = {}
+    for n in names:
+        k = re.sub(r"[^a-z0-9]", "", n.lower())
+        k = ALIAS_KEY.get(k, k)
+        if k not in out or (n in PEP_TO_GUIDE and out[k] not in PEP_TO_GUIDE):
+            out[k] = n
+    return list(out.values())
+
+
 def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
@@ -90,11 +105,14 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
     angle = angles.get(s["name"], "")
     about = reasons.get(s["name"]) or s["pitch"] or s["note"] or f"{s['name']} is a research peptide supplier based in {s['country']}."
     third = "3rd Party COA" in s["tags"]
+    peps = dedupe(s["peptides"])
+    updated = s.get("verifiedDate") or "2026-12"
+    upd_txt = {"01":"January","02":"February","03":"March","04":"April","05":"May","06":"June","07":"July","08":"August","09":"September","10":"October","11":"November","12":"December"}[updated[5:7]] + " " + updated[:4]
     countries = sorted(set(s["shipsTo"]) | {s["country"]})
     ships = ", ".join(countries)
     coa_text = ("Yes. The supplier publishes third-party certificates of analysis; check that the lot number matches your order."
                 if third else "Lab reports are not shown publicly in our data. Ask the supplier for a batch-matched certificate before ordering.")
-    title = f"{s['name']} Review ({YEAR}): COAs, Testing & Shipping"
+    title = f"{s['name']} Profile ({YEAR}): COAs, Testing & Shipping"
     if len(title) <= 50:
         title += " | ThePeptideRadar"
     desc = (f"{s['name']} ({domain(s['url'])}): {angle or 'research peptide supplier'}. "
@@ -106,7 +124,7 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
         (f"Where does {s['name']} ship?", f"Based in {s['country']}, it ships to: {ships}. " + (s["shipping"] + "." if s["shipping"] else "")),
         (f"Does {s['name']} publish COAs?", coa_text),
         (f"What does {s['name']} sell?",
-         f"Compounds listed include {', '.join(s['peptides'][:12])}." if s["peptides"] else "See the supplier's site for its current catalog."),
+         f"Compounds listed include {', '.join(peps[:12])}." if peps else "See the supplier's site for its current catalog."),
     ]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
@@ -123,7 +141,7 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
         href, rel = s["url"], "noopener noreferrer nofollow"
     chips = "".join(
         f'<a href="/peptides/{PEP_TO_GUIDE[p]}.html">{e(p)}</a>' if PEP_TO_GUIDE.get(p) in GUIDE_SLUGS else f"<span>{e(p)}</span>"
-        for p in s["peptides"])
+        for p in peps)
     home_c = next((c for c in COUNTRIES if s["country"] in c["match"]), None)
     pool = [o for o in sups if o["name"] != s["name"] and home_c and ships_to(o, home_c)]
     pool.sort(key=lambda o: (not o["featured"], "3rd Party COA" not in o["tags"], o["name"].lower()))
@@ -152,7 +170,7 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}"/>
 <link rel="canonical" href="{url}"/>
-<meta property="og:title" content="{e(s['name'])} Review: COAs, Lab Testing &amp; Shipping"/>
+<meta property="og:title" content="{e(s['name'])}: COAs, Lab Testing &amp; Shipping"/>
 <meta property="og:description" content="{e(desc)}"/>
 <meta property="og:url" content="{url}"/>
 <meta property="og:image" content="{BASE}/og-image.png"/>
@@ -171,8 +189,9 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
 <main>
   <div class="crumb"><a href="/">Home</a> / <a href="/vendors/">Suppliers</a> / {e(s["name"])}</div>
   {badge}
-  <h1>{e(s["name"])} <em>Review</em></h1>
+  <h1>{e(s["name"])} <em>COAs, Testing &amp; Shipping</em></h1>
   <p class="lead">{e(angle or s["note"] or "Research peptide supplier")}. Independent summary of what {e(s["name"])} publishes: testing, COAs, shipping and catalog.</p>
+  <p style="font-size:13px;color:var(--text3);margin:-8px 0 20px">Last updated: {upd_txt} · <a href="/methodology.html" style="color:var(--green)">How we check supplier data</a></p>
   <div class="facts">{facts_html}</div>
   <a class="visit" href="{e(href)}" target="_blank" rel="{rel}">Visit {e(s["name"])} →</a>
   <div class="intro">

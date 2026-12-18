@@ -30,6 +30,9 @@ for page in sorted(ROOT.glob("suppliers/*.html")):
 
 ENTRIES += [
     ("/advertise.html", "monthly", "0.5"),
+    ("/about.html", "monthly", "0.5"),
+    ("/methodology.html", "monthly", "0.6"),
+    ("/contact.html", "yearly", "0.4"),
     ("/badge.html", "monthly", "0.3"),
     ("/privacy.html", "yearly", "0.3"),
     ("/disclaimer.html", "yearly", "0.3"),
