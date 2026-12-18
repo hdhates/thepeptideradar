@@ -45,6 +45,37 @@ def js_map(name: str) -> dict:
     return out
 
 
+def badge_html(sl: str, featured: bool) -> str:
+    kind = "featured" if featured else "listed"
+    alt = ("Featured" if featured else "Listed") + " on ThePeptideRadar"
+    return (f'<a href="{BASE}/vendors/{sl}.html" target="_blank" rel="noopener">'
+            f'<img src="{BASE}/badge/{kind}.svg" alt="{alt}" width="220" height="56"></a>')
+
+
+def update_badge_page(sups: list[dict]) -> None:
+    page = ROOT / "badge.html"
+    html = page.read_text(encoding="utf-8")
+    opts = "".join(f'<option value="{slug(s["name"])}|{int(s["featured"])}">{e(s["name"])}</option>'
+                   for s in sorted(sups, key=lambda s: s["name"].lower()))
+    block = ("<!--PICKER-START-->\n"
+             '  <h2 class="section">Get your personal badge code</h2>\n'
+             '  <p>Pick your company. The badge links to your own profile page, which helps researchers find your COAs and shipping details.</p>\n'
+             f'  <select id="bp" style="width:100%;max-width:420px;padding:10px;border-radius:10px;background:var(--bg2);color:var(--text);border:.5px solid var(--border);font-size:15px"><option value="">Choose your company…</option>{opts}</select>\n'
+             '  <p id="bpimg" style="margin:14px 0"></p>\n'
+             '  <pre id="bpcode" style="white-space:pre-wrap;word-break:break-all;background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.12);border-radius:10px;padding:14px;font-size:13px;display:none"></pre>\n'
+             '  <script>document.getElementById("bp").addEventListener("change",function(){var v=this.value.split("|");if(!v[0])return;'
+             'var k=v[1]==="1"?"featured":"listed",a=(k==="featured"?"Featured":"Listed")+" on ThePeptideRadar";'
+             f'var c=\'<a href="{BASE}/vendors/\'+v[0]+\'.html" target="_blank" rel="noopener"><img src="{BASE}/badge/\'+k+\'.svg" alt="\'+a+\'" width="220" height="56"></a>\';'
+             'var p=document.getElementById("bpcode");p.textContent=c;p.style.display="block";'
+             'document.getElementById("bpimg").innerHTML=\'<img src="/badge/\'+k+\'.svg" width="220" height="56" alt="">\';});</script>\n'
+             "  <!--PICKER-END-->")
+    if "<!--PICKER-START-->" in html:
+        html = re.sub(r"<!--PICKER-START-->.*?<!--PICKER-END-->", lambda m: block, html, flags=re.S)
+    else:
+        html = html.replace('  <h2 class="section">Listed badge</h2>', block + '\n  <h2 class="section">Listed badge</h2>', 1)
+    page.write_text(html, encoding="utf-8")
+
+
 def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
@@ -109,6 +140,9 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
         facts.append(("Current offer", s["promo"]))
     facts_html = "".join(f'<div class="fact"><b>{e(k)}</b><span>{e(v)}</span></div>' for k, v in facts)
     faq_html = "\n".join(f"  <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faqs)
+    badge = "featured" if s["featured"] else "listed"
+    badge_alt = ("Featured" if s["featured"] else "Listed") + " on ThePeptideRadar"
+    badge_code = badge_html(sl, s["featured"])
     note = f"<p>{e(s['note'])}</p>" if s["note"] and s["note"] not in about else ""
     return f"""<!DOCTYPE html>
 <html lang="en" translate="no">
@@ -153,7 +187,11 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
   <div class="countries">{country_link}<a href="/vendors/">All suppliers A to Z</a></div>
   <h2 class="section">Frequently Asked Questions</h2>
 {faq_html}
-  <div class="owner">Is this your company? Featured suppliers appear first on their country pages, the homepage and matching guides. <a href="/advertise.html">See plans from $39/month →</a></div>
+  <div class="owner">Is this your company? Featured suppliers appear first on their country pages, the homepage and matching guides. <a href="/advertise.html">See plans from $39/month →</a>
+    <div style="margin-top:14px;font-size:14px;color:var(--text2)">Add your badge so researchers can check your profile. Paste this into your footer or COA page:</div>
+    <p style="margin:10px 0"><img src="/badge/{badge}.svg" alt="{badge_alt}" width="220" height="56" loading="lazy"></p>
+    <pre style="white-space:pre-wrap;word-break:break-all;background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.12);border-radius:10px;padding:12px;font-size:12px;margin:0">{e(badge_code)}</pre>
+  </div>
 </main>
 {FOOTER}"""
 
@@ -202,6 +240,7 @@ def main() -> None:
         if old.name != "index.html" and old.name not in keep:
             old.unlink()
     (OUT / "index.html").write_text(hub(sups), encoding="utf-8")
+    update_badge_page(sups)
     print(f"Rendered {len(sups)} vendor pages + hub")
 
 
