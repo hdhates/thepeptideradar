@@ -111,7 +111,7 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
     countries = sorted(set(s["shipsTo"]) | {s["country"]})
     ships = ", ".join(countries)
     coa_text = ("Yes. The supplier publishes third-party certificates of analysis; check that the lot number matches your order."
-                if third else "Lab reports are not shown publicly in our data. Ask the supplier for a batch-matched certificate before ordering.")
+                if third else ("The supplier publishes batch certificates, but we have not confirmed the issuing lab is independent. Check the lab name and lot number on each report." if "COA Available" in s["tags"] else "Lab reports are not shown publicly in our data. Ask the supplier for a batch-matched certificate before ordering."))
     title = f"{s['name']} Profile ({YEAR}): COAs, Testing & Shipping"
     if len(title) <= 50:
         title += " | ThePeptideRadar"
@@ -152,7 +152,7 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
     badge = ('<span class="badge" style="background:#ffc107">★ Featured · paid placement</span>' if s["featured"] else "")
     facts = [("Based in", f"{s['flag']} {s['country']}"), ("Ships to", ships),
              ("Shipping", s["shipping"] or "See supplier site"),
-             ("Lab testing", "Third-party COAs published" if third else "Ask the supplier for lab reports"),
+             ("Lab testing", "Third-party COAs published" if third else ("Batch COAs published (lab not confirmed independent)" if "COA Available" in s["tags"] else "Ask the supplier for lab reports")),
              ("Website", domain(s["url"]))]
     if s["promo"]:
         facts.append(("Current offer", s["promo"]))
