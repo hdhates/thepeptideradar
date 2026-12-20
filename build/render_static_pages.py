@@ -110,6 +110,7 @@ def methodology() -> str:
   <h2>How we check it</h2>
   <p>We read the supplier's own website, its COA page and the reports themselves. When a lab offers public verification (Janoshik keys, lot lookups, QR records) we check that the report exists on the lab's side. When a supplier sends us documents by email, we only describe them as public if they are also published on the supplier's site.</p>
   <p>We do not buy and test products ourselves. A COA shows what was in one tested sample, not what is in every vial, so always match the batch number on your order to the report.</p>
+  <p>See which suppliers use which lab on the <a href="/lab-tested-peptide-vendors.html">lab-tested vendors page</a>.</p>
   <h2>What leads to a warning or refusal</h2>
   <ul>
     <li>No lab named, or a lab we can't find any trace of: the card shows no third-party COA tag.</li>

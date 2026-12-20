@@ -203,7 +203,7 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
   <h2 class="section">Compounds listed</h2>
   <div class="chips">{chips or "<span>See supplier site</span>"}</div>
 {alt_html}
-  <div class="countries">{country_link}<a href="/vendors/">All suppliers A to Z</a></div>
+  <div class="countries">{country_link}<a href="/vendors/">All suppliers A to Z</a><a href="/lab-tested-peptide-vendors.html">Lab-tested vendors by lab</a></div>
   <h2 class="section">Frequently Asked Questions</h2>
 {faq_html}
   <div class="owner"><b>Is this your company?</b> Your listing is free. Add your badge so researchers can check your profile, and <a href="/contact.html">send us corrections</a> with a link to where you publish them.
@@ -241,7 +241,7 @@ def hub(sups: list[dict]) -> str:
 <main>
   <div class="crumb"><a href="/">Home</a> / Suppliers A to Z</div>
   <h1>Research Peptide Suppliers <em>A to Z</em></h1>
-  <p class="lead">{len(sups)} supplier profiles with shipping countries, published COAs and catalogs. Looking by location instead? <a href="/suppliers/">Browse by country</a>.</p>
+  <p class="lead">{len(sups)} supplier profiles with shipping countries, published COAs and catalogs. Looking by location instead? <a href="/suppliers/">Browse by country</a>. Or see <a href="/lab-tested-peptide-vendors.html">third-party tested vendors by lab</a>.</p>
   <ul class="vlist">{items}</ul>
 </main>
 {FOOTER}"""
