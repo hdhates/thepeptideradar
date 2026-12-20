@@ -16,3 +16,4 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Emails: human tone, no em dashes. Canadian anti-spam law: commercial emails need a mailing address (pending from Hugo).
 - Do not list or take money from vendors selling SARMs; flag prescription products (HGH, hCG, tadalafil) with a ⚠ note.
 - Collected vendor prices live in data/prices.json (for a future price comparison page).
+- No free periods or discounts: no free months, no 'two months free' yearly plan. Featured only for suppliers who have paid.
