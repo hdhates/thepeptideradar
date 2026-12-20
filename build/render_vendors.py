@@ -206,10 +206,11 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
   <div class="countries">{country_link}<a href="/vendors/">All suppliers A to Z</a></div>
   <h2 class="section">Frequently Asked Questions</h2>
 {faq_html}
-  <div class="owner">Is this your company? Featured suppliers appear first on their country pages, the homepage and matching guides. <a href="/advertise.html">See plans from $39/month →</a>
-    <div style="margin-top:14px;font-size:14px;color:var(--text2)">Add your badge so researchers can check your profile. Paste this into your footer or COA page:</div>
+  <div class="owner"><b>Is this your company?</b> Your listing is free. Add your badge so researchers can check your profile, and <a href="/contact.html">send us corrections</a> with a link to where you publish them.
+    <div style="margin-top:14px;font-size:14px;color:var(--text2)">Paste this into your footer or COA page:</div>
     <p style="margin:10px 0"><img src="/badge/{badge}.svg" alt="{badge_alt}" width="220" height="56" loading="lazy"></p>
     <pre style="white-space:pre-wrap;word-break:break-all;background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.12);border-radius:10px;padding:12px;font-size:12px;margin:0">{e(badge_code)}</pre>
+    <div style="margin-top:12px;font-size:13px;color:var(--text3)">Want to appear first on your country page? <a href="/advertise.html">Featured placements</a> are available.</div>
   </div>
 </main>
 {FOOTER}"""

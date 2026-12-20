@@ -17,3 +17,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Do not list or take money from vendors selling SARMs; flag prescription products (HGH, hCG, tadalafil) with a ⚠ note.
 - Collected vendor prices live in data/prices.json (for a future price comparison page).
 - No free periods or discounts: no free months, no 'two months free' yearly plan. Featured only for suppliers who have paid.
+
+## Growth strategy (decided 2026-12-20)
+
+- Priority is growth, not sales: more suppliers listed (target 150-200), more traffic, more backlinks. Revenue follows traffic.
+- No cold paid pitches for now. Do not end replies with a Featured/price upsell. The advertise page stays up for inbound interest; existing paying suppliers (Axis, NovaForge, WTW) get normal renewals.
+- Outreach = give, don't ask: free listing + free "Listed on ThePeptideRadar" badge (backlink). Every listed supplier's profile page shows its badge code.
+- Return to paid pitches once Search Console shows real numbers worth quoting (e.g. hundreds of clicks per month), using those numbers.
