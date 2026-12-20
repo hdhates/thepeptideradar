@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Business goal and standing rules (from Hugo)
 
-- Goal: 40 paying suppliers. Plans: Featured Country $99/mo, Guide Sponsor $49/mo per guide (no spot limits, Hugo wants as many as possible), Spotlight $39/mo. Payment via https://www.paypal.me/HugoDecloitre/{99,49,39}USD while the business PayPal is under review.
+- Goal: 40 paying suppliers. Plans: Featured Country $99/mo, Guide Sponsor $49/mo per guide (no spot limits, Hugo wants as many as possible), Spotlight $39/mo. Payment goes to the business PayPal peptideradar@gmail.com (approved 2026-12-18) via _xclick links on advertise.html with the amount prefilled. Do not use Hugo's personal paypal.me anymore.
 - Never send or reply to emails without Hugo's explicit go-ahead. Check the thread first and never double-message.
 - Do not add a supplier to the site until they have replied or applied themselves.
 - Emails: human tone, no em dashes. Canadian anti-spam law: commercial emails need a mailing address (pending from Hugo).
