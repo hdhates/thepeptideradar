@@ -33,6 +33,7 @@ ENTRIES += [
     ("/about.html", "monthly", "0.5"),
     ("/methodology.html", "monthly", "0.6"),
     ("/lab-tested-peptide-vendors.html", "weekly", "0.8"),
+    ("/peptide-prices.html", "weekly", "0.8"),
     ("/contact.html", "yearly", "0.4"),
     ("/badge.html", "monthly", "0.3"),
     ("/privacy.html", "yearly", "0.3"),

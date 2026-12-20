@@ -1,17 +1,234 @@
-{"collected":"2026-12-17","note":"Single-vial list prices seen on vendor sites; sale prices flagged.","prices":{
-"Core Peptides":{"cur":"USD","BPC-157 10mg":97,"TB-500 10mg":140,"GHK-Cu 50mg":58},
-"Swiss Chems":{"cur":"USD","TB-500 10mg":42.36,"GHK-Cu 50mg":68.95},
-"Researched Peptides":{"cur":"CAD","sale":true,"BPC-157 10mg":71.24,"TB-500 10mg":71.24,"GHK-Cu 50mg":44.99,"NAD+ 500mg":89.99},
-"Anglo Peptides":{"cur":"CAD","BPC-157 10mg":72.99,"TB-500 10mg":77.99,"GHK-Cu 50mg":43.99,"NAD+ 500mg":50.99},
-"Popular Peptides":{"cur":"CAD","BPC-157 10mg":54.99,"TB-500 10mg":59.99,"NAD+ 500mg":59.99},
-"Premier Peptides":{"cur":"CAD","BPC-157 10mg":104.99,"GHK-Cu 50mg":64.99,"NAD+ 500mg":119.99},
-"Research Peptides UK":{"cur":"GBP","BPC-157 10mg":25,"TB-500 10mg":40,"GHK-Cu 50mg":25,"NAD+ 500mg":65},
-"PeptidesX":{"cur":"GBP","BPC-157 10mg":27.95,"TB-500 10mg":27.95,"GHK-Cu 50mg":24.99,"NAD+ 500mg":55.5},
-"Peptify UK":{"cur":"GBP","sale":true,"BPC-157 10mg":22.94,"GHK-Cu 50mg":16.99,"NAD+ 500mg":38.24},
-"PurePeps":{"cur":"AUD","BPC-157 10mg":70,"TB-500 10mg":90,"GHK-Cu 50mg":55,"NAD+ 500mg":70},
-"Synapse Peptides":{"cur":"AUD","BPC-157 10mg":75,"TB-500 10mg":90,"GHK-Cu 50mg":77,"NAD+ 500mg":99},
-"Australian Research Peptides":{"cur":"AUD","sale":true,"BPC-157 10mg":79.99,"TB-500 10mg":95.99,"NAD+ 500mg":95.99},
-"Purexa Peptide":{"cur":"EUR","BPC-157 10mg":38.99,"TB-500 10mg":34.99,"GHK-Cu 50mg":39.99,"NAD+ 500mg":78.99},
-"Smart Peptides":{"cur":"EUR","BPC-157 10mg":39.9,"TB-500 10mg":49.9,"GHK-Cu 50mg":34.9,"NAD+ 500mg":69.9},
-"GPeptides":{"cur":"EUR","GHK-Cu 50mg":27.9}
-}}
+{
+"collected": "2026-12-20",
+"note": "Single-vial list prices seen on vendor sites; sale prices flagged.",
+"prices": {
+"Core Peptides": {
+"cur": "USD",
+"BPC-157 10mg": 97,
+"TB-500 10mg": 140,
+"GHK-Cu 50mg": 58
+},
+"Swiss Chems": {
+"cur": "USD",
+"TB-500 10mg": 42.36,
+"GHK-Cu 50mg": 68.95
+},
+"Researched Peptides": {
+"cur": "CAD",
+"sale": true,
+"BPC-157 10mg": 71.24,
+"TB-500 10mg": 71.24,
+"GHK-Cu 50mg": 44.99,
+"NAD+ 500mg": 89.99
+},
+"Anglo Peptides": {
+"cur": "CAD",
+"BPC-157 10mg": 72.99,
+"TB-500 10mg": 77.99,
+"GHK-Cu 50mg": 43.99,
+"NAD+ 500mg": 50.99
+},
+"Popular Peptides": {
+"cur": "CAD",
+"BPC-157 10mg": 54.99,
+"TB-500 10mg": 59.99,
+"NAD+ 500mg": 59.99
+},
+"Premier Peptides": {
+"cur": "CAD",
+"BPC-157 10mg": 104.99,
+"GHK-Cu 50mg": 64.99,
+"NAD+ 500mg": 119.99
+},
+"Research Peptides UK": {
+"cur": "GBP",
+"BPC-157 10mg": 25,
+"TB-500 10mg": 40,
+"GHK-Cu 50mg": 25,
+"NAD+ 500mg": 65
+},
+"PeptidesX": {
+"cur": "GBP",
+"BPC-157 10mg": 27.95,
+"TB-500 10mg": 27.95,
+"GHK-Cu 50mg": 24.99,
+"NAD+ 500mg": 55.5
+},
+"Peptify UK": {
+"cur": "GBP",
+"sale": true,
+"BPC-157 10mg": 22.94,
+"GHK-Cu 50mg": 16.99,
+"NAD+ 500mg": 38.24
+},
+"PurePeps": {
+"cur": "AUD",
+"BPC-157 10mg": 70,
+"TB-500 10mg": 90,
+"GHK-Cu 50mg": 55,
+"NAD+ 500mg": 70
+},
+"Synapse Peptides": {
+"cur": "AUD",
+"BPC-157 10mg": 75,
+"TB-500 10mg": 90,
+"GHK-Cu 50mg": 77,
+"NAD+ 500mg": 99
+},
+"Australian Research Peptides": {
+"cur": "AUD",
+"sale": true,
+"BPC-157 10mg": 79.99,
+"TB-500 10mg": 95.99,
+"NAD+ 500mg": 95.99
+},
+"Purexa Peptide": {
+"cur": "EUR",
+"BPC-157 10mg": 38.99,
+"TB-500 10mg": 34.99,
+"GHK-Cu 50mg": 39.99,
+"NAD+ 500mg": 78.99
+},
+"Smart Peptides": {
+"cur": "EUR",
+"BPC-157 10mg": 39.9,
+"TB-500 10mg": 49.9,
+"GHK-Cu 50mg": 34.9,
+"NAD+ 500mg": 69.9
+},
+"GPeptides": {
+"cur": "EUR",
+"GHK-Cu 50mg": 27.9
+},
+"NovaForge Labs": {
+"cur": "USD",
+"BPC-157 10mg": 45,
+"Retatrutide 10mg": 50,
+"note": "GHK-Cu sold as 100 mg ($45, on sale $25). TB-500 only in a BPC blend.",
+"collected": "2026-12-20"
+},
+"Veratis": {
+"cur": "USD",
+"BPC-157 10mg": 65,
+"TB-500 10mg": 75,
+"GHK-Cu 50mg": 60,
+"Retatrutide 10mg": 80,
+"note": "Retatrutide listed as \"GLP-3 RT\".",
+"collected": "2026-12-20"
+},
+"CNC BioLabs": {
+"cur": "CAD",
+"BPC-157 10mg": 60,
+"GHK-Cu 50mg": 70,
+"Retatrutide 10mg": 100,
+"note": "TB-500 sold as 5 mg ($60). Retatrutide listed as \"Reta-GLP 3\".",
+"collected": "2026-12-20"
+},
+"Lux Peptides": {
+"cur": "CAD",
+"BPC-157 10mg": 65,
+"TB-500 10mg": 65,
+"GHK-Cu 50mg": 30,
+"Retatrutide 10mg": 80,
+"note": "Single-vial price. Multi-vial packs are 10 to 20% off.",
+"collected": "2026-12-20"
+},
+"6A Labs": {
+"cur": "USD",
+"BPC-157 10mg": 50.99,
+"GHK-Cu 50mg": 35.99,
+"Retatrutide 10mg": 53.99,
+"note": "TB-500 sold as 5 mg ($56.99). Retatrutide listed as \"6A-RT\".",
+"collected": "2026-12-20"
+},
+"Purely Peptides": {
+"cur": "USD",
+"BPC-157 10mg": 39.99,
+"GHK-Cu 50mg": 29.99,
+"note": "Retatrutide sold as 15 mg ($64.99). TB-500 only in a blend.",
+"collected": "2026-12-20"
+},
+"Sacred Labs": {
+"cur": "CAD",
+"BPC-157 10mg": 82.5,
+"TB-500 10mg": 115.5,
+"GHK-Cu 50mg": 65,
+"note": "Retatrutide sold as 20 mg ($110).",
+"collected": "2026-12-20"
+},
+"Peptrope": {
+"cur": "EUR",
+"BPC-157 10mg": 39.95,
+"TB-500 10mg": 39.95,
+"GHK-Cu 50mg": 34.95,
+"Retatrutide 10mg": 64.95,
+"sale_items": [
+"Retatrutide 10mg"
+],
+"note": "Retatrutide 10 mg on sale (list price €99.95).",
+"collected": "2026-12-20"
+},
+"PeptideMan": {
+"cur": "EUR",
+"BPC-157 10mg": 44.95,
+"TB-500 10mg": 44.95,
+"GHK-Cu 50mg": 29.95,
+"Retatrutide 10mg": 66.95,
+"note": "Discounts on multi-vial orders.",
+"collected": "2026-12-20"
+},
+"Echo Peptides": {
+"cur": "USD",
+"BPC-157 10mg": 52.99,
+"GHK-Cu 50mg": 35.99,
+"Retatrutide 10mg": 71.99,
+"note": "TB-500 sold as 5 mg ($57.99). Retatrutide listed as \"GLP3-RT\".",
+"collected": "2026-12-20"
+},
+"Life Link Research": {
+"cur": "USD",
+"BPC-157 10mg": 71.2,
+"TB-500 10mg": 116.8,
+"Retatrutide 10mg": 98.4,
+"sale_items": [
+"BPC-157 10mg",
+"TB-500 10mg",
+"Retatrutide 10mg"
+],
+"note": "Site-wide 20% sale (list: BPC $89, TB $146, Reta $123). GHK-Cu sold as 75 mg.",
+"collected": "2026-12-20"
+},
+"PSPeptides": {
+"cur": "USD",
+"BPC-157 10mg": 89.99,
+"TB-500 10mg": 79.99,
+"GHK-Cu 50mg": 34.99,
+"Retatrutide 10mg": 74.99,
+"note": "",
+"collected": "2026-12-20"
+},
+"Prism Labs": {
+"cur": "USD",
+"GHK-Cu 50mg": 29.74,
+"sale_items": [
+"GHK-Cu 50mg"
+],
+"note": "GHK-Cu on holiday sale (list $44.99). TB-500 sold as 5 mg. Retatrutide (\"RT3\") sold as 20 mg ($149.99, sale $127.49).",
+"collected": "2026-12-20"
+},
+"StudzPeptides": {
+"cur": "USD",
+"BPC-157 10mg": 24.99,
+"TB-500 10mg": 33.99,
+"GHK-Cu 50mg": 19.99,
+"note": "Holiday sale applies to kits only, not single vials.",
+"collected": "2026-12-20"
+},
+"Axis Direct Labs": {
+"cur": "USD",
+"private": true,
+"note": "Catalog is behind an account gate; prices not public.",
+"collected": "2026-12-20"
+}
+}
+}
