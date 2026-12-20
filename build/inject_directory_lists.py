@@ -80,6 +80,18 @@ def section(name: str, sups: list[dict]) -> str:
     extra = (f'  <h2 class="section">Best place to buy {e(name)}: suppliers compared</h2>\n'
              f'  <p style="color:var(--text2);font-size:15px;max-width:720px">The {min(12, total)} {e(name)} suppliers below are sorted with third-party-tested stores first. '
              f'Paid Featured placements are marked ★ and never change the data shown.</p>\n' + compare(name, sups))
+    if uk:
+        uk_sorted = sorted(uk, key=lambda s: (not s["featured"], "3rd Party COA" not in s["tags"], s["name"].lower()))
+        local = [s for s in uk if s["country"] == "United Kingdom"]
+        extra += (f'  <h2 class="section">Buying {e(name)} in the UK ({len(uk)} suppliers)</h2>\n'
+                  f'  <p style="color:var(--text2);font-size:15px;max-width:720px">{len(uk)} {e(name)} suppliers in the directory ship to the United Kingdom'
+                  + (f', and {len(local)} of them are based in the UK, which avoids customs checks and import delays' if local else '')
+                  + '. Delivery times are the same across England, Scotland, Wales and Northern Ireland, whether you order to London, Birmingham, Manchester, Leeds or Glasgow. '
+                  'Check that the COA names an independent lab before you order.</p>\n'
+                  '  <ul style="columns:2 260px;font-size:14px;line-height:1.9;padding-left:18px">'
+                  + "".join(f'<li>{link(s)}<span style="color:var(--text3)"> · {e(s["flag"])} {e(s["country"])}'
+                            f'{" · third-party COAs" if "3rd Party COA" in s["tags"] else ""}{" · ★ Featured" if s["featured"] else ""}</span></li>' for s in uk_sorted)
+                  + '</ul>\n  <p style="font-size:13px;margin:0 0 10px"><a href="/suppliers/united-kingdom.html">All research peptide suppliers shipping to the UK →</a></p>\n')
     if fast:
         extra += (f'  <h3 style="font-size:18px;margin:22px 0 8px">{e(name)} suppliers with fast shipping ({len(fast)})</h3>\n'
                   '  <ul style="columns:2 260px;font-size:14px;line-height:1.9;padding-left:18px">'
@@ -111,6 +123,7 @@ def section(name: str, sups: list[dict]) -> str:
 def main() -> None:
     sups = parse_suppliers()
     n = 0
+    counts: dict[str, int] = {}
     for page in sorted((ROOT / "peptides").glob("*.html")):
         if page.stem not in ALIASES:
             continue
@@ -125,8 +138,16 @@ def main() -> None:
         h1 = re.search(r"<h1>.*?<em>(.*?)</em>", html, re.S)
         name = re.sub(r"<[^>]+>", "", h1.group(1)) if h1 else page.stem
         html = html.replace(ANCHOR, section(name, match) + "\n" + ANCHOR, 1)
+        html = re.sub(r'content="\d+ research peptide suppliers for', f'content="{len(match)} research peptide suppliers for', html)
+        counts[page.stem] = len(match)
         page.write_text(html, encoding="utf-8")
         n += 1
+    home = ROOT / "index.html"
+    h = home.read_text(encoding="utf-8")
+    for slug, c in counts.items():
+        h = re.sub(r'(<a href="/peptides/' + re.escape(slug) + r'\.html" class="gcard">.*?<div class="gcard-meta">)\d+ suppliers?(</div>)',
+                   lambda m: f"{m.group(1)}{c} suppliers{m.group(2)}", h, count=1, flags=re.S)
+    home.write_text(h, encoding="utf-8")
     print(f"Directory lists on {n} guides")
 
 
