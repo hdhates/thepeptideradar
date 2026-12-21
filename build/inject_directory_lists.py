@@ -148,6 +148,11 @@ def main() -> None:
         h = re.sub(r'(<a href="/peptides/' + re.escape(slug) + r'\.html" class="gcard">.*?<div class="gcard-meta">)\d+ suppliers?(</div>)',
                    lambda m: f"{m.group(1)}{c} suppliers{m.group(2)}", h, count=1, flags=re.S)
     total = len(sups)
+    # Crawlable links: noscript supplier names point to their profile pages
+    def _link(m):
+        nm = m.group(1)
+        return f'<li><strong><a href="/vendors/{re.sub(r"[^a-z0-9]+", "-", nm.lower()).strip("-")}.html">{nm}</a></strong>'
+    h = re.sub(r'<li><strong>(?!<a )([^<]+)</strong>', _link, h)
     h = re.sub(r'<span class="home-total">\d+</span>', f'<span class="home-total">{total}</span>', h)
     h = re.sub(r'Independent directory of \d+\+? research peptide suppliers', f'Independent directory of {total} research peptide suppliers', h)
     home.write_text(h, encoding="utf-8")
