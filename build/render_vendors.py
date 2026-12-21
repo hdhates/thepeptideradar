@@ -112,11 +112,11 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
     ships = ", ".join(countries)
     coa_text = ("Yes. The supplier publishes third-party certificates of analysis; check that the lot number matches your order."
                 if third else ("The supplier publishes batch certificates, but we have not confirmed the issuing lab is independent. Check the lab name and lot number on each report." if "COA Available" in s["tags"] else "Lab reports are not shown publicly in our data. Ask the supplier for a batch-matched certificate before ordering."))
-    title = f"{s['name']} Profile ({YEAR}): COAs, Testing & Shipping"
-    if len(title) <= 50:
+    title = f"Is {s['name']} Legit? COAs, Lab Tests & Shipping ({YEAR})"
+    if len(title) <= 45:
         title += " | ThePeptideRadar"
-    desc = (f"{s['name']} ({domain(s['url'])}): {angle or 'research peptide supplier'}. "
-            f"Ships to {ships}. Testing, COAs, catalog and alternatives compared.")[:300]
+    desc = (f"{s['name']} ({domain(s['url'])}) checked: {angle or 'research peptide supplier'}. "
+            f"Ships to {ships}. COAs, testing lab and catalog" + (" in one place." if s["featured"] else ", plus alternatives.")) [:300]
     faqs = [
         (f"Is {s['name']} legit?",
          f"{s['name']} is listed on ThePeptideRadar with the data it publishes: {('third-party COAs' if third else 'no public third-party COAs in our data')}, based in {s['country']}. "
