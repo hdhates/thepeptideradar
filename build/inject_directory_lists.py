@@ -147,6 +147,9 @@ def main() -> None:
     for slug, c in counts.items():
         h = re.sub(r'(<a href="/peptides/' + re.escape(slug) + r'\.html" class="gcard">.*?<div class="gcard-meta">)\d+ suppliers?(</div>)',
                    lambda m: f"{m.group(1)}{c} suppliers{m.group(2)}", h, count=1, flags=re.S)
+    total = len(sups)
+    h = re.sub(r'<span class="home-total">\d+</span>', f'<span class="home-total">{total}</span>', h)
+    h = re.sub(r'Independent directory of \d+\+? research peptide suppliers', f'Independent directory of {total} research peptide suppliers', h)
     home.write_text(h, encoding="utf-8")
     print(f"Directory lists on {n} guides")
 

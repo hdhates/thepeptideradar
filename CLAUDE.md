@@ -12,6 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Goal: 40 paying suppliers. One paid plan only: Featured $99/mo (Guide Sponsor and Spotlight dropped 2026-12-21 to keep it simple; no spot limits). Payment goes to the business PayPal peptideradar@gmail.com (approved 2026-12-18) via _xclick links on advertise.html with the amount prefilled. Do not use Hugo's personal paypal.me anymore.
 - Never send or reply to emails without Hugo's explicit go-ahead. Check the thread first and never double-message.
+- Outreach cadence (Hugo, 2026-12-21): one email, at most one follow-up after 7 days, then drop it. Never write the same supplier repeatedly.
 - Do not add a supplier to the site until they have replied or applied themselves.
 - Emails: human tone, no em dashes. No mailing address in emails: Hugo declined (2026-12-20), his call on the CASL risk. Do not ask again.
 - Do not list or take money from vendors selling SARMs; flag prescription products (HGH, hCG, tadalafil) with a ⚠ note.
