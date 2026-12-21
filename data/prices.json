@@ -226,8 +226,17 @@
 },
 "Axis Direct Labs": {
 "cur": "USD",
-"private": true,
-"note": "Catalog is behind an account gate; prices not public.",
+"BPC-157 10mg": 32,
+"TB-500 10mg": 32,
+"GHK-Cu 50mg": 16,
+"Retatrutide 10mg": 36,
+"sale_items": [
+"BPC-157 10mg",
+"TB-500 10mg",
+"GHK-Cu 50mg",
+"Retatrutide 10mg"
+],
+"note": "Prices sent by Axis. Christmas sale 20% off until Dec 25 (list: BPC $40, TB $40, GHK-Cu $20, Reta $45). Retatrutide listed as \"GLP-3RT\".",
 "collected": "2026-12-20"
 }
 }

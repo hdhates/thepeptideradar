@@ -147,7 +147,7 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
     pool.sort(key=lambda o: (not o["featured"], "3rd Party COA" not in o["tags"], o["name"].lower()))
     alts = pool[:6]
     alt_html = ("  <h2 class=\"section\">Alternatives to " + e(s["name"]) + "</h2>\n  <div class=\"grid\">\n"
-                + "\n".join(card(o, s["country"]) for o in alts) + "\n  </div>\n") if alts else ""
+                + "\n".join(card(o, s["country"]) for o in alts) + "\n  </div>\n") if alts and not s["featured"] else ""
     country_link = f'<a href="/suppliers/{home_c["slug"]}.html">{home_c["flag"]} All suppliers in {e(home_c["short"])}</a>' if home_c else ""
     badge = ('<span class="badge" style="background:#ffc107">★ Featured · paid placement</span>' if s["featured"] else "")
     facts = [("Based in", f"{s['flag']} {s['country']}"), ("Ships to", ships),
