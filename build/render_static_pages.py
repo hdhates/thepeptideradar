@@ -61,7 +61,7 @@ def about(n: int) -> str:
   <p>The site is run by Hugo, based in Montréal, Québec. I started it because comparing peptide suppliers meant digging through Reddit threads, Discord screenshots and COA PDFs with no way to tell which lab was real. The goal is one place where you can see, for each supplier, which lab tested its products and whether you can check that report yourself.</p>
   <p>You can reach me directly at <a href="mailto:{EMAIL}">{EMAIL}</a> or through the <a href="/contact.html">contact page</a>.</p>
   <h2>How the site makes money</h2>
-  <p>Listing in the directory is free. Suppliers can pay for visibility: a Featured placement at the top of country pages, a sponsor slot on a peptide guide, or a Spotlight. Paid placements are always marked with ★ Featured or a sponsor label. The plans are public on the <a href="/advertise.html">For Suppliers page</a>.</p>
+  <p>Listing in the directory is free. Suppliers can pay for one thing: a Featured placement at the top of country pages and matching guides, always marked with ★ Featured. Some suppliers also run affiliate programs; when we join one, the link may earn us a commission, and it never changes a supplier's position or data. The plans are public on the <a href="/advertise.html">For Suppliers page</a>.</p>
   <h2>What money can't buy</h2>
   <p>Paying does not change a supplier's data. The lab named on its COAs, whether those COAs are public, its shipping countries and any warning on its card stay the same whether it pays or not. A paid supplier gets a better position, not a better description. We also refuse suppliers that sell SARMs, and we flag prescription products such as HGH or hCG on the card.</p>
   <p>How we collect and check that data is explained on the <a href="/methodology.html">methodology page</a>.</p>
@@ -121,7 +121,7 @@ def methodology() -> str:
   <h2>How often it's updated</h2>
   <p>A profile is updated when a supplier sends new information with a public link to it, when a reader reports a change, and when we recheck supplier sites. Each supplier profile shows the month of its last update.</p>
   <h2>Paid placements</h2>
-  <p>Suppliers can pay for position (Featured, guide sponsor, Spotlight). Paid cards are marked with ★. A payment never changes the facts on a card: the lab, the COA status, the shipping data and any warning are the same for paying and non-paying suppliers. A paid supplier can update its promotion text and send corrections backed by a public source, like any other supplier.</p>
+  <p>Suppliers can pay for position (Featured). Paid cards are marked with ★. Some outbound links may be affiliate links; a commission never changes the order of suppliers or what a card says. A payment never changes the facts on a card: the lab, the COA status, the shipping data and any warning are the same for paying and non-paying suppliers. A paid supplier can update its promotion text and send corrections backed by a public source, like any other supplier.</p>
   <h2>Spot an error?</h2>
   <p>Tell us through the <a href="/contact.html">contact page</a> with a link to the source and we'll fix it.</p>"""
     ld = [{"@context": "https://schema.org", "@type": "WebPage", "url": BASE + "/methodology.html",

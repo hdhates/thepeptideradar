@@ -10,12 +10,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Business goal and standing rules (from Hugo)
 
-- Goal: 40 paying suppliers. Plans: Featured Country $99/mo, Guide Sponsor $49/mo per guide (no spot limits, Hugo wants as many as possible), Spotlight $39/mo. Payment goes to the business PayPal peptideradar@gmail.com (approved 2026-12-18) via _xclick links on advertise.html with the amount prefilled. Do not use Hugo's personal paypal.me anymore.
+- Goal: 40 paying suppliers. One paid plan only: Featured $99/mo (Guide Sponsor and Spotlight dropped 2026-12-21 to keep it simple; no spot limits). Payment goes to the business PayPal peptideradar@gmail.com (approved 2026-12-18) via _xclick links on advertise.html with the amount prefilled. Do not use Hugo's personal paypal.me anymore.
 - Never send or reply to emails without Hugo's explicit go-ahead. Check the thread first and never double-message.
 - Do not add a supplier to the site until they have replied or applied themselves.
 - Emails: human tone, no em dashes. No mailing address in emails: Hugo declined (2026-12-20), his call on the CASL risk. Do not ask again.
 - Do not list or take money from vendors selling SARMs; flag prescription products (HGH, hCG, tadalafil) with a ⚠ note.
-- Collected vendor prices live in data/prices.json (for a future price comparison page).
+- Collected vendor prices live in data/prices.json and feed /peptide-prices.html (build/render_prices_page.py).
+- Affiliate programs: accept when a supplier offers one (decided 2026-12-21). Disclosed on disclaimer/about/methodology; a commission never changes ranking, order or card data. Track joined programs here: Liberty Peptides (26%, pending signup).
 - No free periods or discounts: no free months, no 'two months free' yearly plan. Featured only for suppliers who have paid.
 
 ## Growth strategy (decided 2026-12-20)

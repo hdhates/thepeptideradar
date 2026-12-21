@@ -74,7 +74,7 @@ def main() -> None:
 
     title = f"Research Peptide Prices Compared ({YEAR}): BPC-157, TB-500, GHK-Cu, Retatrutide"
     desc = (f"Single-vial prices from {len(rows)} listed research peptide suppliers, checked {month}. "
-            "BPC-157, TB-500, GHK-Cu and Retatrutide side by side, sales flagged, no affiliate links.")
+            "BPC-157, TB-500, GHK-Cu and Retatrutide side by side, sales flagged.")
     faqs = [
         ("Who sells the cheapest BPC-157?",
          "In our last check, " + (next((t for t in cheapest_txt if t.startswith("BPC")), "see the table")) +
