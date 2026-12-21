@@ -17,7 +17,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Emails: human tone, no em dashes. No mailing address in emails: Hugo declined (2026-12-20), his call on the CASL risk. Do not ask again.
 - Do not list or take money from vendors selling SARMs; flag prescription products (HGH, hCG, tadalafil) with a ⚠ note.
 - Collected vendor prices live in data/prices.json and feed /peptide-prices.html (build/render_prices_page.py).
-- Affiliate programs: accept when a supplier offers one (decided 2026-12-21). Disclosed on disclaimer/about/methodology; a commission never changes ranking, order or card data. Hugo is 19: skip any program or site that requires 21+ (Liberty, PeptYes, NextGenPeps blocked for that reason) and never tick an age or "I am a researcher" gate for him. Status: Ascend Research (GoAffPro, 10%) signup in progress; Costides skipped (researcher gate). Mark affiliate links as such on the card when added.
+- Affiliate programs: accept when a supplier offers one (decided 2026-12-21). Disclosed on disclaimer/about/methodology; a commission never changes ranking, order or card data. Hugo is 19: skip any program or site that requires 21+ (Liberty, PeptYes, NextGenPeps blocked for that reason) and never tick an age or "I am a researcher" gate for him. Status: Ascend Research joined 2026-12-21 (GoAffPro, 10%, link https://www.ascendaus.com/?ref=peptideradargmailcom, code PEPTIDERADARGMA, dashboard ascendpeptides.goaffpro.com); Costides skipped (researcher gate). Mark affiliate links as such on the card when added.
 - No free periods or discounts: no free months, no 'two months free' yearly plan. Featured only for suppliers who have paid.
 
 ## Growth strategy (decided 2026-12-20)

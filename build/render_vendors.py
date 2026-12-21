@@ -138,7 +138,7 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
         href = s["url"] + ("&" if "?" in s["url"] else "?") + "utm_source=thepeptideradar&utm_medium=referral&utm_campaign=featured"
         rel = "noopener sponsored"
     else:
-        href, rel = s["url"], "noopener noreferrer nofollow"
+        href, rel = s["url"], ("noopener sponsored" if "ref=" in s["url"] else "noopener noreferrer nofollow")
     chips = "".join(
         f'<a href="/peptides/{PEP_TO_GUIDE[p]}.html">{e(p)}</a>' if PEP_TO_GUIDE.get(p) in GUIDE_SLUGS else f"<span>{e(p)}</span>"
         for p in peps)

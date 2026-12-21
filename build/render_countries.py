@@ -133,7 +133,7 @@ def card(s: dict, here: str) -> str:
         href = s["url"] + ("&" if "?" in s["url"] else "?") + "utm_source=thepeptideradar&utm_medium=referral&utm_campaign=featured"
         rel = "noopener sponsored"
     else:
-        href, rel = s["url"], "noopener noreferrer nofollow"
+        href, rel = s["url"], ("noopener sponsored" if "ref=" in s["url"] else "noopener noreferrer nofollow")
     return (f'    <div class="card{" feat" if s["featured"] else ""}">{badge}\n'
             f'      <div class="card-name"><a href="/vendors/{vslug(s["name"])}.html" style="color:inherit">{s["flag"]} {e(s["name"])}</a></div>\n'
             f'      <div class="card-meta">{e(meta)}</div>\n{note}\n'
