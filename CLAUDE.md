@@ -27,3 +27,5 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - No cold paid pitches for now. Do not end replies with a Featured/price upsell. The advertise page stays up for inbound interest; existing paying suppliers (Axis, NovaForge, WTW) get normal renewals.
 - Outreach = give, don't ask: free listing + free "Listed on ThePeptideRadar" badge (backlink). Every listed supplier's profile page shows its badge code.
 - Return to paid pitches once Search Console shows real numbers worth quoting (e.g. hundreds of clicks per month), using those numbers.
+
+- Ads: Hugo decided NO ads on the site (2026-12-31). Do not propose ad networks or sold banners again; money comes from Featured and affiliate links.
