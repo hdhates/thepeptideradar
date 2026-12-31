@@ -17,6 +17,7 @@ STEPS = [
     ("Inject directory lists into guides", "inject_directory_lists.py"),
     ("Regenerate sitemap", "gen_sitemap.py"),
     ("Run SEO linter", "seo_check.py"),
+    ("Check inline JS syntax", "js_check.py"),
 ]
 # OG image regen is opt-in; only run when --og passed
 if "--og" in sys.argv:
