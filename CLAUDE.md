@@ -21,7 +21,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Pending: run the build on or after 2027-01-01 so titles say 2027 (YEAR = today's year). Holdbacks waiting on replies: Peptency (country?), Global Peptide Sciences (public COAs?), qntmbio.com (COAs, name clash with Quantum Peptides CA), Leoma Labs (country, no public COAs). Molecule Dept (ex-PURE Labs, removed for Cardarine) asked to be relisted: only after Chrome confirms no SARMs on moleculedept.com. Mark affiliate links as such on the card when added.
 - No free periods or discounts: no free months, no 'two months free' yearly plan. Featured only for suppliers who have paid.
 
-## Growth strategy (decided 2026-12-20)
+## Money first (Hugo, 2026-12-31)
+
+- Hugo's main goal is revenue. Every change should make Featured more valuable and make suppliers want to pay. Paying suppliers get every legitimate advantage: first everywhere, alternatives on competitor pages, no competitors on their own page, gold sticky CTA, monthly click report.
+- Limits that stay (they protect the business and its Flippa value): a payment never changes COA or test data, Featured keeps its ★ badge, disclosure stays on disclaimer/methodology.
+- Replies to new free listings may end with one short, honest line about Featured ($99/mo) instead of no mention. Mid-January: pitch Featured to listed suppliers using real click numbers.
+
+## Growth strategy (decided 2026-12-20, superseded on pitching by the section above)
 
 - Priority is growth, not sales: more suppliers listed (target 150-200), more traffic, more backlinks. Revenue follows traffic.
 - No cold paid pitches for now. Do not end replies with a Featured/price upsell. The advertise page stays up for inbound interest; existing paying suppliers (Axis, NovaForge, WTW) get normal renewals.
