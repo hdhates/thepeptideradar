@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if not shutil.which("node"):
     print("node not found, JS syntax check skipped")
     sys.exit(0)
-files = [ROOT / "index.html"] + sorted((ROOT / "suppliers").glob("*.html"))
+files = [ROOT / "index.html"] + sorted((ROOT / "suppliers").glob("*.html")) + sorted((ROOT / "vendors").glob("*.html")) + sorted((ROOT / "peptides").glob("*.html"))
 js = r"""
 const fs=require('fs');let bad=0;
 for(const f of process.argv.slice(1)){const h=fs.readFileSync(f,'utf8');

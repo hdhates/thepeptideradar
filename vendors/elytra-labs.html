@@ -92,6 +92,7 @@ html{scroll-padding-top:80px;}
 </style>
 <style id="mnav">@media(max-width:640px){nav{flex-wrap:wrap;row-gap:8px}nav .logo{width:100%}.nav-links{width:100%;justify-content:space-between;gap:.5rem;margin:0;padding:0}.nav-links a{white-space:nowrap;font-size:13px}.nav-links li:last-child{display:none}}</style>
 <script src="/analytics.js" defer></script>
+<link rel="stylesheet" href="/ui.css"/>
 <style>.promo{border-style:dashed!important;border-color:rgba(255,193,7,.4)!important;text-decoration:none;color:inherit;display:flex;flex-direction:column}.promo-tag{color:#ffc107;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}.promo-cta{background:transparent!important;color:#ffc107!important;border:1px solid rgba(255,193,7,.45)}.feat{border-color:rgba(78,207,122,.5)}.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0a0a0f;background:var(--green);border-radius:5px;padding:2px 7px;margin-bottom:8px}.card-note{font-size:13px;color:var(--text2);margin-bottom:12px}.countries{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}.countries a{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:8px 14px;font-size:14px;color:var(--text)}h3.sub{font-family:'Outfit',sans-serif;font-size:20px;margin:0 0 14px}</style><style>.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 36px}.fact{background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px}.fact b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}.fact span{font-size:15px;color:var(--text)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px}.chips a,.chips span{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:6px 12px;font-size:14px;color:var(--text)}.chips a{border-color:rgba(78,207,122,.45)}.visit{display:inline-block;background:var(--green);color:#0a0a0f;font-weight:700;padding:12px 22px;border-radius:10px;margin:4px 0 32px}.owner{border:1px dashed rgba(255,193,7,.45);border-radius:14px;padding:18px 20px;margin:40px 0}.owner a{color:#ffc107;font-weight:700}.vlist{columns:3 220px;font-size:15px;line-height:2}</style>
 </head>
 <body>
@@ -102,20 +103,21 @@ html{scroll-padding-top:80px;}
   </a>
   <ul class="nav-links">
     <li><a href="/#directory">Directory</a></li>
-    <li><a href="/suppliers/">By Country</a></li>
+    <li><a href="/suppliers/">Countries</a></li>
     <li><a href="/peptides/">Guides</a></li>
+    <li><a href="/peptide-prices.html">Prices</a></li>
     <li><a href="/about.html">About</a></li>
-    <li><a href="/">Home</a></li>
   </ul>
 </nav>
 <main>
   <div class="crumb"><a href="/">Home</a> / <a href="/vendors/">Suppliers</a> / Elytra Labs</div>
-  listed
+  
   <h1>Elytra Labs <em>COAs, Testing &amp; Shipping</em></h1>
   <p class="lead">Fast US dispatch option. Independent summary of what Elytra Labs publishes: testing, COAs, shipping and catalog.</p>
   <p style="font-size:13px;color:var(--text3);margin:-8px 0 20px">Last updated: December 2026 · <a href="/methodology.html" style="color:var(--green)">How we check supplier data</a></p>
-  <div class="facts"><div class="fact"><b>Based in</b><span>🇺🇸 United States</span></div><div class="fact"><b>Ships to</b><span>United States</span></div><div class="fact"><b>Shipping</b><span>USA: 2-5 days</span></div><div class="fact"><b>Lab testing</b><span>Ask the supplier for lab reports</span></div><div class="fact"><b>Website</b><span>elytralabs.shop</span></div></div>
-  <a class="visit" href="https://elytralabs.shop" target="_blank" rel="noopener noreferrer nofollow">Visit Elytra Labs →</a>
+  <div class="facts"><div class="fact"><b>Based in</b><span>🇺🇸 United States</span></div><div class="fact"><b>Ships to</b><span>United States</span></div><div class="fact"><b>Shipping</b><span>USA: 2-5 days</span></div><div class="fact"><b>Lab testing</b><span>Ask the supplier for lab reports</span></div></div>
+  <a class="visit" href="https://elytralabs.shop" target="_blank" rel="noopener noreferrer nofollow">Visit elytralabs.shop →</a>
+  <a class="mvisit" href="https://elytralabs.shop" target="_blank" rel="noopener noreferrer nofollow">Visit Elytra Labs →</a>
   <div class="intro">
     <h2>About Elytra Labs</h2>
     <p>US-based with HPLC and mass spectrometry COAs on file, same-day dispatch, and focused coverage on popular research compounds.</p>
@@ -126,25 +128,25 @@ html{scroll-padding-top:80px;}
   <div class="chips"><a href="/peptides/retatrutide.html">Retatrutide</a><a href="/peptides/bpc-157.html">BPC-157</a><a href="/peptides/cjc-1295-ipamorelin.html">CJC-1295 / Ipamorelin</a><a href="/peptides/ghk-cu.html">GHK-Cu</a><span>MT-2</span><span>GLP-3</span><span>MOTS-C</span><span>GLOW</span></div>
   <h2 class="section">Alternatives to Elytra Labs</h2>
   <div class="grid">
-    <div class="card feat" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
+    <div class="card feat" data-s="axis direct labs united states bpc-157 tb-500 cjc-1295 / ipamorelin ghk-cu mots-c nad+ pt-141 selank semax sermorelin ss-31 tesamorelin 5-amino-1mq glow 70 blend wolverine blend ghk-cu / kpv blend retatrutide tirzepatide eloralintide cagrilintide ss-31 / mots-c blend adamax bpc-157 tb-500 cjc-1295 / ipamorelin ghk-cu mots-c" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:linear-gradient(90deg,rgba(255,193,7,.2),rgba(255,193,7,.06));border:.5px solid rgba(255,193,7,.5);color:#ffc107;font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:100px;text-transform:uppercase">★ Featured</span><span style="color:#ffc107;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">COAs published</span></div>
       <div class="card-name" style="font-size:1.15em"><a href="/vendors/axis-direct-labs.html" style="color:inherit">🇺🇸 Axis Direct Labs</a></div>
-      <div class="card-meta">United States · US + Canada: same-day dispatch before 2pm CT</div>
+      <div class="card-meta">US + Canada: same-day dispatch before 2pm CT</div>
       <div class="card-note" style="color:inherit;opacity:.9">Oklahoma City supplier with 30+ compounds. Every product is third-party tested and the full COA registry is public on their site. Orders placed before 2 PM CT ship the same day, and every order earns Axis Points.</div>
       <div style="background:rgba(255,193,7,.1);border:.5px solid rgba(255,193,7,.45);color:#ffd54f;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;margin:10px 0">Same-day dispatch before 2pm CT · earn Axis Points on every order</div>
       <div class="card-tags"><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">BPC-157</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">TB-500</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">CJC-1295 / Ipamorelin</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">GHK-Cu</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">MOTS-c</span></div>
       <a class="card-cta" href="https://axisdirectlabs.com?utm_source=thepeptideradar&amp;utm_medium=referral&amp;utm_campaign=featured" target="_blank" rel="noopener sponsored" style="background:linear-gradient(90deg,#ffc107,#ffb300);color:#111;border-color:#ffc107;font-weight:800">Visit Axis Direct Labs →</a>
     </div>
-    <div class="card feat" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
+    <div class="card feat" data-s="novaforge labs united states ghk-cu copper peptide retatrutide nad+ nad ss-31 mots-c mots-c tesamorelin kpv klow bpc-157 semax selank ghk-cu nad+ ss-31 mots-c tesamorelin retatrutide" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:linear-gradient(90deg,rgba(255,193,7,.2),rgba(255,193,7,.06));border:.5px solid rgba(255,193,7,.5);color:#ffc107;font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:100px;text-transform:uppercase">★ Featured</span><span style="color:#ffc107;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">COAs published</span></div>
       <div class="card-name" style="font-size:1.15em"><a href="/vendors/novaforge-labs.html" style="color:inherit">🇺🇸 NovaForge Labs</a></div>
-      <div class="card-meta">United States · USA: 24-hour dispatch, ~3-day delivery</div>
+      <div class="card-meta">USA: 24-hour dispatch, ~3-day delivery</div>
       <div class="card-note" style="color:inherit;opacity:.9">Burbank, CA supplier publishing lot-labelled COAs from ILS Laboratories and Freedom Diagnostics (HPLC purity), plus December 2026 full-panel NAD+ and KPV results with endotoxin and PCR sterility screening.</div>
       <div style="background:rgba(255,193,7,.1);border:.5px solid rgba(255,193,7,.45);color:#ffd54f;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;margin:10px 0">🚚 24-hour dispatch · free US shipping over $200</div>
       <div class="card-tags"><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">GHK-Cu</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">NAD+</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">SS-31</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">MOTS-c</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">Tesamorelin</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">Retatrutide</span></div>
       <a class="card-cta" href="https://novaforgelabs.co?utm_source=thepeptideradar&amp;utm_medium=referral&amp;utm_campaign=featured" target="_blank" rel="noopener sponsored" style="background:linear-gradient(90deg,#ffc107,#ffb300);color:#111;border-color:#ffc107;font-weight:800">Visit NovaForge Labs →</a>
     </div>
-    <div class="card feat" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
+    <div class="card feat" data-s="wtw peptide china retatrutide bpc-157 tb-500 tb500 ghk-cu copper peptide mots-c mots-c glow 70 blend glow retatrutide bpc-157 tb-500 ghk-cu mots-c" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:linear-gradient(90deg,rgba(255,193,7,.2),rgba(255,193,7,.06));border:.5px solid rgba(255,193,7,.5);color:#ffc107;font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:100px;text-transform:uppercase">★ Featured</span><span style="color:#ffc107;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">COAs published</span></div>
       <div class="card-name" style="font-size:1.15em"><a href="/vendors/wtw-peptide.html" style="color:inherit">🇨🇳 WTW Peptide</a></div>
       <div class="card-meta">Ships from China · International shipping; wholesale and trade pricing via WhatsApp</div>
@@ -153,23 +155,23 @@ html{scroll-padding-top:80px;}
       <div class="card-tags"><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">Retatrutide</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">BPC-157</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">TB-500</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">GHK-Cu</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">MOTS-c</span></div>
       <a class="card-cta" href="https://wtwpeptide.com?utm_source=thepeptideradar&amp;utm_medium=referral&amp;utm_campaign=featured" target="_blank" rel="noopener sponsored" style="background:linear-gradient(90deg,#ffc107,#ffb300);color:#111;border-color:#ffc107;font-weight:800">Visit WTW Peptide →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="6a labs united states retatrutide tirzepatide tesamorelin nad+ semax retatrutide tirzepatide tesamorelin nad+ semax">
       <div class="card-name"><a href="/vendors/6a-labs.html" style="color:inherit">🇺🇸 6A Labs</a></div>
-      <div class="card-meta">United States · USA only: same-day before 1 PM PT on business days</div>
+      <div class="card-meta">USA only: same-day before 1 PM PT on business days</div>
 <div class="card-note">Lot-numbered Freedom Diagnostics and ILS Laboratories COAs (6alabs.com/coas)</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://6alabs.com" target="_blank" rel="noopener noreferrer nofollow">Visit 6A Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="alpha peptides united states bpc-157 tb-500 ghk-cu kpv ipamorelin cjc-1295 tesamorelin mots-c ss-31 epitalon semax selank dsip nad+ bpc-157 tb-500 ghk-cu kpv ipamorelin cjc-1295 tesamorelin mots-c ss-31 epitalon semax selank dsip nad+">
       <div class="card-name"><a href="/vendors/alpha-peptides.html" style="color:inherit">🇺🇸 Alpha Peptides</a></div>
-      <div class="card-meta">United States · US only · card</div>
+      <div class="card-meta">US only · card</div>
 <div class="card-note">Nashua, NH (ALPHAPEP LLC) · batch COAs from Analytical Formulations (2026 lots) and Freedom Diagnostics (2025 lots) at alpha-peptides.com/coas · Trustpilot reviews</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://alpha-peptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit Alpha Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="american vials united states bpc-157 retatrutide mots-c melanotan ii bpc-157 / tb-500 blend bpc-157 retatrutide mots-c melanotan ii bpc-157 / tb-500 blend">
       <div class="card-name"><a href="/vendors/american-vials.html" style="color:inherit">🇺🇸 American Vials</a></div>
-      <div class="card-meta">United States · US only · free shipping over $250, $8 below · volume discounts from 5 vials</div>
+      <div class="card-meta">US only · free shipping over $250, $8 below · volume discounts from 5 vials</div>
 <div class="card-note">Freedom Diagnostics lot records for 19 of 74 SKUs (HPLC purity, LC-MS identity, net content), including two lots published under label · domain registered Oct 2026</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://americanvials.com" target="_blank" rel="noopener noreferrer nofollow">Visit American Vials →</a>
@@ -189,6 +191,7 @@ html{scroll-padding-top:80px;}
     <div style="margin-top:12px;font-size:13px;color:var(--text3)">Want to appear first on your country page? <a href="/advertise.html">Featured placements</a> are available.</div>
   </div>
 </main>
+<script>(function(){var b=document.querySelector('.mvisit'),v=document.querySelector('.visit');if(!b||!v||!('IntersectionObserver' in window))return;new IntersectionObserver(function(x){b.classList.toggle('show',!x[0].isIntersecting&&x[0].boundingClientRect.top<0);}).observe(v);})();</script>
 <footer>
   <div class="footer-main">
     <div class="footer-brand">

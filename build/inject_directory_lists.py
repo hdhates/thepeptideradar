@@ -142,6 +142,15 @@ def main() -> None:
         counts[page.stem] = len(match)
         page.write_text(html, encoding="utf-8")
         n += 1
+    hubp = ROOT / "peptides" / "index.html"
+    hh = hubp.read_text(encoding="utf-8")
+    for slug, c in counts.items():
+        hh = re.sub(r'(<a class="pcard" href="/peptides/' + re.escape(slug) + r'\.html">.*?<div class="count">)\d+ suppliers?(</div>)',
+                    lambda m: f"{m.group(1)}{c} supplier{'s' if c != 1 else ''}{m.group(2)}", hh, count=1, flags=re.S)
+    ng = hh.count('<a class="pcard"')
+    hh = re.sub(r'<div class="badge">\d+\+? Guides Available</div>', f'<div class="badge">{ng} Guides Available</div>', hh)
+    hh = re.sub(r'<div class="section-count">\d+\+? peptides · [^<]*</div>', f'<div class="section-count">{ng} peptides · {len(sups)} suppliers</div>', hh)
+    hubp.write_text(hh, encoding="utf-8")
     home = ROOT / "index.html"
     h = home.read_text(encoding="utf-8")
     for slug, c in counts.items():

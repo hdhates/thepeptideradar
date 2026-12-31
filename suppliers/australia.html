@@ -93,6 +93,7 @@ html{scroll-padding-top:80px;}
 </style>
 <style id="mnav">@media(max-width:640px){nav{flex-wrap:wrap;row-gap:8px}nav .logo{width:100%}.nav-links{width:100%;justify-content:space-between;gap:.5rem;margin:0;padding:0}.nav-links a{white-space:nowrap;font-size:13px}.nav-links li:last-child{display:none}}</style>
 <script src="/analytics.js" defer></script>
+<link rel="stylesheet" href="/ui.css"/>
 <style>.promo{border-style:dashed!important;border-color:rgba(255,193,7,.4)!important;text-decoration:none;color:inherit;display:flex;flex-direction:column}.promo-tag{color:#ffc107;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}.promo-cta{background:transparent!important;color:#ffc107!important;border:1px solid rgba(255,193,7,.45)}.feat{border-color:rgba(78,207,122,.5)}.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0a0a0f;background:var(--green);border-radius:5px;padding:2px 7px;margin-bottom:8px}.card-note{font-size:13px;color:var(--text2);margin-bottom:12px}.countries{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}.countries a{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:8px 14px;font-size:14px;color:var(--text)}h3.sub{font-family:'Outfit',sans-serif;font-size:20px;margin:0 0 14px}</style>
 </head>
 <body>
@@ -103,10 +104,10 @@ html{scroll-padding-top:80px;}
   </a>
   <ul class="nav-links">
     <li><a href="/#directory">Directory</a></li>
-    <li><a href="/suppliers/">By Country</a></li>
+    <li><a href="/suppliers/" aria-current="page">Countries</a></li>
     <li><a href="/peptides/">Guides</a></li>
+    <li><a href="/peptide-prices.html">Prices</a></li>
     <li><a href="/about.html">About</a></li>
-    <li><a href="/">Home</a></li>
   </ul>
 </nav>
 <main>
@@ -118,39 +119,41 @@ html{scroll-padding-top:80px;}
     <p>10 suppliers in the directory ship to Australia; 5 are based there. Suppliers holding stock inside Australia avoid international shipping and border inspection delays. The list below separates locally based stores from international ones that ship to Australia.</p>
     <p>ThePeptideRadar is an independent directory, not a vendor. We link to what each supplier publishes so you can review it yourself. Standard listings are free, and paid Featured placements are labelled.</p>
   </div>
-  <h2 class="section">Suppliers based in Australia (5)</h2>
+  <div class="ptools"><input id="q" type="search" placeholder="Filter 10 suppliers by name or peptide (e.g. BPC-157)" aria-label="Filter suppliers"/><a href="#local">Based in Australia</a><a href="#intl">International</a><a href="#faq">FAQ</a></div>
+  <p class="nores" id="nores">No supplier matches that search. Try a peptide name like BPC-157 or Retatrutide.</p>
+  <h2 class="section" id="local">Suppliers based in Australia (5)</h2>
   <div class="grid">
-    <div class="card">
+    <div class="card" data-s="ascend research australia">
       <div class="card-name"><a href="/vendors/ascend-research.html" style="color:inherit">🇦🇺 Ascend Research</a></div>
-      <div class="card-meta">Australia · Australia: dispatched within 24 hours</div>
+      <div class="card-meta">Australia: dispatched within 24 hours</div>
 <div class="card-note">NSW-based · COAs published</div>
       <div class="card-tags"><span class="tag">Lab Tested</span></div>
       <a class="card-cta" href="https://www.ascendaus.com/?ref=peptideradargmailcom" target="_blank" rel="noopener sponsored">Visit Ascend Research →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="australian research peptides australia">
       <div class="card-name"><a href="/vendors/australian-research-peptides.html" style="color:inherit">🇦🇺 Australian Research Peptides</a></div>
-      <div class="card-meta">Australia · Australia: same-day dispatch before 12pm Sydney time, Australia Post tracked</div>
+      <div class="card-meta">Australia: same-day dispatch before 12pm Sydney time, Australia Post tracked</div>
 <div class="card-note">Sydney stock · Janoshik reports on its COA page</div>
       <div class="card-tags"><span class="tag">Lab Tested</span></div>
       <a class="card-cta" href="https://www.australianresearchpeptides.au" target="_blank" rel="noopener noreferrer nofollow">Visit Australian Research Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="form laboratories australia">
       <div class="card-name"><a href="/vendors/form-laboratories.html" style="color:inherit">🇦🇺 Form Laboratories</a></div>
       <div class="card-meta">Australia · Dispatches within Australia</div>
 <div class="card-note">Perth, WA · online-only · COAs published</div>
       <div class="card-tags"><span class="tag">Lab Tested</span></div>
       <a class="card-cta" href="https://formlaboratories.com" target="_blank" rel="noopener noreferrer nofollow">Visit Form Laboratories →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="peptide centre australia retatrutide cjc-1295 / ipamorelin bpc-157 &amp; tb-500 ghk-cu tb-500 igf-1 lr3 tesamorelin ipamorelin mots-c retatrutide cjc-1295 / ipamorelin bpc-157 &amp; tb-500 ghk-cu tb-500 igf-1 lr3 tesamorelin ipamorelin mots-c">
       <div class="card-name"><a href="/vendors/peptide-centre.html" style="color:inherit">🇦🇺 Peptide Centre</a></div>
       <div class="card-meta">Australia · AU: 2 days · International: 3-7 days</div>
 
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">COA on file (lab source)</span><span class="tag">Janoshik Tested</span></div>
       <a class="card-cta" href="https://peptidecentre.com" target="_blank" rel="noopener noreferrer nofollow">Visit Peptide Centre →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="peptidex australia australia">
       <div class="card-name"><a href="/vendors/peptidex-australia.html" style="color:inherit">🇦🇺 PeptideX Australia</a></div>
-      <div class="card-meta">Australia · Australia</div>
+      <div class="card-meta">Australia</div>
 <div class="card-note">COA page shows lab, test date, method and purity for most products, with Janoshik and Freedom Diagnostics reports · a few still awaiting results · sister stores peptidexnz.com and peptidexus.com</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span><span class="tag">Janoshik Tested</span></div>
       <a class="card-cta" href="https://peptidexau.com" target="_blank" rel="noopener noreferrer nofollow">Visit PeptideX Australia →</a>
@@ -161,9 +164,9 @@ html{scroll-padding-top:80px;}
       <span class="card-cta promo-cta">Get featured →</span>
     </a>
   </div>
-  <h2 class="section">International suppliers shipping to Australia (5)</h2>
+  <h2 class="section" id="intl">International suppliers shipping to Australia (5)</h2>
   <div class="grid">
-    <div class="card feat" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
+    <div class="card feat" data-s="wtw peptide china retatrutide bpc-157 tb-500 tb500 ghk-cu copper peptide mots-c mots-c glow 70 blend glow retatrutide bpc-157 tb-500 ghk-cu mots-c" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:linear-gradient(90deg,rgba(255,193,7,.2),rgba(255,193,7,.06));border:.5px solid rgba(255,193,7,.5);color:#ffc107;font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:100px;text-transform:uppercase">★ Featured</span><span style="color:#ffc107;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">COAs published</span></div>
       <div class="card-name" style="font-size:1.15em"><a href="/vendors/wtw-peptide.html" style="color:inherit">🇨🇳 WTW Peptide</a></div>
       <div class="card-meta">Ships from China · International shipping; wholesale and trade pricing via WhatsApp</div>
@@ -172,28 +175,28 @@ html{scroll-padding-top:80px;}
       <div class="card-tags"><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">Retatrutide</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">BPC-157</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">TB-500</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">GHK-Cu</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">MOTS-c</span></div>
       <a class="card-cta" href="https://wtwpeptide.com?utm_source=thepeptideradar&amp;utm_medium=referral&amp;utm_campaign=featured" target="_blank" rel="noopener sponsored" style="background:linear-gradient(90deg,#ffc107,#ffb300);color:#111;border-color:#ffc107;font-weight:800">Visit WTW Peptide →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="ghostlabz united states bpc-157 tb-500 kpv semax cagrilintide cjc-1295 ahk-cu ara-290 5-amino-1mq glutathione melanotan ii mt-2 bpc-157 tb-500 kpv semax cagrilintide">
       <div class="card-name"><a href="/vendors/ghostlabz.html" style="color:inherit">🇺🇸 GhostLabz</a></div>
       <div class="card-meta">Ships from United States · Ships within 2 business days from AZ; worldwide</div>
 <div class="card-note">Phoenix, AZ · lot-numbered ILS Laboratories COAs, 7X full panel</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://ghostlabzresearch.com" target="_blank" rel="noopener noreferrer nofollow">Visit GhostLabz →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="peps in bulk united states retatrutide tirzepatide semaglutide bpc-157 tb-500 ghk-cu melanotan ii melanotan 2 mt-2 retatrutide tirzepatide semaglutide bpc-157 tb-500">
       <div class="card-name"><a href="/vendors/peps-in-bulk.html" style="color:inherit">🇺🇸 Peps In Bulk</a></div>
       <div class="card-meta">Ships from United States · International: 1-2 weeks</div>
 <div class="card-note">Vials + pre-filled pens · COA dates being verified</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">HPLC Tested</span><span class="tag">MS Tested</span></div>
       <a class="card-cta" href="https://pepsinbulk.com" target="_blank" rel="noopener noreferrer nofollow">Visit Peps In Bulk →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="pspeptides united states bpc-157 tb-500 retatrutide tirzepatide ghk-cu nad+ tesamorelin semax selank mots-c epitalon dsip ss-31 bpc-157 tb-500 retatrutide tirzepatide ghk-cu">
       <div class="card-name"><a href="/vendors/pspeptides.html" style="color:inherit">🇺🇸 PSPeptides</a></div>
       <div class="card-meta">Ships from United States · Same-day shipping from Temecula, CA; ships to Canada, EU, UK and Australia</div>
 <div class="card-note">Temecula, CA · US-synthesized · ships to Canada, EU, UK, Australia</div>
       <div class="card-tags"><span class="tag">Lab Tested</span></div>
       <a class="card-cta" href="https://pspeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit PSPeptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="pure peptides uk united kingdom bpc-157 ghk-cu ipamorelin tb-500 mots-c hmg bpc-157 ghk-cu ipamorelin tb-500 mots-c hmg">
       <div class="card-name"><a href="/vendors/pure-peptides-uk.html" style="color:inherit">🇬🇧 Pure Peptides UK</a></div>
       <div class="card-meta">Ships from United Kingdom · UK: 1-2 days · International: 3-14 days</div>
 <div class="card-note">⚠ no public COA page found</div>
@@ -206,13 +209,14 @@ html{scroll-padding-top:80px;}
   <div class="countries"><a href="/peptides/bpc-157.html">BPC-157</a><a href="/peptides/tb-500.html">TB-500</a><a href="/peptides/retatrutide.html">Retatrutide</a><a href="/peptides/tirzepatide.html">Tirzepatide</a><a href="/peptides/semaglutide.html">Semaglutide</a><a href="/peptides/ghk-cu.html">GHK-Cu</a><a href="/peptides/ipamorelin.html">Ipamorelin</a><a href="/peptides/mots-c.html">MOTS-c</a><a href="/peptides/nad.html">NAD+</a></div>
   <h3 class="sub">Other countries</h3>
   <div class="countries"><a href="/suppliers/united-states.html">🇺🇸 USA</a><a href="/suppliers/canada.html">🇨🇦 Canada</a><a href="/suppliers/united-kingdom.html">🇬🇧 UK</a><a href="/suppliers/netherlands.html">🇳🇱 Netherlands</a><a href="/suppliers/europe.html">🇪🇺 Europe</a></div>
-  <h2 class="section">Frequently Asked Questions</h2>
+  <h2 class="section" id="faq">Frequently Asked Questions</h2>
   <details><summary>Which peptide suppliers ship to Australia?</summary><p>ThePeptideRadar currently lists 10 research peptide suppliers that ship to Australia, 5 of them based in Australia. Each is listed above with its testing source and shipping details.</p></details>
   <details><summary>Do these suppliers publish COAs?</summary><p>Most do. Each card links to the supplier&#x27;s site and states what is published: independent third-party reports (for example Janoshik or Chromate), supplier-issued certificates, or partial testing. Always check that a certificate matches the batch you order.</p></details>
   <details><summary>Do suppliers pay to be listed?</summary><p>No. Standard listings are free. Some suppliers pay for a Featured placement, which is labelled on the card and never changes their testing data or COA information.</p></details>
   <details><summary>Are these products for human use?</summary><p>No. Suppliers in the directory sell research peptides labelled for laboratory research use only. Check the regulations that apply where you live before ordering.</p></details>
   <div class="cta-row"><a href="/#directory">Browse the full supplier directory →</a></div>
 </main>
+<script>(function(){var q=document.getElementById('q');if(!q)return;q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),any=false;document.querySelectorAll('.card[data-s]').forEach(function(c){var ok=!v||c.getAttribute('data-s').indexOf(v)>-1;c.style.display=ok?'':'none';if(ok)any=true;});document.querySelectorAll('.promo').forEach(function(c){c.style.display=v?'none':'';});document.getElementById('nores').style.display=any?'none':'block';});})();</script>
 <footer>
   <div class="footer-main">
     <div class="footer-brand">

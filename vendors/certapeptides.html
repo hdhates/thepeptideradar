@@ -92,6 +92,7 @@ html{scroll-padding-top:80px;}
 </style>
 <style id="mnav">@media(max-width:640px){nav{flex-wrap:wrap;row-gap:8px}nav .logo{width:100%}.nav-links{width:100%;justify-content:space-between;gap:.5rem;margin:0;padding:0}.nav-links a{white-space:nowrap;font-size:13px}.nav-links li:last-child{display:none}}</style>
 <script src="/analytics.js" defer></script>
+<link rel="stylesheet" href="/ui.css"/>
 <style>.promo{border-style:dashed!important;border-color:rgba(255,193,7,.4)!important;text-decoration:none;color:inherit;display:flex;flex-direction:column}.promo-tag{color:#ffc107;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}.promo-cta{background:transparent!important;color:#ffc107!important;border:1px solid rgba(255,193,7,.45)}.feat{border-color:rgba(78,207,122,.5)}.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0a0a0f;background:var(--green);border-radius:5px;padding:2px 7px;margin-bottom:8px}.card-note{font-size:13px;color:var(--text2);margin-bottom:12px}.countries{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}.countries a{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:8px 14px;font-size:14px;color:var(--text)}h3.sub{font-family:'Outfit',sans-serif;font-size:20px;margin:0 0 14px}</style><style>.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 36px}.fact{background:var(--bg2);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px}.fact b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}.fact span{font-size:15px;color:var(--text)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 36px}.chips a,.chips span{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:6px 12px;font-size:14px;color:var(--text)}.chips a{border-color:rgba(78,207,122,.45)}.visit{display:inline-block;background:var(--green);color:#0a0a0f;font-weight:700;padding:12px 22px;border-radius:10px;margin:4px 0 32px}.owner{border:1px dashed rgba(255,193,7,.45);border-radius:14px;padding:18px 20px;margin:40px 0}.owner a{color:#ffc107;font-weight:700}.vlist{columns:3 220px;font-size:15px;line-height:2}</style>
 </head>
 <body>
@@ -102,20 +103,21 @@ html{scroll-padding-top:80px;}
   </a>
   <ul class="nav-links">
     <li><a href="/#directory">Directory</a></li>
-    <li><a href="/suppliers/">By Country</a></li>
+    <li><a href="/suppliers/">Countries</a></li>
     <li><a href="/peptides/">Guides</a></li>
+    <li><a href="/peptide-prices.html">Prices</a></li>
     <li><a href="/about.html">About</a></li>
-    <li><a href="/">Home</a></li>
   </ul>
 </nav>
 <main>
   <div class="crumb"><a href="/">Home</a> / <a href="/vendors/">Suppliers</a> / CertaPeptides</div>
-  listed
+  
   <h1>CertaPeptides <em>COAs, Testing &amp; Shipping</em></h1>
   <p class="lead">Romania-based · Janoshik reports · ships to 30 European countries. Independent summary of what CertaPeptides publishes: testing, COAs, shipping and catalog.</p>
   <p style="font-size:13px;color:var(--text3);margin:-8px 0 20px">Last updated: December 2026 · <a href="/methodology.html" style="color:var(--green)">How we check supplier data</a></p>
-  <div class="facts"><div class="fact"><b>Based in</b><span>🇷🇴 Romania</span></div><div class="fact"><b>Ships to</b><span>Austria, Belgium, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, San Marino, Slovakia, Slovenia, Spain, Sweden, Switzerland, United Kingdom</span></div><div class="fact"><b>Shipping</b><span>Dispatch in 1-2 business days · GLS 3-7 days to most of the EU · free standard shipping over €200 (not UK, IE, CY, SM) · UK and Ireland by DHL Express only</span></div><div class="fact"><b>Lab testing</b><span>Third-party COAs published</span></div><div class="fact"><b>Website</b><span>certapeptides.com</span></div></div>
-  <a class="visit" href="https://certapeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit CertaPeptides →</a>
+  <div class="facts"><div class="fact"><b>Based in</b><span>🇷🇴 Romania</span></div><div class="fact"><b>Ships to</b><span>Austria, Belgium, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, San Marino, Slovakia, Slovenia, Spain, Sweden, Switzerland, United Kingdom</span></div><div class="fact"><b>Shipping</b><span>Dispatch in 1-2 business days · GLS 3-7 days to most of the EU · free standard shipping over €200 (not UK, IE, CY, SM) · UK and Ireland by DHL Express only</span></div><div class="fact"><b>Lab testing</b><span>Third-party COAs published</span></div></div>
+  <a class="visit" href="https://certapeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit certapeptides.com →</a>
+  <a class="mvisit" href="https://certapeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit CertaPeptides →</a>
   <div class="intro">
     <h2>About CertaPeptides</h2>
     <p>Romanian reseller shipping to 30 European countries, including the UK and Switzerland, but not the US. Janoshik tests selected lots: 84 reports are on the site, most with the lot number, each linked to its public certificate, and you can look up a lot code on their verify page.</p>
@@ -126,42 +128,42 @@ html{scroll-padding-top:80px;}
   <div class="chips"><a href="/peptides/bpc-157.html">BPC-157</a><a href="/peptides/ghk-cu.html">GHK-Cu</a><a href="/peptides/mots-c.html">MOTS-c</a><span>SS-31</span><a href="/peptides/thymosin-alpha-1.html">Thymosin Alpha-1</a><a href="/peptides/retatrutide.html">Retatrutide</a><a href="/peptides/semax.html">Semax</a><a href="/peptides/selank.html">Selank</a><span>KPV</span><a href="/peptides/epithalon.html">Epitalon</a><a href="/peptides/pt-141.html">PT-141</a><span>Melanotan I</span><a href="/peptides/melanotan-ii.html">Melanotan II</a><span>DSIP</span><a href="/peptides/nad.html">NAD+</a></div>
   <h2 class="section">Alternatives to CertaPeptides</h2>
   <div class="grid">
-    <div class="card">
+    <div class="card" data-s="expert bio-labs slovakia retatrutide bpc-157 tb-500 ghk-cu kpv retatrutide bpc-157 tb-500 ghk-cu kpv">
       <div class="card-name"><a href="/vendors/expert-bio-labs.html" style="color:inherit">🇸🇰 Expert Bio-Labs</a></div>
       <div class="card-meta">Ships from Slovakia · EU: 1-5 working days by Packeta, same day if paid by 16:00 · bank transfer</div>
 <div class="card-note">Púchov, Slovakia · every batch tested by an independent lab, full HPLC purity and identity COA per product plus a CSV of all results · endotoxin tested on 3 products</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span><span class="tag">HPLC Tested</span></div>
       <a class="card-cta" href="https://expertbiolabs.eu" target="_blank" rel="noopener noreferrer nofollow">Visit Expert Bio-Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="ghostlabz united states bpc-157 tb-500 kpv semax cagrilintide cjc-1295 ahk-cu ara-290 5-amino-1mq glutathione melanotan ii mt-2 bpc-157 tb-500 kpv semax cagrilintide">
       <div class="card-name"><a href="/vendors/ghostlabz.html" style="color:inherit">🇺🇸 GhostLabz</a></div>
       <div class="card-meta">Ships from United States · Ships within 2 business days from AZ; worldwide</div>
 <div class="card-note">Phoenix, AZ · lot-numbered ILS Laboratories COAs, 7X full panel</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://ghostlabzresearch.com" target="_blank" rel="noopener noreferrer nofollow">Visit GhostLabz →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="peptideman netherlands bpc-157 tb-500 thymosin beta-4 ghk-cu copper peptide ipamorelin mots-c tesamorelin cjc-1295 cjc-1295 no dac bpc-157 tb-500 ghk-cu ipamorelin mots-c tesamorelin cjc-1295">
       <div class="card-name"><a href="/vendors/peptideman.html" style="color:inherit">🇳🇱 PeptideMan</a></div>
       <div class="card-meta">Ships from Netherlands · Dispatch within 1 working day (PostNL / DHL)</div>
 <div class="card-note">Heerhugowaard, NL · 8 Janoshik reports with verification keys, one per product (BPC-157 99.95%, TB-500 99.97%, Ipamorelin 99.92%, GHK-Cu 50mg and 100mg, MOTS-c, CJC-1295, Tesamorelin) at peptideman.nl/labrapporten.html</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span><span class="tag">Janoshik Tested</span></div>
       <a class="card-cta" href="https://peptideman.nl" target="_blank" rel="noopener noreferrer nofollow">Visit PeptideMan →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="peptrope netherlands retatrutide mots-c nad+ glow 70 blend klow blend melanotan ii cagrilintide tirzepatide retatrutide mots-c nad+ ghk-cu">
       <div class="card-name"><a href="/vendors/peptrope.html" style="color:inherit">🇳🇱 Peptrope</a></div>
       <div class="card-meta">Ships from Netherlands · Tracked shipping across Europe from Eindhoven; optional cold-pack; free over €250</div>
 <div class="card-note">Eindhoven, NL · Janoshik reports per batch (e.g. Retatrutide 99.81%), each verifiable on janoshik.com · ships EU-wide</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://peptrope.nl" target="_blank" rel="noopener noreferrer nofollow">Visit Peptrope →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="radiant peptides netherlands retatrutide bpc-157 ghk-cu copper peptide mots-c mots-c tb-500 thymosin beta-4 nad+ nad ss-31 melanotan ii melanotan 2 mt-2 cjc-1295 dac ipamorelin klow pt-141 kisspeptin-10 selank semax retatrutide bpc-157 ghk-cu mots-c tb-500">
       <div class="card-name"><a href="/vendors/radiant-peptides.html" style="color:inherit">🇳🇱 Radiant Peptides</a></div>
       <div class="card-meta">Ships from Netherlands · NL: 1-2 working days · EU: 2-4 working days</div>
 <div class="card-note">Janoshik + Freedom Diagnostics reports on its lab-testing page, plus supplier-run reports</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span><span class="tag">Janoshik Tested</span></div>
       <a class="card-cta" href="https://radiantpeptides.nl" target="_blank" rel="noopener noreferrer nofollow">Visit Radiant Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="research peptides europe spain retatrutide tesamorelin bpc-157 ghk-cu selank retatrutide tesamorelin bpc-157 ghk-cu selank">
       <div class="card-name"><a href="/vendors/research-peptides-europe.html" style="color:inherit">🇪🇸 Research Peptides Europe</a></div>
       <div class="card-meta">Ships from Spain · EU: 2-5 days (FedEx &amp; UPS available)</div>
 <div class="card-note">Ships EU-wide from Spain · COA page set up, reports not posted yet</div>
@@ -183,6 +185,7 @@ html{scroll-padding-top:80px;}
     <div style="margin-top:12px;font-size:13px;color:var(--text3)">Want to appear first on your country page? <a href="/advertise.html">Featured placements</a> are available.</div>
   </div>
 </main>
+<script>(function(){var b=document.querySelector('.mvisit'),v=document.querySelector('.visit');if(!b||!v||!('IntersectionObserver' in window))return;new IntersectionObserver(function(x){b.classList.toggle('show',!x[0].isIntersecting&&x[0].boundingClientRect.top<0);}).observe(v);})();</script>
 <footer>
   <div class="footer-main">
     <div class="footer-brand">

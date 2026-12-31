@@ -93,6 +93,7 @@ html{scroll-padding-top:80px;}
 </style>
 <style id="mnav">@media(max-width:640px){nav{flex-wrap:wrap;row-gap:8px}nav .logo{width:100%}.nav-links{width:100%;justify-content:space-between;gap:.5rem;margin:0;padding:0}.nav-links a{white-space:nowrap;font-size:13px}.nav-links li:last-child{display:none}}</style>
 <script src="/analytics.js" defer></script>
+<link rel="stylesheet" href="/ui.css"/>
 <style>.promo{border-style:dashed!important;border-color:rgba(255,193,7,.4)!important;text-decoration:none;color:inherit;display:flex;flex-direction:column}.promo-tag{color:#ffc107;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px}.promo-cta{background:transparent!important;color:#ffc107!important;border:1px solid rgba(255,193,7,.45)}.feat{border-color:rgba(78,207,122,.5)}.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0a0a0f;background:var(--green);border-radius:5px;padding:2px 7px;margin-bottom:8px}.card-note{font-size:13px;color:var(--text2);margin-bottom:12px}.countries{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}.countries a{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:8px 14px;font-size:14px;color:var(--text)}h3.sub{font-family:'Outfit',sans-serif;font-size:20px;margin:0 0 14px}</style>
 </head>
 <body>
@@ -103,10 +104,10 @@ html{scroll-padding-top:80px;}
   </a>
   <ul class="nav-links">
     <li><a href="/#directory">Directory</a></li>
-    <li><a href="/suppliers/">By Country</a></li>
+    <li><a href="/suppliers/" aria-current="page">Countries</a></li>
     <li><a href="/peptides/">Guides</a></li>
+    <li><a href="/peptide-prices.html">Prices</a></li>
     <li><a href="/about.html">About</a></li>
-    <li><a href="/">Home</a></li>
   </ul>
 </nav>
 <main>
@@ -118,470 +119,472 @@ html{scroll-padding-top:80px;}
     <p>71 suppliers in the directory ship to the United States; 66 are based there. US researchers have the widest choice of any country in the directory. Most domestic suppliers ship in 1 to 5 business days, and many publish lot-specific certificates from independent labs such as Janoshik, Chromate, ILS Laboratories or Freedom Diagnostics. Compare the testing source on each card: a supplier-issued certificate is not the same as an independent third-party report.</p>
     <p>ThePeptideRadar is an independent directory, not a vendor. We link to what each supplier publishes so you can review it yourself. Standard listings are free, and paid Featured placements are labelled.</p>
   </div>
-  <h2 class="section">Suppliers based in USA (66)</h2>
+  <div class="ptools"><input id="q" type="search" placeholder="Filter 71 suppliers by name or peptide (e.g. BPC-157)" aria-label="Filter suppliers"/><a href="#local">Based in USA</a><a href="#intl">International</a><a href="#faq">FAQ</a></div>
+  <p class="nores" id="nores">No supplier matches that search. Try a peptide name like BPC-157 or Retatrutide.</p>
+  <h2 class="section" id="local">Suppliers based in USA (66)</h2>
   <div class="grid">
-    <div class="card feat" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
+    <div class="card feat" data-s="axis direct labs united states bpc-157 tb-500 cjc-1295 / ipamorelin ghk-cu mots-c nad+ pt-141 selank semax sermorelin ss-31 tesamorelin 5-amino-1mq glow 70 blend wolverine blend ghk-cu / kpv blend retatrutide tirzepatide eloralintide cagrilintide ss-31 / mots-c blend adamax bpc-157 tb-500 cjc-1295 / ipamorelin ghk-cu mots-c" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:linear-gradient(90deg,rgba(255,193,7,.2),rgba(255,193,7,.06));border:.5px solid rgba(255,193,7,.5);color:#ffc107;font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:100px;text-transform:uppercase">★ Featured</span><span style="color:#ffc107;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">COAs published</span></div>
       <div class="card-name" style="font-size:1.15em"><a href="/vendors/axis-direct-labs.html" style="color:inherit">🇺🇸 Axis Direct Labs</a></div>
-      <div class="card-meta">United States · US + Canada: same-day dispatch before 2pm CT</div>
+      <div class="card-meta">US + Canada: same-day dispatch before 2pm CT</div>
       <div class="card-note" style="color:inherit;opacity:.9">Oklahoma City supplier with 30+ compounds. Every product is third-party tested and the full COA registry is public on their site. Orders placed before 2 PM CT ship the same day, and every order earns Axis Points.</div>
       <div style="background:rgba(255,193,7,.1);border:.5px solid rgba(255,193,7,.45);color:#ffd54f;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;margin:10px 0">Same-day dispatch before 2pm CT · earn Axis Points on every order</div>
       <div class="card-tags"><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">BPC-157</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">TB-500</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">CJC-1295 / Ipamorelin</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">GHK-Cu</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">MOTS-c</span></div>
       <a class="card-cta" href="https://axisdirectlabs.com?utm_source=thepeptideradar&amp;utm_medium=referral&amp;utm_campaign=featured" target="_blank" rel="noopener sponsored" style="background:linear-gradient(90deg,#ffc107,#ffb300);color:#111;border-color:#ffc107;font-weight:800">Visit Axis Direct Labs →</a>
     </div>
-    <div class="card feat" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
+    <div class="card feat" data-s="novaforge labs united states ghk-cu copper peptide retatrutide nad+ nad ss-31 mots-c mots-c tesamorelin kpv klow bpc-157 semax selank ghk-cu nad+ ss-31 mots-c tesamorelin retatrutide" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:linear-gradient(90deg,rgba(255,193,7,.2),rgba(255,193,7,.06));border:.5px solid rgba(255,193,7,.5);color:#ffc107;font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:100px;text-transform:uppercase">★ Featured</span><span style="color:#ffc107;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">COAs published</span></div>
       <div class="card-name" style="font-size:1.15em"><a href="/vendors/novaforge-labs.html" style="color:inherit">🇺🇸 NovaForge Labs</a></div>
-      <div class="card-meta">United States · USA: 24-hour dispatch, ~3-day delivery</div>
+      <div class="card-meta">USA: 24-hour dispatch, ~3-day delivery</div>
       <div class="card-note" style="color:inherit;opacity:.9">Burbank, CA supplier publishing lot-labelled COAs from ILS Laboratories and Freedom Diagnostics (HPLC purity), plus December 2026 full-panel NAD+ and KPV results with endotoxin and PCR sterility screening.</div>
       <div style="background:rgba(255,193,7,.1);border:.5px solid rgba(255,193,7,.45);color:#ffd54f;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;margin:10px 0">🚚 24-hour dispatch · free US shipping over $200</div>
       <div class="card-tags"><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">GHK-Cu</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">NAD+</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">SS-31</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">MOTS-c</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">Tesamorelin</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">Retatrutide</span></div>
       <a class="card-cta" href="https://novaforgelabs.co?utm_source=thepeptideradar&amp;utm_medium=referral&amp;utm_campaign=featured" target="_blank" rel="noopener sponsored" style="background:linear-gradient(90deg,#ffc107,#ffb300);color:#111;border-color:#ffc107;font-weight:800">Visit NovaForge Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="6a labs united states retatrutide tirzepatide tesamorelin nad+ semax retatrutide tirzepatide tesamorelin nad+ semax">
       <div class="card-name"><a href="/vendors/6a-labs.html" style="color:inherit">🇺🇸 6A Labs</a></div>
-      <div class="card-meta">United States · USA only: same-day before 1 PM PT on business days</div>
+      <div class="card-meta">USA only: same-day before 1 PM PT on business days</div>
 <div class="card-note">Lot-numbered Freedom Diagnostics and ILS Laboratories COAs (6alabs.com/coas)</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://6alabs.com" target="_blank" rel="noopener noreferrer nofollow">Visit 6A Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="alpha peptides united states bpc-157 tb-500 ghk-cu kpv ipamorelin cjc-1295 tesamorelin mots-c ss-31 epitalon semax selank dsip nad+ bpc-157 tb-500 ghk-cu kpv ipamorelin cjc-1295 tesamorelin mots-c ss-31 epitalon semax selank dsip nad+">
       <div class="card-name"><a href="/vendors/alpha-peptides.html" style="color:inherit">🇺🇸 Alpha Peptides</a></div>
-      <div class="card-meta">United States · US only · card</div>
+      <div class="card-meta">US only · card</div>
 <div class="card-note">Nashua, NH (ALPHAPEP LLC) · batch COAs from Analytical Formulations (2026 lots) and Freedom Diagnostics (2025 lots) at alpha-peptides.com/coas · Trustpilot reviews</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://alpha-peptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit Alpha Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="american vials united states bpc-157 retatrutide mots-c melanotan ii bpc-157 / tb-500 blend bpc-157 retatrutide mots-c melanotan ii bpc-157 / tb-500 blend">
       <div class="card-name"><a href="/vendors/american-vials.html" style="color:inherit">🇺🇸 American Vials</a></div>
-      <div class="card-meta">United States · US only · free shipping over $250, $8 below · volume discounts from 5 vials</div>
+      <div class="card-meta">US only · free shipping over $250, $8 below · volume discounts from 5 vials</div>
 <div class="card-note">Freedom Diagnostics lot records for 19 of 74 SKUs (HPLC purity, LC-MS identity, net content), including two lots published under label · domain registered Oct 2026</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://americanvials.com" target="_blank" rel="noopener noreferrer nofollow">Visit American Vials →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="better life aminos united states retatrutide tirzepatide ghk-cu tesamorelin mots-c mots-c kpv nad+ nad retatrutide tirzepatide ghk-cu tesamorelin nad+">
       <div class="card-name"><a href="/vendors/better-life-aminos.html" style="color:inherit">🇺🇸 Better Life Aminos</a></div>
-      <div class="card-meta">United States · USA: ships in 1-2 business days</div>
+      <div class="card-meta">USA: ships in 1-2 business days</div>
 <div class="card-note">Kentucky · 12 BT Labs reports for named products/strengths (no lot/batch numbers)</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://betterlifeaminos.com/" target="_blank" rel="noopener noreferrer nofollow">Visit Better Life Aminos →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="biohacking elite united states">
       <div class="card-name"><a href="/vendors/biohacking-elite.html" style="color:inherit">🇺🇸 Biohacking Elite</a></div>
       <div class="card-meta">United States</div>
 <div class="card-note">Iowa City, IA · no lot-specific COAs published; catalog is account-gated</div>
       <div class="card-tags"></div>
       <a class="card-cta" href="https://biohackingelite.com" target="_blank" rel="noopener noreferrer nofollow">Visit Biohacking Elite →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="biolinx labs united states">
       <div class="card-name"><a href="/vendors/biolinx-labs.html" style="color:inherit">🇺🇸 Biolinx Labs</a></div>
-      <div class="card-meta">United States · US only</div>
+      <div class="card-meta">US only</div>
 <div class="card-note">Every batch HPLC-tested by Accumark Labs, with its own certificate in a public COA library at biolinxlabs.com/coa-library</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span><span class="tag">HPLC Tested</span></div>
       <a class="card-cta" href="https://biolinxlabs.com" target="_blank" rel="noopener noreferrer nofollow">Visit Biolinx Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="c suite biologics united states tirzepatide retatrutide ghk-cu bpc-157 tb-500 thymosin beta-4 tesamorelin cjc-1295 no dac &amp; ipamorelin blend mots-c mots-c pt-141 bremelanotide melanotan ii melanotan 2 mt-2 semax selank kpv kisspeptin-10 klow blend glow 70 blend tirzepatide retatrutide bpc-157 ghk-cu tesamorelin">
       <div class="card-name"><a href="/vendors/c-suite-biologics.html" style="color:inherit">🇺🇸 C Suite Biologics</a></div>
-      <div class="card-meta">United States · USA: see csuitebiologics.com</div>
+      <div class="card-meta">USA: see csuitebiologics.com</div>
 
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">Chromate Tested</span><span class="tag">COA on file (lab source)</span></div>
       <a class="card-cta" href="https://csuitebiologics.com" target="_blank" rel="noopener noreferrer nofollow">Visit C Suite Biologics →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="cernum biosciences united states retatrutide cjc-1295 no dac &amp; ipamorelin blend tesamorelin ghk-cu copper peptide mots-c bpc-157 ipamorelin cjc-1295 no dac melanotan 2 melanotan ii mt-2 tb-500 thymosin beta-4 glow 70 blend klow 80 blend igf-1 lr3 nad+ nad melanotan 1 afamelanotide mt-1 aod-9604 pt-141 bremelanotide tesamorelin &amp; ipamorelin blend sermorelin semax selank bpc-157 &amp; tb-500 blend kisspeptin-10 kisspeptin retatrutide ghk-cu cjc-1295 / ipamorelin bpc-157 &amp; tb-500 bpc-157">
       <div class="card-name"><a href="/vendors/cernum-biosciences.html" style="color:inherit">🇺🇸 Cernum Biosciences</a></div>
-      <div class="card-meta">United States · USA: 3 days</div>
+      <div class="card-meta">USA: 3 days</div>
 <div class="card-note">⚠ Mixed reports: some Trustpilot reviewers describe delayed or missing orders and partial refunds</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">COA on file (lab source)</span><span class="tag">Janoshik Tested</span></div>
       <a class="card-cta" href="https://cernumbiosciences.com/" target="_blank" rel="noopener noreferrer nofollow">Visit Cernum Biosciences →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="costides united states rt20 sk10 tr30 rt20 sk10 tr30">
       <div class="card-name"><a href="/vendors/costides.html" style="color:inherit">🇺🇸 Costides</a></div>
-      <div class="card-meta">United States · USA warehouse fulfillment</div>
+      <div class="card-meta">USA warehouse fulfillment</div>
 <div class="card-note">Wholesale 10-pack kits · COAs published selectively · ⚠ domain registered Aug 2026</div>
       <div class="card-tags"></div>
       <a class="card-cta" href="https://costides.us" target="_blank" rel="noopener noreferrer nofollow">Visit Costides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="covalume peptides united states retatrutide tirzepatide semaglutide bpc-157 tb-500 ghk-cu mots-c cagrilintide retatrutide tirzepatide semaglutide bpc-157 tb-500 ghk-cu mots-c cagrilintide">
       <div class="card-name"><a href="/vendors/covalume-peptides.html" style="color:inherit">🇺🇸 Covalume Peptides</a></div>
-      <div class="card-meta">United States · US only: 2-5 business days, same-day dispatch if paid by 2pm ET (some ground orders 4-9 days)</div>
+      <div class="card-meta">US only: 2-5 business days, same-day dispatch if paid by 2pm ET (some ground orders 4-9 days)</div>
 <div class="card-note">Batch certificates come from the supplier&#x27;s own lab, not independent third-party tests (Covalume says so itself)</div>
       <div class="card-tags"><span class="tag">COA Available</span></div>
       <a class="card-cta" href="https://covalumepeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit Covalume Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="crux peptides united states">
       <div class="card-name"><a href="/vendors/crux-peptides.html" style="color:inherit">🇺🇸 Crux Peptides</a></div>
-      <div class="card-meta">United States · US-based</div>
+      <div class="card-meta">US-based</div>
 <div class="card-note">CRX 30 Holdings LLC · Accumark Labs COAs in a public library at crux-peptides.com/coa-library, plus a downloadable lab report dataset</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://crux-peptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit Crux Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="cs research united states">
       <div class="card-name"><a href="/vendors/cs-research.html" style="color:inherit">🇺🇸 CS Research</a></div>
       <div class="card-meta">United States</div>
 <div class="card-note">Suggested by a reader — lot-traceability claims not yet confirmed directly with the supplier · pays by Zelle, Venmo or crypto</div>
       <div class="card-tags"></div>
       <a class="card-cta" href="https://csresearch.shop" target="_blank" rel="noopener noreferrer nofollow">Visit CS Research →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="disguised alpha united states bpc-157 bpc-157">
       <div class="card-name"><a href="/vendors/disguised-alpha.html" style="color:inherit">🇺🇸 Disguised Alpha</a></div>
       <div class="card-meta">United States · Fulfilled from Irvine, CA</div>
 <div class="card-note">451 published lab reports across 4 labs (ILS Laboratories, Chromate, Freedom Diagnostics); coverage is batch-specific, not every product</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://disguisedalpha.com" target="_blank" rel="noopener noreferrer nofollow">Visit Disguised Alpha →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="dorova research united states bpc-157 ghk-cu ipamorelin bpc-157 ghk-cu ipamorelin">
       <div class="card-name"><a href="/vendors/dorova-research.html" style="color:inherit">🇺🇸 Dorova Research</a></div>
       <div class="card-meta">United States</div>
 <div class="card-note">No third-party testing published · ⚠ site security certificate error at last check (Dec 17, 2026)</div>
       <div class="card-tags"></div>
       <a class="card-cta" href="https://dorovaresearch.com" target="_blank" rel="noopener noreferrer nofollow">Visit Dorova Research →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="drexa labs united states retatrutide tirzepatide tesamorelin klow ghk-cu nad+ mots-c retatrutide tirzepatide tesamorelin klow ghk-cu nad+ mots-c">
       <div class="card-name"><a href="/vendors/drexa-labs.html" style="color:inherit">🇺🇸 Drexa Labs</a></div>
       <div class="card-meta">United States · Ships from Louisiana, same day if paid before 2pm CT · free US shipping over $249 · Zelle</div>
 <div class="card-note">9 ILS Laboratories certificates covering 7 compounds, each with an access code you can check at ils-lab.com · all prices public on one page</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://drexalabs.com" target="_blank" rel="noopener noreferrer nofollow">Visit Drexa Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="echo peptides united states tirzepatide retatrutide semaglutide bpc-157 tb-500 tirzepatide retatrutide semaglutide bpc-157 tb-500">
       <div class="card-name"><a href="/vendors/echo-peptides.html" style="color:inherit">🇺🇸 Echo Peptides</a></div>
       <div class="card-meta">United States</div>
 <div class="card-note">⚠ site not loading at last check (Dec 17, 2026)</div>
       <div class="card-tags"><span class="tag">Partial Lab Testing</span></div>
       <a class="card-cta" href="https://echopeptides.co/" target="_blank" rel="noopener noreferrer nofollow">Visit Echo Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="elytra labs united states retatrutide bpc-157 cjc-1295 / ipamorelin ghk-cu mt-2 glp-3 mots-c glow retatrutide bpc-157 cjc-1295 / ipamorelin ghk-cu mt-2 glp-3 mots-c glow">
       <div class="card-name"><a href="/vendors/elytra-labs.html" style="color:inherit">🇺🇸 Elytra Labs</a></div>
-      <div class="card-meta">United States · USA: 2-5 days</div>
+      <div class="card-meta">USA: 2-5 days</div>
 <div class="card-note">🇨🇦 Canada coming soon</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">COA on file (lab source)</span><span class="tag">HPLC Tested</span><span class="tag">MS Tested</span></div>
       <a class="card-cta" href="https://elytralabs.shop" target="_blank" rel="noopener noreferrer nofollow">Visit Elytra Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="evervial united states bpc-157 tb-500 ghk-cu nad+ mots-c bpc-157 tb-500 ghk-cu nad+ mots-c">
       <div class="card-name"><a href="/vendors/evervial.html" style="color:inherit">🇺🇸 EverVial</a></div>
-      <div class="card-meta">United States · US only · orders leave within 2 business days · orders open January 31, 2027</div>
+      <div class="card-meta">US only · orders leave within 2 business days · orders open January 31, 2027</div>
 <div class="card-note">Not taking orders until Jan 31, 2027 · 17 Janoshik reports for 15 of 27 products, each opening on Janoshik&#x27;s site · reports ordered by the maker, so a vial may be from another batch (the site says so)</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span><span class="tag">Janoshik Tested</span></div>
       <a class="card-cta" href="https://evervial.com" target="_blank" rel="noopener noreferrer nofollow">Visit EverVial →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="formed labs united states bpc-157 tb-500 cjc-1295 / ipamorelin tesamorelin sermorelin ghrp-2 ghrp-6 ghk-cu epithalon mots-c ss-31 nad+ selank semax dsip kpv ll-37 thymosin alpha-1 aod-9604 cagrilintide igf-1 lr3 kisspeptin-10 pt-141 melanotan ii vip bpc-157 tb-500 cjc-1295 / ipamorelin tesamorelin ghk-cu nad+ mots-c ss-31">
       <div class="card-name"><a href="/vendors/formed-labs.html" style="color:inherit">🇺🇸 Formed Labs</a></div>
       <div class="card-meta">United States · Same-day dispatch, free US shipping</div>
 <div class="card-note">Sheridan, WY · batch-coded vials · per-lot third-party results</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://formedlabs.co" target="_blank" rel="noopener noreferrer nofollow">Visit Formed Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="ghostlabz united states bpc-157 tb-500 kpv semax cagrilintide cjc-1295 ahk-cu ara-290 5-amino-1mq glutathione melanotan ii mt-2 bpc-157 tb-500 kpv semax cagrilintide">
       <div class="card-name"><a href="/vendors/ghostlabz.html" style="color:inherit">🇺🇸 GhostLabz</a></div>
       <div class="card-meta">United States · Ships within 2 business days from AZ; worldwide</div>
 <div class="card-note">Phoenix, AZ · lot-numbered ILS Laboratories COAs, 7X full panel</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://ghostlabzresearch.com" target="_blank" rel="noopener noreferrer nofollow">Visit GhostLabz →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="gx peptides united states bpc-157 tb-500 ghk-cu ipamorelin sermorelin bpc-157 tb-500 ghk-cu ipamorelin sermorelin">
       <div class="card-name"><a href="/vendors/gx-peptides.html" style="color:inherit">🇺🇸 GX Peptides</a></div>
       <div class="card-meta">United States · Confirmed by supplier at ordering</div>
 <div class="card-note">Catalogue site · orders and COAs handled by its partner supplier</div>
       <div class="card-tags"></div>
       <a class="card-cta" href="https://gxpeptide.com" target="_blank" rel="noopener noreferrer nofollow">Visit GX Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="helion research united states ghk-cu cjc-1295 / ipamorelin tesamorelin ss-31 mots-c ghk-cu cjc-1295 / ipamorelin tesamorelin ss-31 mots-c">
       <div class="card-name"><a href="/vendors/helion-research.html" style="color:inherit">🇺🇸 Helion Research</a></div>
-      <div class="card-meta">United States · US only: USPS Ground Advantage $9.99, free over $100 · ships in 1-2 business days · card, Venmo, Cash App or Chime</div>
+      <div class="card-meta">US only: USPS Ground Advantage $9.99, free over $100 · ships in 1-2 business days · card, Venmo, Cash App or Chime</div>
 <div class="card-note">ILS Laboratories (San Diego) reports with certificate numbers you can check on ILS&#x27;s site · published so far for GHK-Cu 50mg and CJC-1295 + Ipamorelin only</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://helionresearchusa.com/?ref=peptideradar" target="_blank" rel="noopener sponsored">Visit Helion Research →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="honest peptide united states">
       <div class="card-name"><a href="/vendors/honest-peptide.html" style="color:inherit">🇺🇸 Honest Peptide</a></div>
-      <div class="card-meta">United States · US-based</div>
+      <div class="card-meta">US-based</div>
 <div class="card-note">Smyrna, DE · says every product has a third-party COA, published in a public COA library</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://honestpeptide.com" target="_blank" rel="noopener noreferrer nofollow">Visit Honest Peptide →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="koi peptides united states bpc-157 tb-500 ghk-cu bpc-157 tb-500 ghk-cu">
       <div class="card-name"><a href="/vendors/koi-peptides.html" style="color:inherit">🇺🇸 Koi Peptides</a></div>
       <div class="card-meta">United States · Same-day fulfillment on weekday orders, US</div>
 <div class="card-note">US-synthesized and lyophilized · per-batch COAs reported by supplier</div>
       <div class="card-tags"><span class="tag">Lab Tested</span></div>
       <a class="card-cta" href="https://koipeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit Koi Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="liberty peptides united states bpc-157 tb-500 kpv ahk-cu adamax bpc-157 tb-500 kpv ahk-cu adamax">
       <div class="card-name"><a href="/vendors/liberty-peptides.html" style="color:inherit">🇺🇸 Liberty Peptides</a></div>
-      <div class="card-meta">United States · US: same-day shipping on orders before 12 PM ET; free FedEx 2Day over $200</div>
+      <div class="card-meta">US: same-day shipping on orders before 12 PM ET; free FedEx 2Day over $200</div>
 <div class="card-note">Third-party COAs from Ethos Analytics (Phoenix, AZ) and Accumark Labs, some capsule reports from Bioviridian · public COA page · 60+ compounds</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span><span class="tag">HPLC Tested</span></div>
       <a class="card-cta" href="https://libertypeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit Liberty Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="life link research united states bpc-157 tb-500 retatrutide tirzepatide semaglutide cagrilintide ghk-cu nad+ ipamorelin tesamorelin kpv semax selank ss-31 dsip glutathione bpc-157 tb-500 retatrutide tirzepatide ghk-cu">
       <div class="card-name"><a href="/vendors/life-link-research.html" style="color:inherit">🇺🇸 Life Link Research</a></div>
       <div class="card-meta">United States · Same-day UPS 2-Day Air from California before 2 PM PST; free over $250</div>
 <div class="card-note">California · public COA library tested by Janoshik and MZ Biolabs</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://lifelinkresearch.com" target="_blank" rel="noopener noreferrer nofollow">Visit Life Link Research →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="luvaminos united states research peptides luvh2o research peptides luvh2o">
       <div class="card-name"><a href="/vendors/luvaminos.html" style="color:inherit">🇺🇸 Luvaminos</a></div>
-      <div class="card-meta">United States · USA: same-day if ordered by 6pm ET</div>
+      <div class="card-meta">USA: same-day if ordered by 6pm ET</div>
 <div class="card-note">Albuquerque, NM · per-lot Freedom Diagnostics COAs</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://www.luvaminos.com" target="_blank" rel="noopener noreferrer nofollow">Visit Luvaminos →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="mile high compounds united states bpc-157 tb-500 ghk-cu nad+ mots-c bpc-157 tb-500 ghk-cu nad+ mots-c">
       <div class="card-name"><a href="/vendors/mile-high-compounds.html" style="color:inherit">🇺🇸 Mile High Compounds</a></div>
-      <div class="card-meta">United States · USA: same day if ordered by 2 PM MT, FedEx 2-Day</div>
+      <div class="card-meta">USA: same day if ordered by 2 PM MT, FedEx 2-Day</div>
 <div class="card-note">⚠ FDA warning letter to Mile High Compounds LLC (Mar 31, 2026) over GLP-1 products · third-party COAs at milehighcompounds.is/coas</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://milehighcompounds.is" target="_blank" rel="noopener noreferrer nofollow">Visit Mile High Compounds →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="modified aminos united states bpc-157 ghk-cu cjc-1295 no dac &amp; ipamorelin blend glp-3 rt glp-2 trz bpc-157 ghk-cu cjc-1295 / ipamorelin glp-3">
       <div class="card-name"><a href="/vendors/modified-aminos.html" style="color:inherit">🇺🇸 Modified Aminos</a></div>
-      <div class="card-meta">United States · USA: 1 business day dispatch · Houston TX</div>
+      <div class="card-meta">USA: 1 business day dispatch · Houston TX</div>
 <div class="card-note">130+ public COA records</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">COA Available</span></div>
       <a class="card-cta" href="https://modifiedaminos.shop/" target="_blank" rel="noopener noreferrer nofollow">Visit Modified Aminos →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="molecular solutions united states bpc-157 tb-500 ghk-cu kpv mots-c nad+ tesamorelin ipamorelin cjc-1295 semax selank epitalon dsip thymosin alpha-1 ahk-cu cagrilintide sermorelin pt-141 ss-31 5-amino-1mq aod-9604 ll-37 klow glutathione bpc-157 tb-500 ghk-cu kpv mots-c nad+ tesamorelin ipamorelin">
       <div class="card-name"><a href="/vendors/molecular-solutions.html" style="color:inherit">🇺🇸 Molecular Solutions</a></div>
-      <div class="card-meta">United States · US-based (New Jersey)</div>
+      <div class="card-meta">US-based (New Jersey)</div>
 <div class="card-note">Piscataway, NJ · family-owned · every batch third-party tested, public per-batch COA directory at mspeptides.com/coa · QR code on each vial label for batch traceability</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://mspeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit Molecular Solutions →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="mytide lab united states bpc-157 ghk-cu mots-c mots-c selank semax tb-500 tirzepatide retatrutide tesamorelin ipamorelin cjc-1295 pt-141 melanotan ii melanotan i nad+ nad bpc-157 ghk-cu mots-c selank">
       <div class="card-name"><a href="/vendors/mytide-lab.html" style="color:inherit">🇺🇸 Mytide Lab</a></div>
-      <div class="card-meta">United States · USA: 24-hour shipping</div>
+      <div class="card-meta">USA: 24-hour shipping</div>
 <div class="card-note">Batch-searchable lab reports (HPLC, endotoxin, sterility, heavy metals)</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span><span class="tag">Endotoxin Tested</span></div>
       <a class="card-cta" href="https://mytidelab.com" target="_blank" rel="noopener noreferrer nofollow">Visit Mytide Lab →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="n1 aminos united states">
       <div class="card-name"><a href="/vendors/n1-aminos.html" style="color:inherit">🇺🇸 N1 Aminos</a></div>
       <div class="card-meta">United States · Ships from California, US only · card, debit or Zelle</div>
 <div class="card-note">The Daily Goods Collective LLC · batch-level COAs at n1aminos.com/coa</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://n1aminos.com" target="_blank" rel="noopener noreferrer nofollow">Visit N1 Aminos →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="nextgenpeps united states bpc-157 tb-500 ghk-cu tesamorelin mots-c mots-c sermorelin semax nad+ nad cjc-1295 ipamorelin pt-141 melanotan ii epithalon pinealon cagrilintide kisspeptin klow glow bpc-157 tb-500 ghk-cu tesamorelin mots-c">
       <div class="card-name"><a href="/vendors/nextgenpeps.html" style="color:inherit">🇺🇸 NextGenPeps</a></div>
-      <div class="card-meta">United States · USA only: ships in 1-3 business days via USPS</div>
+      <div class="card-meta">USA only: ships in 1-3 business days via USPS</div>
 <div class="card-note">California warehouse · public COA library (Bioviridian, purity + endotoxin per product) · ⚠ Trustpilot 2.5/5, some refund complaints</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span><span class="tag">Endotoxin Tested</span></div>
       <a class="card-cta" href="https://nextgenpeps.com" target="_blank" rel="noopener noreferrer nofollow">Visit NextGenPeps →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="nextself labs united states bpc-157 ghk-cu mots-c mots-c nad+ nad kpv glutathione ovagen mt-1 melanotan i bpc-157 ghk-cu mots-c nad+ kpv">
       <div class="card-name"><a href="/vendors/nextself-labs.html" style="color:inherit">🇺🇸 NextSelf Labs</a></div>
       <div class="card-meta">United States · Ships within 2 business days from AZ; worldwide</div>
 <div class="card-note">Cleveland Heights, OH · lot-specific ILS Laboratories COAs, 7X full panel; sister brand of GhostLabz</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://nextselflabs.com" target="_blank" rel="noopener noreferrer nofollow">Visit NextSelf Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="omni peptides united states bpc-157 klow nad+ mots-c ghk-cu bpc-157 klow nad+ mots-c ghk-cu">
       <div class="card-name"><a href="/vendors/omni-peptides.html" style="color:inherit">🇺🇸 OMNI Peptides</a></div>
-      <div class="card-meta">United States · USA: 2-5 business days</div>
+      <div class="card-meta">USA: 2-5 business days</div>
 <div class="card-note">Third-party testing and COAs self-reported</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://omnipeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit OMNI Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="palm peptides lab united states ghk-cu epitalon bpc-157 ahk-cu cjc-1295 / ipamorelin ghk-cu epitalon bpc-157 ahk-cu cjc-1295 / ipamorelin">
       <div class="card-name"><a href="/vendors/palm-peptides-lab.html" style="color:inherit">🇺🇸 Palm Peptides Lab</a></div>
-      <div class="card-meta">United States · US: 2-5 business days after carrier pickup</div>
+      <div class="card-meta">US: 2-5 business days after carrier pickup</div>
 <div class="card-note">Reseller, orders fulfilled by its supplier · reports come from PrymaLab Analytical, the supplier&#x27;s in-house lab, not an independent lab · lookup by lot or SKU</div>
       <div class="card-tags"><span class="tag">COA Available</span></div>
       <a class="card-cta" href="https://palmpeptideslab.com" target="_blank" rel="noopener noreferrer nofollow">Visit Palm Peptides Lab →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="peeps &amp; peps united states bpc-157 tb-500 ghk-cu cjc-1295 ipamorelin bpc-157 tb-500 ghk-cu cjc-1295 ipamorelin">
       <div class="card-name"><a href="/vendors/peeps-peps.html" style="color:inherit">🇺🇸 Peeps &amp; Peps</a></div>
-      <div class="card-meta">United States · US only: 2-5 business days · Zelle, Cash App, eCheck/ACH or bank transfer</div>
+      <div class="card-meta">US only: 2-5 business days · Zelle, Cash App, eCheck/ACH or bank transfer</div>
 <div class="card-note">Lafayette, AL (Choppy LLC) · est. 2026 · Janoshik and Premier Analytical reports in a public batch COA archive · 32 products</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span><span class="tag">Janoshik Tested</span></div>
       <a class="card-cta" href="https://www.peepsandpeps.com" target="_blank" rel="noopener noreferrer nofollow">Visit Peeps &amp; Peps →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="peps in bulk united states retatrutide tirzepatide semaglutide bpc-157 tb-500 ghk-cu melanotan ii melanotan 2 mt-2 retatrutide tirzepatide semaglutide bpc-157 tb-500">
       <div class="card-name"><a href="/vendors/peps-in-bulk.html" style="color:inherit">🇺🇸 Peps In Bulk</a></div>
       <div class="card-meta">United States · International: 1-2 weeks</div>
 <div class="card-note">Vials + pre-filled pens · COA dates being verified</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">HPLC Tested</span><span class="tag">MS Tested</span></div>
       <a class="card-cta" href="https://pepsinbulk.com" target="_blank" rel="noopener noreferrer nofollow">Visit Peps In Bulk →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="peptides source united states">
       <div class="card-name"><a href="/vendors/peptides-source.html" style="color:inherit">🇺🇸 Peptides Source</a></div>
       <div class="card-meta">United States</div>
 <div class="card-note">Certificates-of-analysis page listed on site; catalog and COA data pending</div>
       <div class="card-tags"></div>
       <a class="card-cta" href="https://peptidessource.com" target="_blank" rel="noopener noreferrer nofollow">Visit Peptides Source →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="peptidology united states bpc-157 tb-500 ghk-cu kpv mots-c nad+ bpc-157 tb-500 ghk-cu kpv mots-c">
       <div class="card-name"><a href="/vendors/peptidology.html" style="color:inherit">🇺🇸 Peptidology</a></div>
       <div class="card-meta">United States · Same-day shipping from Scottsdale, AZ; FedEx 48-hour delivery</div>
 <div class="card-note">Scottsdale, AZ · certificates page with Vanguard Labs and Janoshik reports</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://peptidology.co" target="_blank" rel="noopener noreferrer nofollow">Visit Peptidology →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="peptyes united states bpc-157 kpv nad+ nad semax ss-31 tb-500 thymosin beta-4 tesamorelin glp-2 trz bpc-157 kpv nad+ semax ss-31">
       <div class="card-name"><a href="/vendors/peptyes.html" style="color:inherit">🇺🇸 Peptyes</a></div>
-      <div class="card-meta">United States · USA: cold-pack shipping</div>
+      <div class="card-meta">USA: cold-pack shipping</div>
 <div class="card-note">Lot-numbered reports (Horizon Analytical, Optiq Health Labs) on its lab-reports page</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://peptyes.com" target="_blank" rel="noopener noreferrer nofollow">Visit Peptyes →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="prism labs united states tesamorelin mots-c retatrutide wolverine blend tesamorelin mots-c retatrutide">
       <div class="card-name"><a href="/vendors/prism-labs.html" style="color:inherit">🇺🇸 Prism Labs</a></div>
       <div class="card-meta">United States · Ships same day from Texas</div>
 <div class="card-note">San Antonio, TX · 160+ batch COAs searchable by lot at prismlabs.shop/quality (reports hosted by Bioviridians; lab independence not confirmed)</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">COA Available</span></div>
       <a class="card-cta" href="https://www.prismlabs.shop" target="_blank" rel="noopener noreferrer nofollow">Visit Prism Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="project amino united states bpc-157 tb-500 semax selank ghk-cu bpc-157 tb-500 semax selank ghk-cu">
       <div class="card-name"><a href="/vendors/project-amino.html" style="color:inherit">🇺🇸 Project Amino</a></div>
-      <div class="card-meta">United States · US only: UPS / USPS, 2-5 business days</div>
+      <div class="card-meta">US only: UPS / USPS, 2-5 business days</div>
 <div class="card-note">About 61 items (lyophilized peptides, sprays, liquids, capsules) · says products are third-party tested; testing lab not named in its submission · free reconstitution calculator</div>
       <div class="card-tags"><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://projectamino.io" target="_blank" rel="noopener noreferrer nofollow">Visit Project Amino →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="proton supply united states bpc-157 tb-500 ghk-cu mots-c epitalon nad+ selank semax ss-31 dsip bpc-157 tb-500 ghk-cu mots-c epitalon nad+ selank semax ss-31 dsip">
       <div class="card-name"><a href="/vendors/proton-supply.html" style="color:inherit">🇺🇸 Proton Supply</a></div>
-      <div class="card-meta">United States · US only: 1-2 business days after dispatch, free from $150 · crypto only</div>
+      <div class="card-meta">US only: 1-2 business days after dispatch, free from $150 · crypto only</div>
 <div class="card-note">Scottsdale, AZ · opened Dec 2026 · Freedom Diagnostics COA for every lot on sale, with batch number, test date and a report number you can look up at the lab</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://protonsupply.com" target="_blank" rel="noopener noreferrer nofollow">Visit Proton Supply →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="pspeptides united states bpc-157 tb-500 retatrutide tirzepatide ghk-cu nad+ tesamorelin semax selank mots-c epitalon dsip ss-31 bpc-157 tb-500 retatrutide tirzepatide ghk-cu">
       <div class="card-name"><a href="/vendors/pspeptides.html" style="color:inherit">🇺🇸 PSPeptides</a></div>
       <div class="card-meta">United States · Same-day shipping from Temecula, CA; ships to Canada, EU, UK and Australia</div>
 <div class="card-note">Temecula, CA · US-synthesized · ships to Canada, EU, UK, Australia</div>
       <div class="card-tags"><span class="tag">Lab Tested</span></div>
       <a class="card-cta" href="https://pspeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit PSPeptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="purecode peptides united states">
       <div class="card-name"><a href="/vendors/purecode-peptides.html" style="color:inherit">🇺🇸 Purecode Peptides</a></div>
-      <div class="card-meta">United States · US only, tracked · no shipping to Mississippi, Ohio, PO boxes or APO/FPO</div>
+      <div class="card-meta">US only, tracked · no shipping to Mississippi, Ohio, PO boxes or APO/FPO</div>
 <div class="card-note">Boca Raton, FL · 70+ SKUs · COAs posted on each product page as they come in</div>
       <div class="card-tags"><span class="tag">COA Available</span></div>
       <a class="card-cta" href="https://purecodepeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit Purecode Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="purely peptides united states retatrutide tirzepatide semaglutide bpc-157 tesamorelin retatrutide tirzepatide semaglutide bpc-157 tesamorelin">
       <div class="card-name"><a href="/vendors/purely-peptides.html" style="color:inherit">🇺🇸 Purely Peptides</a></div>
-      <div class="card-meta">United States · USA: 2-4 days, same-day before 2pm MST</div>
+      <div class="card-meta">USA: 2-4 days, same-day before 2pm MST</div>
 <div class="card-note">Phoenix, AZ · public Bioviridian lot certificates</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://purelypeptides.org" target="_blank" rel="noopener noreferrer nofollow">Visit Purely Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="purity forge labs united states bpc-157 tb-500 bpc-157 / tb-500 blend kpv ghk-cu mots-c nad+ cjc-1295 / ipamorelin semaglutide tirzepatide retatrutide bpc-157 tb-500 kpv ghk-cu mots-c nad+">
       <div class="card-name"><a href="/vendors/purity-forge-labs.html" style="color:inherit">🇺🇸 Purity Forge Labs</a></div>
-      <div class="card-meta">United States · US only (50 states + DC): ships within 24h of payment · free standard shipping on every order (3-5 business days) · expedited 2-3 day $12.95</div>
+      <div class="card-meta">US only (50 states + DC): ships within 24h of payment · free standard shipping on every order (3-5 business days) · expedited 2-3 day $12.95</div>
 <div class="card-note">Miami, FL · Freedom Diagnostics and ILS Laboratories COAs for every active lot, public at purityforgelabs.com/coas</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://purityforgelabs.com" target="_blank" rel="noopener noreferrer nofollow">Visit Purity Forge Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="rcx reserve united states retatrutide bpc-157 tb-500 ghk-cu tesamorelin retatrutide bpc-157 tb-500 ghk-cu tesamorelin">
       <div class="card-name"><a href="/vendors/rcx-reserve.html" style="color:inherit">🇺🇸 RCX Reserve</a></div>
-      <div class="card-meta">United States · USA: 2-5 business days</div>
+      <div class="card-meta">USA: 2-5 business days</div>
 <div class="card-note">Reports HPLC testing per batch · orders via Telegram, WhatsApp or Signal</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">HPLC Tested</span></div>
       <a class="card-cta" href="https://rcxreserve.io" target="_blank" rel="noopener noreferrer nofollow">Visit RCX Reserve →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="regenerative research united states bpc-157 mots-c kpv tesamorelin epitalon bpc-157 mots-c kpv tesamorelin epitalon">
       <div class="card-name"><a href="/vendors/regenerative-research.html" style="color:inherit">🇺🇸 Regenerative Research</a></div>
       <div class="card-meta">United States · Same-day dispatch before cutoff · UPS 2nd Day Air available</div>
 <div class="card-note">Denver, CO · public COA archive of current and historical lots linked to individual lab reports · testing varies by lot</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://regenerativeresearch.co" target="_blank" rel="noopener noreferrer nofollow">Visit Regenerative Research →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="roll-peptide united states">
       <div class="card-name"><a href="/vendors/roll-peptide.html" style="color:inherit">🇺🇸 Roll-Peptide</a></div>
       <div class="card-meta">United States · Ships from South Carolina by USPS, US only · Cash App, Zelle or ACH</div>
 <div class="card-note">Lab reports on each product page and at roll-peptides.com/lab-results · live prices and stock in a public product feed</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://www.roll-peptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit Roll-Peptide →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="royal glow labs united states bpc-157 ghk-cu copper peptide mots-c mots-c klow 5-amino-1mq bpc-157 ghk-cu mots-c klow 5-amino-1mq">
       <div class="card-name"><a href="/vendors/royal-glow-labs.html" style="color:inherit">🇺🇸 Royal Glow Labs</a></div>
-      <div class="card-meta">United States · USA: ships 1-2 business days after payment</div>
+      <div class="card-meta">USA: ships 1-2 business days after payment</div>
 <div class="card-note">Commack, NY · lot-numbered Axiom Analytics reports (purity + mass), each product with its own COA page at royalglowlabs.com/coa · pays by Zelle, Venmo or Cash App</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://royalglowlabs.com" target="_blank" rel="noopener noreferrer nofollow">Visit Royal Glow Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="ryse peptides united states">
       <div class="card-name"><a href="/vendors/ryse-peptides.html" style="color:inherit">🇺🇸 Ryse Peptides</a></div>
-      <div class="card-meta">United States · US-based</div>
+      <div class="card-meta">US-based</div>
 <div class="card-note">Peptides, bioregulators, capsules and strips · some products tested · COAs only shown to approved accounts, not public</div>
       <div class="card-tags"><span class="tag">COA Available</span></div>
       <a class="card-cta" href="https://rysepeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit Ryse Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="secra labs united states bpc-157 ghk-cu cjc-1295 no dac &amp; ipamorelin blend cjc-1295 no dac retatrutide glp-3 rt glp-2 trz glp-1 sm tb-500 bpc-157 &amp; tb-500 blend melanotan ii melanotan 2 mt-2 ipamorelin tesamorelin klow blend bpc-157 ghk-cu cjc-1295 / ipamorelin retatrutide glp-3">
       <div class="card-name"><a href="/vendors/secra-labs.html" style="color:inherit">🇺🇸 Secra Labs</a></div>
-      <div class="card-meta">United States · USA: 2-5 days · Same-day dispatch</div>
+      <div class="card-meta">USA: 2-5 days · Same-day dispatch</div>
 <div class="card-note">COA via Freedom Diagnostics</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">HPLC Tested</span><span class="tag">MS Tested</span><span class="tag">COA Available</span></div>
       <a class="card-cta" href="https://secralabs.com" target="_blank" rel="noopener noreferrer nofollow">Visit Secra Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="snowman research united states">
       <div class="card-name"><a href="/vendors/snowman-research.html" style="color:inherit">🇺🇸 Snowman Research</a></div>
-      <div class="card-meta">United States · USA: free USPS Priority, same-day if paid by 3pm CT</div>
+      <div class="card-meta">USA: free USPS Priority, same-day if paid by 3pm CT</div>
 <div class="card-note">Public lab results page at snowmanresearch.com/lab-results, including failed batches</div>
       <div class="card-tags"><span class="tag">Lab Tested</span></div>
       <a class="card-cta" href="https://snowmanresearch.com" target="_blank" rel="noopener noreferrer nofollow">Visit Snowman Research →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="studzpeptides united states">
       <div class="card-name"><a href="/vendors/studzpeptides.html" style="color:inherit">🇺🇸 StudzPeptides</a></div>
       <div class="card-meta">United States · 2-day US-wide shipping</div>
 <div class="card-note">Third-party COAs from Freedom Diagnostics, Vanguard Laboratory and Ethos Analytical, published at studzpeptides.com/certificates · pays by Bitcoin, Zelle, Cash App or bank transfer</div>
       <div class="card-tags"><span class="tag">COA Available</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://studzpeptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit StudzPeptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="summit research united states retatrutide tirzepatide glutathione bpc-157 tb-500 ghk-cu retatrutide tirzepatide glutathione bpc-157 tb-500 ghk-cu">
       <div class="card-name"><a href="/vendors/summit-research.html" style="color:inherit">🇺🇸 Summit Research</a></div>
-      <div class="card-meta">United States · US: every order ships 2nd Day Air (2-3 days)</div>
+      <div class="card-meta">US: every order ships 2nd Day Air (2-3 days)</div>
 <div class="card-note">Veteran-owned · COAs from Freedom Diagnostics or Zyntro Laboratory on all products</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://summitpep.com" target="_blank" rel="noopener noreferrer nofollow">Visit Summit Research →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="v8 peptides united states">
       <div class="card-name"><a href="/vendors/v8-peptides.html" style="color:inherit">🇺🇸 V8 Peptides</a></div>
-      <div class="card-meta">United States · USA</div>
+      <div class="card-meta">USA</div>
 <div class="card-note">Accumark Labs reports (HPLC purity and identity) published on its COA page</div>
       <div class="card-tags"><span class="tag">Lab Tested</span></div>
       <a class="card-cta" href="https://v8peptides.com" target="_blank" rel="noopener noreferrer nofollow">Visit V8 Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="vanta peptides united states">
       <div class="card-name"><a href="/vendors/vanta-peptides.html" style="color:inherit">🇺🇸 Vanta Peptides</a></div>
-      <div class="card-meta">United States · US-based</div>
+      <div class="card-meta">US-based</div>
 <div class="card-note">48 catalog items · public COAs at thevantareserve.com/coa</div>
       <div class="card-tags"><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://thevantareserve.com" target="_blank" rel="noopener noreferrer nofollow">Visit Vanta Peptides →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="veratis united states bpc-157 tb-500 ghk-cu copper peptide mots-c tesamorelin ss-31 kpv nad+ cjc-1295 / ipamorelin ipamorelin pt-141 glutathione glow 70 blend klow blend retatrutide tirzepatide melanotan ii bpc-157 tb-500 ghk-cu mots-c tesamorelin ss-31 kpv nad+">
       <div class="card-name"><a href="/vendors/veratis.html" style="color:inherit">🇺🇸 Veratis</a></div>
-      <div class="card-meta">United States · US: same-day shipping on orders before 2 PM ET; free over $150</div>
+      <div class="card-meta">US: same-day shipping on orders before 2 PM ET; free over $150</div>
 <div class="card-note">Every lot tested by Freedom Diagnostics (Franklin, TN): HPLC purity, LC-MS identity, endotoxin, heavy metals, PCR microbial · public lot archive with QR verification</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span><span class="tag">HPLC Tested</span><span class="tag">Endotoxin Tested</span></div>
       <a class="card-cta" href="https://veratisbio.com" target="_blank" rel="noopener noreferrer nofollow">Visit Veratis →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="vial &amp; error labs united states">
       <div class="card-name"><a href="/vendors/vial-error-labs.html" style="color:inherit">🇺🇸 Vial &amp; Error Labs</a></div>
       <div class="card-meta">United States · Packed in Florida · ships across the US and Puerto Rico</div>
 <div class="card-note">Veteran-owned Florida company · batch reports from an independent third-party lab at vialanderrorlabs.com/quality-testing</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://vialanderrorlabs.com" target="_blank" rel="noopener noreferrer nofollow">Visit Vial &amp; Error Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="visovera united states bpc-157 bpc-157">
       <div class="card-name"><a href="/vendors/visovera.html" style="color:inherit">🇺🇸 Visovera</a></div>
-      <div class="card-meta">United States · US-based</div>
+      <div class="card-meta">US-based</div>
 <div class="card-note">69 unmodified batch COAs from 5 US labs (Bioviridian 25, Analytical Formulations 21, Freedom Diagnostics 13, Kovera 5, Vanguard 5), checkable at visovera.com/verify · 51 products</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://visovera.com" target="_blank" rel="noopener noreferrer nofollow">Visit Visovera →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="vyal labs united states bpc-157 tb-500 cjc-1295 / ipamorelin tesamorelin ghk-cu nad+ semax selank bpc-157 tb-500 cjc-1295 / ipamorelin tesamorelin ghk-cu">
       <div class="card-name"><a href="/vendors/vyal-labs.html" style="color:inherit">🇺🇸 Vyal Labs</a></div>
       <div class="card-meta">United States · Domestic US shipping</div>
 <div class="card-note">Per-vial QR-linked lot COAs via Accurate Test Labs</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://vyallabs.com" target="_blank" rel="noopener noreferrer nofollow">Visit Vyal Labs →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="xtreme aminos united states bpc-157 cagrilintide ghk-cu mots-c tesamorelin bpc-157 cagrilintide ghk-cu mots-c tesamorelin">
       <div class="card-name"><a href="/vendors/xtreme-aminos.html" style="color:inherit">🇺🇸 Xtreme Aminos</a></div>
-      <div class="card-meta">United States · USA: 1-2 business days processing</div>
+      <div class="card-meta">USA: 1-2 business days processing</div>
 <div class="card-note">Testing arranged through its manufacturer · COAs on request</div>
       <div class="card-tags"></div>
       <a class="card-cta" href="https://xtremeaminos.com" target="_blank" rel="noopener noreferrer nofollow">Visit Xtreme Aminos →</a>
@@ -592,9 +595,9 @@ html{scroll-padding-top:80px;}
       <span class="card-cta promo-cta">Get featured →</span>
     </a>
   </div>
-  <h2 class="section">International suppliers shipping to the United States (5)</h2>
+  <h2 class="section" id="intl">International suppliers shipping to the United States (5)</h2>
   <div class="grid">
-    <div class="card feat" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
+    <div class="card feat" data-s="wtw peptide china retatrutide bpc-157 tb-500 tb500 ghk-cu copper peptide mots-c mots-c glow 70 blend glow retatrutide bpc-157 tb-500 ghk-cu mots-c" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:linear-gradient(90deg,rgba(255,193,7,.2),rgba(255,193,7,.06));border:.5px solid rgba(255,193,7,.5);color:#ffc107;font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:100px;text-transform:uppercase">★ Featured</span><span style="color:#ffc107;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">COAs published</span></div>
       <div class="card-name" style="font-size:1.15em"><a href="/vendors/wtw-peptide.html" style="color:inherit">🇨🇳 WTW Peptide</a></div>
       <div class="card-meta">Ships from China · International shipping; wholesale and trade pricing via WhatsApp</div>
@@ -603,28 +606,28 @@ html{scroll-padding-top:80px;}
       <div class="card-tags"><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">Retatrutide</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">BPC-157</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">TB-500</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">GHK-Cu</span><span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">MOTS-c</span></div>
       <a class="card-cta" href="https://wtwpeptide.com?utm_source=thepeptideradar&amp;utm_medium=referral&amp;utm_campaign=featured" target="_blank" rel="noopener sponsored" style="background:linear-gradient(90deg,#ffc107,#ffb300);color:#111;border-color:#ffc107;font-weight:800">Visit WTW Peptide →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="accutide research supply canada bpc-157 ghk-cu copper peptide mots-c mots-c klow glp-3 rt kisspeptin-10 kisspeptin pt-141 bremelanotide semax selank tesamorelin epithalon bpc-157 ghk-cu mots-c klow glp-3">
       <div class="card-name"><a href="/vendors/accutide-research-supply.html" style="color:inherit">🇨🇦 ACCUTIDE Research Supply</a></div>
       <div class="card-meta">Ships from Canada · Canada: 1-5 business days · also ships to the US</div>
 <div class="card-note">Markham, ON · 26 lot-numbered reports (HPLC purity + endotoxin); testing lab not named</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">HPLC Tested</span><span class="tag">Endotoxin Tested</span></div>
       <a class="card-cta" href="https://accutideresearchsupply.ca" target="_blank" rel="noopener noreferrer nofollow">Visit ACCUTIDE Research Supply →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="aurelia research united kingdom">
       <div class="card-name"><a href="/vendors/aurelia-research.html" style="color:inherit">🇬🇧 Aurelia Research</a></div>
       <div class="card-meta">Ships from United Kingdom · Serves UK and US research markets</div>
 <div class="card-note">Batch-level ILS Laboratories certificates</div>
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">3rd Party COA</span></div>
       <a class="card-cta" href="https://aureliaresearch.com" target="_blank" rel="noopener noreferrer nofollow">Visit Aurelia Research →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="peptide centre australia retatrutide cjc-1295 / ipamorelin bpc-157 &amp; tb-500 ghk-cu tb-500 igf-1 lr3 tesamorelin ipamorelin mots-c retatrutide cjc-1295 / ipamorelin bpc-157 &amp; tb-500 ghk-cu tb-500 igf-1 lr3 tesamorelin ipamorelin mots-c">
       <div class="card-name"><a href="/vendors/peptide-centre.html" style="color:inherit">🇦🇺 Peptide Centre</a></div>
       <div class="card-meta">Ships from Australia · AU: 2 days · International: 3-7 days</div>
 
       <div class="card-tags"><span class="tag">Lab Tested</span><span class="tag">COA on file (lab source)</span><span class="tag">Janoshik Tested</span></div>
       <a class="card-cta" href="https://peptidecentre.com" target="_blank" rel="noopener noreferrer nofollow">Visit Peptide Centre →</a>
     </div>
-    <div class="card">
+    <div class="card" data-s="pure peptides uk united kingdom bpc-157 ghk-cu ipamorelin tb-500 mots-c hmg bpc-157 ghk-cu ipamorelin tb-500 mots-c hmg">
       <div class="card-name"><a href="/vendors/pure-peptides-uk.html" style="color:inherit">🇬🇧 Pure Peptides UK</a></div>
       <div class="card-meta">Ships from United Kingdom · UK: 1-2 days · International: 3-14 days</div>
 <div class="card-note">⚠ no public COA page found</div>
@@ -637,13 +640,14 @@ html{scroll-padding-top:80px;}
   <div class="countries"><a href="/peptides/bpc-157.html">BPC-157</a><a href="/peptides/tb-500.html">TB-500</a><a href="/peptides/retatrutide.html">Retatrutide</a><a href="/peptides/tirzepatide.html">Tirzepatide</a><a href="/peptides/semaglutide.html">Semaglutide</a><a href="/peptides/ghk-cu.html">GHK-Cu</a><a href="/peptides/ipamorelin.html">Ipamorelin</a><a href="/peptides/mots-c.html">MOTS-c</a><a href="/peptides/nad.html">NAD+</a></div>
   <h3 class="sub">Other countries</h3>
   <div class="countries"><a href="/suppliers/canada.html">🇨🇦 Canada</a><a href="/suppliers/united-kingdom.html">🇬🇧 UK</a><a href="/suppliers/australia.html">🇦🇺 Australia</a><a href="/suppliers/netherlands.html">🇳🇱 Netherlands</a><a href="/suppliers/europe.html">🇪🇺 Europe</a></div>
-  <h2 class="section">Frequently Asked Questions</h2>
+  <h2 class="section" id="faq">Frequently Asked Questions</h2>
   <details><summary>Which peptide suppliers ship to the United States?</summary><p>ThePeptideRadar currently lists 71 research peptide suppliers that ship to the United States, 66 of them based in USA. Each is listed above with its testing source and shipping details.</p></details>
   <details><summary>Do these suppliers publish COAs?</summary><p>Most do. Each card links to the supplier&#x27;s site and states what is published: independent third-party reports (for example Janoshik or Chromate), supplier-issued certificates, or partial testing. Always check that a certificate matches the batch you order.</p></details>
   <details><summary>Do suppliers pay to be listed?</summary><p>No. Standard listings are free. Some suppliers pay for a Featured placement, which is labelled on the card and never changes their testing data or COA information.</p></details>
   <details><summary>Are these products for human use?</summary><p>No. Suppliers in the directory sell research peptides labelled for laboratory research use only. Check the regulations that apply where you live before ordering.</p></details>
   <div class="cta-row"><a href="/#directory">Browse the full supplier directory →</a></div>
 </main>
+<script>(function(){var q=document.getElementById('q');if(!q)return;q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),any=false;document.querySelectorAll('.card[data-s]').forEach(function(c){var ok=!v||c.getAttribute('data-s').indexOf(v)>-1;c.style.display=ok?'':'none';if(ok)any=true;});document.querySelectorAll('.promo').forEach(function(c){c.style.display=v?'none':'';});document.getElementById('nores').style.display=any?'none':'block';});})();</script>
 <footer>
   <div class="footer-main">
     <div class="footer-brand">

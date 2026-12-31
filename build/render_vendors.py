@@ -149,11 +149,11 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
     alt_html = ("  <h2 class=\"section\">Alternatives to " + e(s["name"]) + "</h2>\n  <div class=\"grid\">\n"
                 + "\n".join(card(o, s["country"]) for o in alts) + "\n  </div>\n") if alts and not s["featured"] else ""
     country_link = f'<a href="/suppliers/{home_c["slug"]}.html">{home_c["flag"]} All suppliers in {e(home_c["short"])}</a>' if home_c else ""
-    badge = ('<span class="badge" style="background:#ffc107">★ Featured · paid placement</span>' if s["featured"] else "")
+    top_badge = ('<span class="badge" style="background:#ffc107">★ Featured · paid placement</span>' if s["featured"] else "")
     facts = [("Based in", f"{s['flag']} {s['country']}"), ("Ships to", ships),
              ("Shipping", s["shipping"] or "See supplier site"),
              ("Lab testing", "Third-party COAs published" if third else ("Batch COAs published (lab not confirmed independent)" if "COA Available" in s["tags"] else "Ask the supplier for lab reports")),
-             ("Website", domain(s["url"]))]
+             ]
     if s["promo"]:
         facts.append(("Current offer", s["promo"]))
     facts_html = "".join(f'<div class="fact"><b>{e(k)}</b><span>{e(v)}</span></div>' for k, v in facts)
@@ -161,7 +161,8 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
     badge = "featured" if s["featured"] else "listed"
     badge_alt = ("Featured" if s["featured"] else "Listed") + " on ThePeptideRadar"
     badge_code = badge_html(sl, s["featured"])
-    note = f"<p>{e(s['note'])}</p>" if s["note"] and s["note"] not in about else ""
+    norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
+    note = f"<p>{e(s['note'])}</p>" if s["note"] and norm(s["note"])[:40] not in norm(about) and norm(about)[:40] not in norm(s["note"]) else ""
     return f"""<!DOCTYPE html>
 <html lang="en" translate="no">
 <head>
@@ -188,12 +189,13 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
 {NAV}
 <main>
   <div class="crumb"><a href="/">Home</a> / <a href="/vendors/">Suppliers</a> / {e(s["name"])}</div>
-  {badge}
+  {top_badge}
   <h1>{e(s["name"])} <em>COAs, Testing &amp; Shipping</em></h1>
   <p class="lead">{e(angle or s["note"] or "Research peptide supplier")}. Independent summary of what {e(s["name"])} publishes: testing, COAs, shipping and catalog.</p>
   <p style="font-size:13px;color:var(--text3);margin:-8px 0 20px">Last updated: {upd_txt} · <a href="/methodology.html" style="color:var(--green)">How we check supplier data</a></p>
   <div class="facts">{facts_html}</div>
-  <a class="visit" href="{e(href)}" target="_blank" rel="{rel}">Visit {e(s["name"])} →</a>
+  <a class="visit" href="{e(href)}" target="_blank" rel="{rel}">Visit {e(domain(s["url"]))} →</a>
+  <a class="mvisit{' gold' if s['featured'] else ''}" href="{e(href)}" target="_blank" rel="{rel}">Visit {e(s["name"])} →</a>
   <div class="intro">
     <h2>About {e(s["name"])}</h2>
     <p>{e(about)}</p>
@@ -213,6 +215,7 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
     <div style="margin-top:12px;font-size:13px;color:var(--text3)">Want to appear first on your country page? <a href="/advertise.html">Featured placements</a> are available.</div>
   </div>
 </main>
+<script>(function(){{var b=document.querySelector('.mvisit'),v=document.querySelector('.visit');if(!b||!v||!('IntersectionObserver' in window))return;new IntersectionObserver(function(x){{b.classList.toggle('show',!x[0].isIntersecting&&x[0].boundingClientRect.top<0);}}).observe(v);}})();</script>
 {FOOTER}"""
 
 

@@ -110,7 +110,7 @@ def featured_card(s: dict, meta: str | None = None) -> str:
     meta = meta or (s["country"] + (f" · {s['shipping']}" if s["shipping"] and not s["shipping"].lower().startswith("see ") else ""))
     chips = "".join(f'<span class="tag" style="border-color:rgba(255,193,7,.35);color:#ffd54f">{e(p)}</span>' for p in (s["chips"] or s["peptides"])[:8])
     promo = (f'      <div style="background:rgba(255,193,7,.1);border:.5px solid rgba(255,193,7,.45);color:#ffd54f;font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;margin:10px 0">{e(s["promo"])}</div>\n' if s["promo"] else "")
-    return (f'    <div class="card feat" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">\n'
+    return (f'    <div class="card feat" data-s="{search_attr(s)}" style="border:1px solid rgba(255,193,7,.55);background:linear-gradient(145deg,rgba(255,193,7,.09),rgba(255,193,7,.02) 60%,transparent);box-shadow:0 0 40px rgba(255,193,7,.08)">\n'
             f'      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="background:linear-gradient(90deg,rgba(255,193,7,.2),rgba(255,193,7,.06));border:.5px solid rgba(255,193,7,.5);color:#ffc107;font-size:10px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:100px;text-transform:uppercase">★ Featured</span><span style="color:#ffc107;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase">COAs published</span></div>\n'
             f'      <div class="card-name" style="font-size:1.15em"><a href="/vendors/{vslug(s["name"])}.html" style="color:inherit">{s["flag"]} {e(s["name"])}</a></div>\n'
             f'      <div class="card-meta">{e(meta)}</div>\n'
@@ -120,10 +120,23 @@ def featured_card(s: dict, meta: str | None = None) -> str:
             f'    </div>')
 
 
+def card_meta(s: dict, here: str) -> str:
+    ship = s["shipping"] if s["shipping"] and not s["shipping"].lower().startswith("see ") else ""
+    if s["country"] == here:
+        low = ship.lower()
+        dup = low.startswith(s["country"].lower()) or (s["country"] == "United States" and low.startswith(("us ", "us:", "us-", "us only", "usa")))
+        if ship and dup:
+            return ship
+        return s["country"] + (f" · {ship}" if ship else "")
+    return f"Ships from {s['country']}" + (f" · {ship}" if ship else "")
+
+
+def search_attr(s: dict) -> str:
+    return e(" ".join([s["name"], s["country"]] + list(s["peptides"]) + list(s.get("chips") or [])).lower())
+
+
 def card(s: dict, here: str) -> str:
-    meta = s["country"] if s["country"] == here else f"Ships from {s['country']}"
-    if s["shipping"] and not s["shipping"].lower().startswith("see "):
-        meta += f" · {s['shipping']}"
+    meta = card_meta(s, here)
     if s["featured"]:
         return featured_card(s, meta)
     tags = "".join(f'<span class="tag">{e(t)}</span>' for t in s["tags"][:4])
@@ -134,7 +147,7 @@ def card(s: dict, here: str) -> str:
         rel = "noopener sponsored"
     else:
         href, rel = s["url"], ("noopener sponsored" if "ref=" in s["url"] else "noopener noreferrer nofollow")
-    return (f'    <div class="card{" feat" if s["featured"] else ""}">{badge}\n'
+    return (f'    <div class="card{" feat" if s["featured"] else ""}" data-s="{search_attr(s)}">{badge}\n'
             f'      <div class="card-name"><a href="/vendors/{vslug(s["name"])}.html" style="color:inherit">{s["flag"]} {e(s["name"])}</a></div>\n'
             f'      <div class="card-meta">{e(meta)}</div>\n{note}\n'
             f'      <div class="card-tags">{tags}</div>\n'
@@ -198,10 +211,10 @@ def page(c: dict, sups: list[dict], all_countries: list[dict]) -> str:
              f'      <span class="card-cta promo-cta">Get featured →</span>\n    </a>')
     sections = ""
     if local:
-        sections += (f'  <h2 class="section">Suppliers based in {e(based)} ({nl})</h2>\n  <div class="grid">\n'
+        sections += (f'  <h2 class="section" id="local">Suppliers based in {e(based)} ({nl})</h2>\n  <div class="grid">\n'
                      + "\n".join([card(s, s["country"]) for s in local] + ([promo] if promo else [])) + "\n  </div>\n")
     if intl:
-        sections += (f'  <h2 class="section">International suppliers shipping to {e(c["name"])} ({len(intl)})</h2>\n  <div class="grid">\n'
+        sections += (f'  <h2 class="section" id="intl">International suppliers shipping to {e(c["name"])} ({len(intl)})</h2>\n  <div class="grid">\n'
                      + "\n".join(card(s, "") for s in intl) + "\n  </div>\n")
     faq_html = "\n".join(f"  <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faqs)
     return f"""<!DOCTYPE html>
@@ -228,7 +241,7 @@ def page(c: dict, sups: list[dict], all_countries: list[dict]) -> str:
 <script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>
 {HEAD_ASSETS.replace("</head>", EXTRA_CSS + "\n</head>")}
 <body>
-{NAV}
+{NAV.replace('href="/suppliers/"', 'href="/suppliers/" aria-current="page"')}
 <main>
   <div class="crumb"><a href="/">Home</a> / <a href="/suppliers/">Suppliers by country</a> / {e(c["short"])}</div>
   <h1>Research Peptide Suppliers in <em>{e(c["short"])}</em></h1>
@@ -238,25 +251,72 @@ def page(c: dict, sups: list[dict], all_countries: list[dict]) -> str:
     <p>{n} suppliers in the directory ship to {e(c["name"])}; {nl} are based there. {e(c["local"])}</p>
     <p>ThePeptideRadar is an independent directory, not a vendor. We link to what each supplier publishes so you can review it yourself. Standard listings are free, and paid Featured placements are labelled.</p>
   </div>
+  <div class="ptools"><input id="q" type="search" placeholder="Filter {n} suppliers by name or peptide (e.g. BPC-157)" aria-label="Filter suppliers"/>{('<a href="#local">Based in ' + e(based) + '</a>') if local else ''}{('<a href="#intl">International</a>') if intl else ''}<a href="#faq">FAQ</a></div>
+  <p class="nores" id="nores">No supplier matches that search. Try a peptide name like BPC-157 or Retatrutide.</p>
 {sections}
   <h3 class="sub">Peptide guides</h3>
   <div class="countries">{"".join(guide_links)}</div>
   <h3 class="sub">Other countries</h3>
   <div class="countries">{others}</div>
-  <h2 class="section">Frequently Asked Questions</h2>
+  <h2 class="section" id="faq">Frequently Asked Questions</h2>
 {faq_html}
   <div class="cta-row"><a href="/#directory">Browse the full supplier directory →</a></div>
 </main>
+<script>(function(){{var q=document.getElementById('q');if(!q)return;q.addEventListener('input',function(){{var v=q.value.trim().toLowerCase(),any=false;document.querySelectorAll('.card[data-s]').forEach(function(c){{var ok=!v||c.getAttribute('data-s').indexOf(v)>-1;c.style.display=ok?'':'none';if(ok)any=true;}});document.querySelectorAll('.promo').forEach(function(c){{c.style.display=v?'none':'';}});document.getElementById('nores').style.display=any?'none':'block';}});}})();</script>
 {FOOTER}"""
 
 
 def hub(sups: list[dict]) -> str:
-    rows = []
+    cards, list_items = [], []
+    covered = set()
     for c in COUNTRIES:
-        n = sum(ships_to(s, c) for s in sups)
-        rows.append(f'<a href="/suppliers/{c["slug"]}.html">{c["flag"]} {e(c["short"])} · {n} suppliers</a>')
-    title = f"Research Peptide Suppliers by Country ({YEAR}) | ThePeptideRadar"
-    desc = "Find research peptide suppliers that ship to your country: USA, Canada, UK, Australia, the Netherlands and Europe, with published COAs and testing labs compared."
+        rel = [s for s in sups if ships_to(s, c)]
+        local = sorted([s for s in rel if s["country"] in c["match"]], key=lambda s: (not s["featured"], "3rd Party COA" not in s["tags"], s["name"].lower()))
+        covered |= c["match"]
+        third = sum("3rd Party COA" in s["tags"] for s in rel)
+        cnt: dict[str, int] = {}
+        for s in rel:
+            for p in s["peptides"]:
+                cnt[p] = cnt.get(p, 0) + 1
+        top = [p for p, _ in sorted(cnt.items(), key=lambda kv: -kv[1])[:4]]
+        names = ", ".join(e(s["name"]) for s in local[:4]) + (f" and {len(local) - 4} more" if len(local) > 4 else "")
+        based = "the EU" if c["slug"] == "europe" else c["short"]
+        cards.append(
+            f'<a class="ccard" href="/suppliers/{c["slug"]}.html"><div class="ccard-top"><span class="ccard-flag">{c["flag"]}</span>'
+            f'<span class="ccard-name">{e(c["short"])}</span></div>'
+            f'<div class="ccard-stats"><div><b>{len(rel)}</b>ship here</div><div><b>{len(local)}</b>based here</div><div><b>{third}</b>3rd-party COAs</div></div>'
+            f'<div class="ccard-list">{("Local stores: " + names) if names else "No local stores yet, international suppliers only."}</div>'
+            f'<div class="ccard-peps">{"".join(f"<span>{e(p)}</span>" for p in top)}</div>'
+            f'<span class="ccard-cta">See {len(rel)} suppliers →</span></a>')
+        list_items.append({"@type": "ListItem", "position": len(list_items) + 1, "name": f"Peptide suppliers in {c['short']}",
+                           "url": f"{BASE}/suppliers/{c['slug']}.html"})
+    other: dict[str, list[dict]] = {}
+    for s in sups:
+        if s["country"] not in covered:
+            other.setdefault(s["country"], []).append(s)
+    elsewhere = "".join(
+        f'<li><b>{grp[0]["flag"]} {e(k)}</b>: ' + ", ".join(f'<a href="/vendors/{vslug(s["name"])}.html">{e(s["name"])}</a>' for s in sorted(grp, key=lambda s: s["name"].lower())) + "</li>"
+        for k, grp in sorted(other.items(), key=lambda kv: (-len(kv[1]), kv[0])))
+    faqs = [
+        ("Why order from a supplier in my own country?",
+         "Domestic orders usually arrive faster, skip customs inspection and are easier to resolve if something goes wrong. Each country page lists local stores first, then international suppliers that ship there."),
+        ("How do I know a supplier's COAs are real?",
+         "Look for a report from an independent lab (for example Janoshik, Freedom Diagnostics or ILS Laboratories) that matches the batch you order and can be checked on the lab's own site. Each card on ThePeptideRadar says what the supplier publishes."),
+        ("My country is not listed. Can I still find suppliers?",
+         "Yes. Many suppliers ship internationally. Use the full directory and filter by the country you ship to, or check the international section of the nearest country page."),
+        ("Do suppliers pay to appear on these pages?",
+         "Standard listings are free. Featured placements are paid, clearly labelled, and never change a supplier's testing or shipping data."),
+    ]
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
+    list_ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Research peptide suppliers by country", "itemListElement": list_items}
+    crumb_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Suppliers by country", "item": BASE + "/suppliers/"}]}
+    faq_html = "\n".join(f"  <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faqs)
+    title = f"Peptide Suppliers by Country ({YEAR}): USA, Canada, UK, EU"
+    desc = (f"{len(sups)} research peptide suppliers sorted by where they ship: USA, Canada, UK, Australia, the Netherlands and the EU. "
+            "Local stores first, with published COAs and testing labs.")
     return f"""<!DOCTYPE html>
 <html lang="en" translate="no">
 <head>
@@ -269,20 +329,33 @@ def hub(sups: list[dict]) -> str:
 <meta property="og:description" content="{e(desc)}"/>
 <meta property="og:url" content="{BASE}/suppliers/"/>
 <meta property="og:image" content="{BASE}/og-image.png"/>
+<meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<meta name="google" content="notranslate"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
 <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(list_ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>
 {HEAD_ASSETS.replace("</head>", EXTRA_CSS + "\n</head>")}
 <body>
-{NAV}
+{NAV.replace('href="/suppliers/"', 'href="/suppliers/" aria-current="page"')}
 <main>
   <div class="crumb"><a href="/">Home</a> / Suppliers by country</div>
   <h1>Peptide Suppliers <em>by Country</em></h1>
-  <p class="lead">Pick where you are. Each page lists the research peptide suppliers that ship there, local stores first, with their published COAs and testing labs.</p>
-  <div class="countries">{"".join(rows)}</div>
+  <p class="lead">{len(sups)} research peptide suppliers, sorted by where they ship. Each country page puts local stores first, so you get faster delivery and no customs, then lists the international suppliers that ship there.</p>
+  <div class="cgrid">{"".join(cards)}</div>
+  <h2 class="section">How to pick a supplier in your country</h2>
+  <div class="tips"><div><b>Buy local when you can</b>Domestic shipping is faster and avoids customs seizures and import delays.</div><div><b>Check who tested it</b>A report from an independent lab beats a certificate the supplier issued itself.</div><div><b>Match the batch</b>The lot number on the COA should match the vial you receive. Old or generic reports prove little.</div></div>
+  <h2 class="section">Suppliers based in other countries</h2>
+  <p style="color:var(--text2);margin:-6px 0 16px">These suppliers are based outside the countries above. Most ship internationally; open a profile to see where.</p>
+  <ul class="elsewhere">{elsewhere}</ul>
+  <h2 class="section">Frequently Asked Questions</h2>
+{faq_html}
   <div class="cta-row"><a href="/#directory">Browse the full supplier directory →</a></div>
 </main>
 {FOOTER}"""
-
 
 
 def main() -> None:
