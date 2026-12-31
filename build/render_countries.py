@@ -194,7 +194,7 @@ def page(c: dict, sups: list[dict], all_countries: list[dict]) -> str:
                      for o in all_countries if o["slug"] != c["slug"])
     promo = (f'    <a class="card promo" href="/advertise.html"><span class="promo-tag">★ Featured placement open</span>\n'
              f'      <div class="card-name">Your brand first on this page</div>\n'
-             f'      <div class="card-note">Featured suppliers appear at the top of the {e(c["short"])} page, the homepage and the directory. From $39/month, live the same day.</div>\n'
+             f'      <div class="card-note">Featured suppliers appear at the top of the {e(c["short"])} page, the homepage and the directory. $99/month, live the same day.</div>\n'
              f'      <span class="card-cta promo-cta">Get featured →</span>\n    </a>')
     sections = ""
     if local:
