@@ -4,11 +4,11 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Peptide Vendor Directory: Suppliers &amp; COAs Compared</title>
-<meta name="description" content="Independent directory of 105 research peptide suppliers — COAs, lab sources, shipping details, and reviews. Filter by country. Paid spots are always labeled."/>
+<meta name="description" content="Independent directory of 105 research peptide suppliers — COAs, lab sources, shipping details, and reviews. Filter by country."/>
 <meta name="keywords" content="peptide supplier, buy peptides, BPC-157, TB-500, peptide source, trusted peptide supplier, peptide directory"/>
 <meta name="google" content="notranslate"/>
 <meta property="og:title" content="ThePeptideRadar — Peptide Suppliers with COAs, Lab Data &amp; Reviews"/>
-<meta property="og:description" content="Explore peptide suppliers by COAs, lab sources, shipping, and transparency signals — all in one place. Filter by country. Paid spots are always labeled."/>
+<meta property="og:description" content="Explore peptide suppliers by COAs, lab sources, shipping, and transparency signals — all in one place. Filter by country."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://thepeptideradar.com/"/>
 <meta property="og:image" content="https://thepeptideradar.com/og-image.png"/>
@@ -19,7 +19,7 @@
 <meta name="twitter:site" content="@ThePeptideRadar"/>
 <meta name="twitter:creator" content="@ThePeptideRadar"/>
 <meta name="twitter:title" content="ThePeptideRadar — Peptide Suppliers with COAs, Lab Data &amp; Reviews"/>
-<meta name="twitter:description" content="Explore peptide suppliers with COAs, lab sources, shipping info, and transparency signals. Filter by country. Paid spots are always labeled."/>
+<meta name="twitter:description" content="Explore peptide suppliers with COAs, lab sources, shipping info, and transparency signals. Filter by country."/>
 <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
@@ -657,7 +657,7 @@ html{scroll-padding-top:80px;}
   <div class="section">
     <div class="section-tag">Top rated right now</div>
     <h2 class="section-title">Top peptide suppliers this month</h2>
-    <p style="color:var(--text3);font-size:14px;margin-top:.5rem;max-width:640px;">Ranked on published third-party lab data and verified customer reviews. Featured placements are labeled.</p>
+    <p style="color:var(--text3);font-size:14px;margin-top:.5rem;max-width:640px;">Ranked on published third-party lab data and verified customer reviews.</p>
   </div>
   <div class="supplier-grid home-top" id="home-top"></div>
   <div style="text-align:center;margin:-2rem 1.25rem 1rem;"><button class="btn-primary" onclick="showPage('directory')">See all <span class="home-total">105</span> suppliers →</button></div>
@@ -1751,7 +1751,7 @@ function renderGrid(){
     var matchPeptide=activePeptides.size===0||[...activePeptides].some(function(p){return supplierHasPeptide(s,p);});
     return matchCountry&&matchSearch&&matchPeptide;
   });
-  var rc=document.getElementById('result-count');if(rc){var nf=filtered.filter(function(s){return s.featured}).length;rc.textContent=(filtered.length===suppliers.length?'All '+suppliers.length+' suppliers':'Showing '+filtered.length+' of '+suppliers.length+' suppliers')+(nf?' · '+nf+' Featured (paid placement, shown first)':'');}
+  var rc=document.getElementById('result-count');if(rc){var nf=filtered.filter(function(s){return s.featured}).length;rc.textContent=(filtered.length===suppliers.length?'All '+suppliers.length+' suppliers':'Showing '+filtered.length+' of '+suppliers.length+' suppliers');}
   if(!filtered.length){
     var emptyTitle=searchTerm?'No results for "'+document.getElementById('search-input').value+'"':activeCountry!=='All'?'No suppliers ship to '+activeCountry+' yet':'No suppliers listed yet';
     var emptySub=searchTerm?'Try a different peptide name or supplier.':'Be the first to know when new suppliers are added.';

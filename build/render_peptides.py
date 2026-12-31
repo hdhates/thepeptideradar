@@ -36,7 +36,7 @@ def render_peptide(env: Environment, slug: str, p: dict, suppliers: dict) -> str
         seo_description=p.get(
             "seo_description",
             f"Explore peptide suppliers selling {name} with available COAs, lab sources, "
-            "and shipping info. Country-filtered, transparency-first, no paid placements.",
+            "and shipping info.",
         ),
         seo_keywords=p.get("seo_keywords", f"{name}, buy {name}, {name} supplier, where to buy {name}, {name} review"),
         og_title=p.get("og_title", f"Where to Buy {name} — Trusted Peptide Suppliers"),

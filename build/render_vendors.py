@@ -149,7 +149,7 @@ def page(s: dict, sups: list[dict], angles: dict, reasons: dict) -> str:
     alt_html = ("  <h2 class=\"section\">Alternatives to " + e(s["name"]) + "</h2>\n  <div class=\"grid\">\n"
                 + "\n".join(card(o, s["country"]) for o in alts) + "\n  </div>\n") if alts and not s["featured"] else ""
     country_link = f'<a href="/suppliers/{home_c["slug"]}.html">{home_c["flag"]} All suppliers in {e(home_c["short"])}</a>' if home_c else ""
-    top_badge = ('<span class="badge" style="background:#ffc107">★ Featured · paid placement</span>' if s["featured"] else "")
+    top_badge = ('<span class="badge" style="background:#ffc107">★ Featured</span>' if s["featured"] else "")
     facts = [("Based in", f"{s['flag']} {s['country']}"), ("Ships to", ships),
              ("Shipping", s["shipping"] or "See supplier site"),
              ("Lab testing", "Third-party COAs published" if third else ("Batch COAs published (lab not confirmed independent)" if "COA Available" in s["tags"] else "Ask the supplier for lab reports")),

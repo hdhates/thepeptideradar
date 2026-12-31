@@ -141,7 +141,7 @@ def card(s: dict, here: str) -> str:
         return featured_card(s, meta)
     tags = "".join(f'<span class="tag">{e(t)}</span>' for t in s["tags"][:4])
     note = f'<div class="card-note">{e(s["note"])}</div>' if s["note"] else ""
-    badge = '<span class="badge">Featured · paid placement</span>' if s["featured"] else ""
+    badge = '<span class="badge">★ Featured</span>' if s["featured"] else ""
     if s["featured"]:
         href = s["url"] + ("&" if "?" in s["url"] else "?") + "utm_source=thepeptideradar&utm_medium=referral&utm_campaign=featured"
         rel = "noopener sponsored"
@@ -170,7 +170,7 @@ def page(c: dict, sups: list[dict], all_countries: list[dict]) -> str:
     url = f"{BASE}/suppliers/{c['slug']}.html"
     title = f"Research Peptide Suppliers in {c['short']} ({YEAR}): COAs Compared | ThePeptideRadar"
     desc = (f"{n} research peptide suppliers that ship to {c['name']}, {nl} based there. "
-            f"Compare published COAs, testing labs and shipping times. Paid placements are labelled.")
+            f"Compare published COAs, testing labs and shipping times.")
     based = c["short"] if c["slug"] != "europe" else "the EU"
     faqs = [
         (f"Which peptide suppliers ship to {c['name']}?",
